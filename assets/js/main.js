@@ -49,127 +49,106 @@ function initPortfolioFilters() {
   });
 }
 
-// Animation d'apparition douce au scroll
+// One orchestrated hero entrance. The DOM remains readable before enhancement.
+function initHeroEntrance() {
+  const hero = document.querySelector(".hero-3d");
+  const heading = hero && hero.querySelector("[data-hero-title]");
+  if (!hero || !heading || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const titleText = heading.textContent.replace(/\s+/g, " ").trim();
+  heading.setAttribute("aria-label", titleText);
+
+  const wrapWords = (node, startIndex) => {
+    if (!node || node.nodeType !== Node.TEXT_NODE) return 0;
+    const parts = node.textContent.match(/\s+|[^\s]+/g) || [];
+    const fragment = document.createDocumentFragment();
+    let count = 0;
+
+    parts.forEach((part) => {
+      if (/^\s+$/.test(part)) {
+        fragment.appendChild(document.createTextNode(part));
+        return;
+      }
+      const word = document.createElement("span");
+      word.className = "hero-word";
+      word.setAttribute("aria-hidden", "true");
+      word.style.setProperty("--word-delay", `${(startIndex + count) * 20}ms`);
+      word.textContent = part;
+      fragment.appendChild(word);
+      count += 1;
+    });
+
+    node.replaceWith(fragment);
+    return count;
+  };
+
+  let nextWord = 0;
+  Array.from(heading.childNodes).forEach((node) => {
+    if (node.nodeType === Node.TEXT_NODE) nextWord += wrapWords(node, nextWord);
+    if (node.nodeType === Node.ELEMENT_NODE && node.matches(".hero-highlight")) {
+      nextWord += wrapWords(node.firstChild, nextWord);
+      node.setAttribute("aria-hidden", "true");
+    }
+  });
+
+  heading.classList.add("hero-title-motion");
+  hero.querySelectorAll("[data-hero-in]").forEach((item, index) => {
+    item.style.setProperty("--hero-delay", `${280 + index * 90}ms`);
+  });
+  hero.classList.add("hero-motion-ready");
+}
+
+// Scroll reveals are progressive enhancement only: content starts visible.
 function initScrollReveal() {
-  const items = document.querySelectorAll("[data-reveal]");
-  if (!items.length) return;
-
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!("IntersectionObserver" in window) || prefersReducedMotion) {
-    // Pas de support ou préférence utilisateur : le contenu reste visible tel quel.
-    return;
-  }
-
-  // L'état masqué (voir .reveal-pending en CSS) n'est appliqué qu'ici, une fois
-  // le support confirmé, pour ne jamais cacher le contenu si le script échoue.
-  items.forEach((item) => item.classList.add("reveal-pending"));
+  const items = document.querySelectorAll("[data-reveal], .scroll-card, .scroll-clip");
+  if (!items.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("animate-fadeUp");
-          entry.target.classList.remove("reveal-pending");
-          observer.unobserve(entry.target);
+        if (!entry.isIntersecting) return;
+
+        const group = entry.target.parentElement && entry.target.parentElement.closest("[data-reveal-group]");
+        if (group) {
+          const siblings = Array.from(group.children).filter((item) => item.matches("[data-reveal], .scroll-card"));
+          const index = Math.max(0, siblings.indexOf(entry.target));
+          entry.target.style.setProperty("--reveal-delay", `${Math.min(index, 5) * 55}ms`);
         }
+
+        entry.target.classList.add("motion-enter");
+        entry.target.addEventListener("animationend", () => {
+          entry.target.classList.remove("motion-enter");
+          entry.target.style.removeProperty("--reveal-delay");
+        }, { once: true });
+        observer.unobserve(entry.target);
       });
     },
-    { threshold: 0.15, rootMargin: "0px 0px -60px 0px" }
+    { threshold: 0.12, rootMargin: "0px 0px -36px 0px" }
   );
 
   items.forEach((item) => observer.observe(item));
 }
 
-// Tilt 3D + lueur au curseur sur les cartes — actif seulement sur les pages
-// marquées data-fx sur <body> (voir .card dans src/input.css)
-function initCardTilt() {
-  if (!document.body.hasAttribute("data-fx")) return;
-  if (!window.matchMedia("(pointer: fine)").matches) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+// Compact the sticky header visually without changing its layout box.
+function initCompactHeader() {
+  const header = document.querySelector("header");
+  if (!header) return;
 
-  document.querySelectorAll(".card").forEach((card) => {
-    card.addEventListener("pointermove", (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const cx = x / rect.width - 0.5;
-      const cy = y / rect.height - 0.5;
-      card.style.setProperty("--rx", `${cy * -6}deg`);
-      card.style.setProperty("--ry", `${cx * 6}deg`);
-      card.style.setProperty("--mx", `${x}px`);
-      card.style.setProperty("--my", `${y}px`);
-    });
-    card.addEventListener("pointerleave", () => {
-      card.style.setProperty("--rx", "0deg");
-      card.style.setProperty("--ry", "0deg");
-    });
-  });
-}
-
-// Bouton CTA avec inclinaison 3D qui suit le curseur (attribut data-tilt-btn,
-// voir [data-tilt-btn] dans src/input.css)
-function initButtonTilt() {
-  if (!window.matchMedia("(pointer: fine)").matches) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  document.querySelectorAll("[data-tilt-btn]").forEach((btn) => {
-    btn.addEventListener("pointermove", (e) => {
-      const rect = btn.getBoundingClientRect();
-      const cx = (e.clientX - rect.left) / rect.width - 0.5;
-      const cy = (e.clientY - rect.top) / rect.height - 0.5;
-      btn.style.setProperty("--rx", `${cy * -16}deg`);
-      btn.style.setProperty("--ry", `${cx * 16}deg`);
-    });
-    btn.addEventListener("pointerleave", () => {
-      btn.style.setProperty("--rx", "0deg");
-      btn.style.setProperty("--ry", "0deg");
-    });
-  });
-}
-
-// Révélation au défilement avancée : titre en clip-path, cartes en
-// rotation/échelle (classes .scroll-clip / .scroll-card, voir src/input.css).
-// Suivi direct de la position au scroll plutôt qu'IntersectionObserver —
-// plus fiable pour un élément isolé comme un titre.
-function initScrollDrivenReveal() {
-  const targets = Array.prototype.slice.call(document.querySelectorAll(".scroll-card, .scroll-clip"));
-  if (!targets.length) return;
-
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    targets.forEach((t) => t.classList.add("in-view"));
-    return;
-  }
-
-  let pending = targets;
   let ticking = false;
-
-  function check() {
+  const update = () => {
     ticking = false;
-    const vh = window.innerHeight;
-    pending = pending.filter((t) => {
-      const rect = t.getBoundingClientRect();
-      if (rect.top < vh * 0.9 && rect.bottom > 0) {
-        t.classList.add("in-view");
-        return false;
-      }
-      return true;
-    });
-    if (!pending.length) {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    }
-  }
-
-  function onScroll() {
+    header.classList.toggle("is-compact", window.scrollY > 32);
+  };
+  const onScroll = () => {
     if (!ticking) {
       ticking = true;
-      requestAnimationFrame(check);
+      requestAnimationFrame(update);
     }
-  }
+  };
 
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  check();
+  update();
 }
 
 // Marque le lien de navigation actif selon la page courante
@@ -178,7 +157,7 @@ function initActiveNavLink() {
   document.querySelectorAll("[data-nav-link]").forEach((link) => {
     const href = link.getAttribute("href");
     if (href === current) {
-      link.classList.add("text-midnight-violet", "after:w-full");
+      link.classList.add("text-midnight-violet", "is-active");
       link.setAttribute("aria-current", "page");
     }
   });
@@ -219,8 +198,8 @@ function initScrollProgress() {
     ticking = false;
     const doc = document.documentElement;
     const scrollable = doc.scrollHeight - doc.clientHeight;
-    const pct = scrollable > 0 ? (doc.scrollTop / scrollable) * 100 : 0;
-    fill.style.width = pct + "%";
+    const progress = scrollable > 0 ? doc.scrollTop / scrollable : 0;
+    fill.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
   }
   function onScroll() {
     if (!ticking) {
@@ -237,6 +216,10 @@ function initScrollProgress() {
 function initBackToTop() {
   const btn = document.querySelector("[data-back-to-top]");
   if (!btn) return;
+  if (document.querySelector(".contact-page")) {
+    btn.classList.add("hidden");
+    return;
+  }
 
   let ticking = false;
   function update() {
@@ -273,6 +256,23 @@ function initContactFab() {
   }
 
   toggle.addEventListener("click", () => setOpen(menu.classList.contains("hidden")));
+
+  const hero = document.querySelector(".hero-3d");
+  const floatingFab = document.querySelector(".contact-fab");
+  if (floatingFab && document.querySelector(".contact-page")) {
+    floatingFab.classList.add("is-muted");
+    floatingFab.inert = true;
+  }
+  if (hero && floatingFab && "IntersectionObserver" in window) {
+    const heroObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const overlapsHero = entry.isIntersecting;
+        floatingFab.classList.toggle("is-muted", overlapsHero);
+        floatingFab.inert = overlapsHero;
+      });
+    }, { threshold: 0.12 });
+    heroObserver.observe(hero);
+  }
 
   document.addEventListener("click", (event) => {
     if (!menu.contains(event.target) && !toggle.contains(event.target) && !menu.classList.contains("hidden")) {
@@ -450,10 +450,9 @@ function initWeb3Form(formSelector, confirmationSelector, errorSelector) {
 document.addEventListener("DOMContentLoaded", () => {
   initMobileNav();
   initPortfolioFilters();
+  initHeroEntrance();
   initScrollReveal();
-  initCardTilt();
-  initButtonTilt();
-  initScrollDrivenReveal();
+  initCompactHeader();
   initActiveNavLink();
   initDarkMode();
   initScrollProgress();
