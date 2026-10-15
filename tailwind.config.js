@@ -13,24 +13,24 @@ module.exports = {
         ink: "#1A1A1A",
       },
       fontFamily: {
-        heading: ["Poppins", "Inter", "system-ui", "sans-serif"],
-        body: ["Inter", "system-ui", "sans-serif"],
+        heading: ["Space Grotesk", "system-ui", "sans-serif"],
+        body: ["Source Sans 3", "system-ui", "sans-serif"],
       },
       borderRadius: {
-        xl2: "1.5rem",
+        xl2: "1.25rem",
       },
       boxShadow: {
-        soft: "0 20px 45px -18px rgba(61, 11, 55, 0.18), 0 8px 18px -12px rgba(61, 11, 55, 0.10)",
-        "soft-lg": "0 28px 60px -18px rgba(61, 11, 55, 0.26), 0 12px 24px -12px rgba(61, 11, 55, 0.14)",
+        soft: "0 12px 32px -24px rgba(61, 11, 55, 0.24)",
+        "soft-lg": "0 20px 44px -24px rgba(61, 11, 55, 0.32)",
       },
       keyframes: {
         fadeUp: {
-          "0%": { opacity: "0", transform: "translateY(16px)" },
+          "0%": { opacity: "0.72", transform: "translateY(10px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
       },
       animation: {
-        fadeUp: "fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both",
+        fadeUp: "fadeUp 0.52s cubic-bezier(0.22, 1, 0.36, 1) both",
       },
     },
   },
