@@ -38,9 +38,6 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
   <meta name="theme-color" content="#3D0B37" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
 
   <script type="application/ld+json">
@@ -99,211 +96,6 @@
   }
   </script>
 
-  <style>
-    /* ===== Composants 3D — page d'accueil uniquement ===== */
-
-    /* --- Hero : lueurs flottantes façon volcan/tropique, pas de grille --- */
-    .hero-3d { background: linear-gradient(180deg, #3D0B37 0%, #2A0726 100%); }
-    .hero-orb {
-      position: absolute;
-      z-index: 0;
-      pointer-events: none;
-      will-change: transform;
-    }
-    /* Dégradé radial plutôt que filter:blur — même effet de lueur douce,
-       sans le coût de recalcul d'un flou animé à chaque image. */
-    /* Va-et-vient (0% et 100% identiques) : l'animation ne boucle jamais sur
-       un saut, elle repart en douceur dans l'autre sens. */
-    .hero-orb--1 {
-      top: -4%;
-      left: -6%;
-      width: min(38vw, 460px);
-      height: min(38vw, 460px);
-      background: radial-gradient(circle, rgba(192, 214, 132, 0.4) 0%, rgba(192, 214, 132, 0) 70%);
-      animation: orbFloat1 17s ease-in-out infinite;
-    }
-    .hero-orb--2 {
-      bottom: -8%;
-      right: -4%;
-      width: min(34vw, 420px);
-      height: min(34vw, 420px);
-      background: radial-gradient(circle, rgba(99, 38, 74, 0.55) 0%, rgba(99, 38, 74, 0) 70%);
-      animation: orbFloat2 21s ease-in-out infinite;
-    }
-    .hero-orb--3 {
-      top: 32%;
-      right: 14%;
-      width: min(24vw, 300px);
-      height: min(24vw, 300px);
-      background: radial-gradient(circle, rgba(201, 228, 166, 0.35) 0%, rgba(201, 228, 166, 0) 70%);
-      animation: orbFloat3 13s ease-in-out infinite;
-    }
-    @keyframes orbFloat1 {
-      0%, 100% { transform: translate(0, 0); }
-      50% { transform: translate(7%, 9%); }
-    }
-    @keyframes orbFloat2 {
-      0%, 100% { transform: translate(0, 0); }
-      50% { transform: translate(-8%, -7%); }
-    }
-    @keyframes orbFloat3 {
-      0%, 100% { transform: translate(0, 0); }
-      50% { transform: translate(6%, -10%); }
-    }
-    .hero-3d-glow {
-      position: absolute;
-      top: -15%;
-      left: 50%;
-      width: min(70vw, 820px);
-      height: min(70vw, 820px);
-      transform: translateX(-50%);
-      background: radial-gradient(circle, rgba(192, 214, 132, 0.35), rgba(61, 11, 55, 0) 70%);
-      filter: blur(10px);
-      z-index: 0;
-      pointer-events: none;
-    }
-    .hero-3d-title {
-      position: relative;
-      z-index: 10;
-      font-family: "Poppins", "Inter", system-ui, sans-serif;
-      font-weight: 800;
-      font-size: clamp(2.25rem, 6vw, 4.25rem);
-      line-height: 1.08;
-      color: #F3F9D2;
-      max-width: 18ch;
-      margin: 0 auto;
-    }
-    .hero-3d-gradient {
-      display: inline-block;
-      background-image: linear-gradient(90deg, #C0D684, #C9E4A6, #F3F9D2, #C0D684);
-      background-size: 300% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: heroGradientShift 6s ease-in-out infinite;
-    }
-    @keyframes heroGradientShift {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-    [data-hero-in] {
-      position: relative;
-      z-index: 10;
-      opacity: 0;
-      transform: translateY(24px);
-      animation: heroEnter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: var(--d, 0s);
-    }
-    @keyframes heroEnter {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Bouton CTA : inclinaison 3D qui suit le curseur (JS) */
-    .btn-tilt-3d {
-      --rx: 0deg;
-      --ry: 0deg;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.95rem 1.85rem;
-      border-radius: 999px;
-      background: #C0D684;
-      color: #3D0B37;
-      font-weight: 700;
-      font-size: 0.95rem;
-      transform: perspective(600px) rotateX(var(--rx)) rotateY(var(--ry));
-      transform-style: preserve-3d;
-      box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.55);
-      transition: transform 0.15s ease-out, box-shadow 0.25s ease-out, filter 0.25s ease-out;
-      will-change: transform;
-    }
-    .btn-tilt-3d:hover { filter: brightness(1.05); box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.6); }
-    .btn-ghost-dark {
-      display: inline-flex;
-      min-height: 3rem;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      border-radius: 999px;
-      border: 2px solid rgba(243, 249, 210, 0.25);
-      padding: 0.75rem 1.5rem;
-      font-weight: 600;
-      color: #F3F9D2;
-      transition: all 0.3s ease-out;
-    }
-    .btn-ghost-dark:hover { border-color: rgba(243, 249, 210, 0.5); background: rgba(243, 249, 210, 0.08); }
-
-    /* --- Bento Grid 3D (services) --- */
-    .bento-grid {
-      display: grid;
-      gap: 1.25rem;
-      grid-template-columns: 1fr;
-      grid-template-areas: "a" "b" "c" "d" "e" "f";
-    }
-    @media (min-width: 640px) {
-      .bento-grid { grid-template-columns: repeat(2, 1fr); grid-template-areas: "a a" "b c" "d e" "f f"; }
-    }
-    @media (min-width: 1024px) {
-      .bento-grid {
-        grid-template-columns: repeat(4, 1fr);
-        grid-auto-rows: 160px;
-        grid-template-areas: "a a b b" "a a c d" "e e f f";
-      }
-    }
-    .bento-grid > :nth-child(1) { grid-area: a; }
-    .bento-grid > :nth-child(2) { grid-area: b; }
-    .bento-grid > :nth-child(3) { grid-area: c; }
-    .bento-grid > :nth-child(4) { grid-area: d; }
-    .bento-grid > :nth-child(5) { grid-area: e; }
-    .bento-grid > :nth-child(6) { grid-area: f; }
-
-    .bento-card {
-      --rx: 0deg;
-      --ry: 0deg;
-      --mx: 50%;
-      --my: 50%;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      border-radius: 1.5rem;
-      background: rgba(255, 255, 255, 0.75);
-      padding: 1.75rem;
-      box-shadow: 0 20px 45px -18px rgba(61, 11, 55, 0.18);
-      transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
-      transform-style: preserve-3d;
-      transition: transform 0.2s ease-out;
-      will-change: transform;
-    }
-    .bento-card::before {
-      content: "";
-      position: absolute;
-      left: var(--mx);
-      top: var(--my);
-      width: 260px;
-      height: 260px;
-      background: radial-gradient(circle, rgba(192, 214, 132, 0.45), transparent 70%);
-      transform: translate(-50%, -50%);
-      opacity: 0;
-      transition: opacity 0.25s ease-out;
-      pointer-events: none;
-    }
-    .bento-card:hover::before { opacity: 1; }
-    .bento-card-icon { transform: translateZ(40px); transform-style: preserve-3d; }
-    .bento-card-body { transform: translateZ(20px); transform-style: preserve-3d; }
-    .bento-card--feature { color: #F3F9D2; background: linear-gradient(155deg, #3D0B37, #63264A); }
-    .bento-card--cta { background: rgba(192, 214, 132, 0.18); }
-
-    /* .scroll-clip / .scroll-card (révélation au défilement du portfolio
-       ci-dessous) et leur repli prefers-reduced-motion vivent maintenant
-       dans src/input.css, partagés avec les autres pages du site. */
-    @media (prefers-reduced-motion: reduce) {
-      .hero-orb, .hero-3d-gradient, [data-hero-in] { animation: none !important; }
-      [data-hero-in] { opacity: 1 !important; transform: none !important; }
-      .btn-tilt-3d, .bento-card { transform: none !important; }
-    }
-  </style>
 </head>
 <body>
   <a href="#main" class="skip-link">Aller au contenu principal</a>
@@ -388,37 +180,33 @@
 
   <main id="main">
     <!-- ===== HERO 3D ===== -->
-    <section class="hero-3d relative overflow-hidden py-24 sm:py-32">
-      <div class="hero-orb hero-orb--1"></div>
-      <div class="hero-orb hero-orb--2"></div>
-      <div class="hero-orb hero-orb--3"></div>
-      <div class="hero-3d-glow"></div>
+    <section class="hero-3d relative overflow-hidden py-20 sm:py-28">
       <div class="container-page relative flex flex-col items-center text-center">
-        <p class="section-eyebrow justify-center !text-tea-green" data-hero-in style="--d:0s">
+        <p class="section-eyebrow hero-eyebrow !text-tea-green" data-hero-in style="--d:0s">
           <svg class="h-4 w-4"><use href="#icon-leaf" /></svg>
           Agence Web &amp; Design — La Réunion
         </p>
-        <h1 class="hero-3d-title" data-hero-in style="--d:0.1s">
+        <h1 class="hero-3d-title" data-hero-title>
           Vos clients vous cherchent sur Google.
-          <span class="hero-3d-gradient">Vos concurrents, eux, y sont déjà.</span>
+          <span class="hero-highlight">Vos concurrents, eux, y sont déjà.</span>
         </h1>
-        <p class="mt-6 max-w-xl text-lg text-cream/75" data-hero-in style="--d:0.25s">
+        <p class="hero-copy mt-6 max-w-xl text-lg text-cream/75" data-hero-in style="--d:0.25s">
           KréaPro crée le site internet des artisans, commerces et entrepreneurs de La Réunion : simple, rapide, et pensé pour donner envie de vous contacter. Le site vous appartient à 100 %, sans abonnement obligatoire, à un prix clair dès 1 200 €.
         </p>
-        <div class="mt-9 flex flex-wrap justify-center gap-4" data-hero-in style="--d:0.4s">
-          <a href="contact.html" class="btn-tilt-3d" data-tilt>
+        <div class="hero-actions mt-9 flex flex-wrap justify-center gap-4" data-hero-in style="--d:0.4s">
+          <a href="contact.html" class="btn-primary">
             Parlons de votre projet
             <svg class="h-4 w-4"><use href="#icon-arrow-right" /></svg>
           </a>
           <a href="portfolio.html" class="btn-ghost-dark">Voir nos réalisations</a>
         </div>
-        <div class="mt-4" data-hero-in style="--d:0.45s">
+        <div class="hero-link mt-4" data-hero-in style="--d:0.45s">
           <a href="kreapro-ascension/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-willow-green/15 px-5 py-2.5 text-sm font-semibold text-willow-green transition-colors hover:bg-willow-green/25">
             <svg class="h-4 w-4"><use href="#icon-trending-up" /></svg>
             Créez votre site en jouant : L'Ascension
           </a>
         </div>
-        <div class="mt-10 flex flex-wrap items-center justify-center gap-6 text-sm text-cream/55" data-hero-in style="--d:0.5s">
+        <div class="hero-proof mt-10 flex flex-wrap items-center justify-center gap-6 text-sm text-cream/55" data-hero-in style="--d:0.5s">
           <div class="flex items-center gap-2"><svg class="h-4 w-4 text-willow-green"><use href="#icon-check-circle" /></svg> Réponse sous 24h</div>
           <div class="flex items-center gap-2"><svg class="h-4 w-4 text-willow-green"><use href="#icon-map-pin" /></svg> Agence basée à La Réunion (974)</div>
         </div>
@@ -526,7 +314,7 @@
     </section>
 
     <!-- ===== PORTFOLIO PREVIEW ===== -->
-    <section class="container-page py-20">
+    <section class="container-page portfolio-preview py-20">
       <div class="flex flex-wrap items-end justify-between gap-6">
         <div class="max-w-2xl">
           <p class="section-eyebrow">Réalisations</p>
@@ -535,7 +323,7 @@
         <a href="portfolio.html" class="btn-ghost">Voir tout le portfolio</a>
       </div>
 
-      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="portfolio-preview-grid mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <a href="projets/reunion-island.html" class="scroll-card card group flex flex-col !p-0 overflow-hidden" style="--d:0s">
           <div class="relative h-48 overflow-hidden">
             <img src="assets/img/projets/reunion-island-desktop.webp" alt="Page d'accueil du site La Réunion, portrait d'une île volcanique" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" loading="lazy" width="1280" height="800" />
@@ -705,57 +493,5 @@
 
   <script src="assets/js/search-index.js" defer></script>
   <script src="assets/js/main.js" defer></script>
-  <script>
-    (function () {
-      function initHeroCTATilt() {
-        var btn = document.querySelector('[data-tilt]');
-        if (!btn) return;
-        btn.addEventListener('pointermove', function (e) {
-          var rect = btn.getBoundingClientRect();
-          var cx = (e.clientX - rect.left) / rect.width - 0.5;
-          var cy = (e.clientY - rect.top) / rect.height - 0.5;
-          btn.style.setProperty('--rx', (cy * -18) + 'deg');
-          btn.style.setProperty('--ry', (cx * 18) + 'deg');
-        });
-        btn.addEventListener('pointerleave', function () {
-          btn.style.setProperty('--rx', '0deg');
-          btn.style.setProperty('--ry', '0deg');
-        });
-      }
-
-      function initBentoTilt() {
-        var cards = document.querySelectorAll('[data-bento-tilt]');
-        cards.forEach(function (card) {
-          card.addEventListener('pointermove', function (e) {
-            var rect = card.getBoundingClientRect();
-            var x = e.clientX - rect.left;
-            var y = e.clientY - rect.top;
-            var cx = x / rect.width - 0.5;
-            var cy = y / rect.height - 0.5;
-            card.style.setProperty('--rx', (cy * -8) + 'deg');
-            card.style.setProperty('--ry', (cx * 8) + 'deg');
-            card.style.setProperty('--mx', x + 'px');
-            card.style.setProperty('--my', y + 'px');
-          });
-          card.addEventListener('pointerleave', function () {
-            card.style.setProperty('--rx', '0deg');
-            card.style.setProperty('--ry', '0deg');
-          });
-        });
-      }
-
-      // La révélation au défilement (.scroll-clip / .scroll-card ci-dessus)
-      // est maintenant gérée par initScrollDrivenReveal() dans le main.js
-      // partagé, chargé sur cette page.
-
-      document.addEventListener('DOMContentLoaded', function () {
-        var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
-          initHeroCTATilt();
-          initBentoTilt();
-        }
-      });
-    })();
-  </script>
 </body>
 </html>
