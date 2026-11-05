@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("kreapro-theme");
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (stored ? stored === "dark" : prefersDark) document.documentElement.classList.add("dark");
+      } catch (e) {}
+    })();
+  </script>
+  <title>Simulateur de prix site internet à La Réunion — KréaPro</title>
+  <meta name="description" content="Estimez en 1 minute le prix de votre site internet à La Réunion : pages, réservation, logo, textes… Le prix se calcule en direct, dès 790 € TTC, payé à la livraison." />
+  <link rel="canonical" href="https://kreapro.re/estimation.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kreapro.re/estimation.html" />
+  <meta property="og:title" content="Combien coûte votre site ? Simulateur de prix — KréaPro" />
+  <meta property="og:description" content="Choisissez vos pages et vos options, le prix de votre site se calcule en direct. Dès 790 € TTC, payé à la livraison." />
+  <meta property="og:image" content="https://kreapro.re/assets/img/og/og-default.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="KréaPro — Agence Web &amp; Design à La Réunion" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Simulateur de prix site internet — KréaPro" />
+  <meta name="twitter:description" content="Choisissez vos pages et vos options, le prix de votre site se calcule en direct. Dès 790 € TTC." />
+  <meta name="twitter:image" content="https://kreapro.re/assets/img/og/og-default.jpg" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="theme-color" content="#3D0B37" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <!-- Styles propres au simulateur (préfixe est-), gardés dans la page pour
+       ne pas avoir à recompiler assets/css/style.css. Couleurs = palette du
+       site (tailwind.config.js). -->
+  <style>
+    .est-layout { display: grid; gap: 2rem; align-items: start; }
+    @media (min-width: 1024px) { .est-layout { grid-template-columns: minmax(0, 1fr) 360px; gap: 2.5rem; } }
+
+    .est-steps { display: grid; gap: 1.25rem; min-width: 0; }
+    .est-step { min-width: 0; padding: 1.5rem; border-radius: 1.5rem; background: rgba(255, 255, 255, 0.7); box-shadow: 0 20px 45px -18px rgba(61, 11, 55, 0.18), 0 8px 18px -12px rgba(61, 11, 55, 0.1), 0 0 0 1px rgba(61, 11, 55, 0.05); }
+    @media (min-width: 640px) { .est-step { padding: 2rem; } }
+    .est-step-head { display: flex; align-items: flex-start; gap: 0.875rem; margin-bottom: 1.25rem; }
+    .est-step-num { flex-shrink: 0; display: inline-flex; width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center; border-radius: 999px; background: #63264A; color: #F3F9D2; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; font-size: 0.875rem; }
+    .est-step-title { font-size: 1.25rem; line-height: 1.3; color: #3D0B37; }
+    .est-step-hint { margin-top: 0.2rem; font-size: 0.875rem; color: rgba(26, 26, 26, 0.62); }
+    .est-subtitle { margin: 1.5rem 0 0.75rem; font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #63264A; }
+    .est-step-head + .est-subtitle { margin-top: 0; }
+
+    .est-choices { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
+    .est-choices--compact { grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); }
+    .est-choices--duo { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0.75rem; }
+    .est-choices--duo .est-choice-box { padding: 0.7rem 1rem; }
+    .est-choice { position: relative; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .est-choice input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+    .est-choice-box { display: flex; flex-direction: column; gap: 0.3rem; height: 100%; padding: 0.9rem 1rem; border-radius: 1rem; border: 2px solid rgba(61, 11, 55, 0.1); background: rgba(255, 255, 255, 0.75); transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
+    .est-choice:hover .est-choice-box { border-color: rgba(61, 11, 55, 0.3); transform: translateY(-2px); }
+    .est-choice input:checked + .est-choice-box { border-color: #63264A; background: rgba(192, 214, 132, 0.25); box-shadow: 0 12px 26px -16px rgba(61, 11, 55, 0.45); }
+    .est-choice input:focus-visible + .est-choice-box { outline: 2px solid #3D0B37; outline-offset: 2px; }
+    .est-choice-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+    .est-choice-title { font-weight: 600; font-size: 0.9375rem; line-height: 1.35; color: #3D0B37; }
+    .est-choice-desc { font-size: 0.8125rem; line-height: 1.45; color: rgba(26, 26, 26, 0.64); }
+    .est-choice-foot { margin-top: auto; padding-top: 0.35rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
+    .est-choice-price { font-size: 0.8125rem; font-weight: 700; color: #63264A; font-variant-numeric: tabular-nums; }
+    .est-choice-price.is-included { color: #557024; }
+    .est-tag { display: inline-flex; border-radius: 999px; background: #C9E4A6; padding: 0.1rem 0.55rem; font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #3D0B37; }
+    .est-tag[hidden] { display: none; }
+    .est-tick { flex-shrink: 0; position: relative; width: 1.25rem; height: 1.25rem; margin-top: 0.05rem; border-radius: 999px; border: 2px solid rgba(61, 11, 55, 0.25); transition: background-color 0.2s ease, border-color 0.2s ease; }
+    .est-choice input[type="checkbox"] + .est-choice-box .est-tick { border-radius: 0.4rem; }
+    .est-choice input:checked + .est-choice-box .est-tick { border-color: #63264A; background: #63264A; }
+    .est-choice input:checked + .est-choice-box .est-tick::after { content: ""; position: absolute; left: 50%; top: 45%; width: 0.35rem; height: 0.6rem; border: solid #F3F9D2; border-width: 0 2px 2px 0; transform: translate(-50%, -50%) rotate(45deg); }
+
+    .est-note { margin-bottom: 1rem; border-radius: 0.9rem; background: rgba(192, 214, 132, 0.2); padding: 0.7rem 1rem; font-size: 0.875rem; color: rgba(26, 26, 26, 0.8); }
+    .est-suggest { margin-bottom: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 999px; border: 2px solid rgba(61, 11, 55, 0.15); background: transparent; padding: 0.5rem 1rem; font-size: 0.875rem; font-weight: 600; color: #3D0B37; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease; }
+    .est-suggest:hover { background: rgba(61, 11, 55, 0.05); border-color: rgba(61, 11, 55, 0.3); }
+    .est-note[hidden], .est-suggest[hidden] { display: none; }
+
+    /* Résumé */
+    .est-summary { border-radius: 1.5rem; background: #3D0B37; color: #F3F9D2; padding: 1.75rem; box-shadow: 0 28px 60px -18px rgba(61, 11, 55, 0.45); scroll-margin-top: 6.5rem; }
+    @media (min-width: 1024px) { .est-summary { position: sticky; top: 6.5rem; max-height: calc(100vh - 8rem); overflow-y: auto; } }
+    .est-summary-label { font-family: "DM Sans", system-ui, sans-serif; font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #C9E4A6; }
+    .est-total { margin-top: 0.4rem; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: clamp(2rem, 5vw, 2.4rem); line-height: 1.1; color: #fff; font-variant-numeric: tabular-nums; transform-origin: left center; }
+    .est-total-prefix, .est-mobilebar-prefix { font-size: 0.55em; font-weight: 700; color: #C0D684; }
+    .is-bump { animation: estBump 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes estBump { 35% { transform: scale(1.045); } }
+    .est-total-sub { margin-top: 0.35rem; font-size: 0.8125rem; color: rgba(243, 249, 210, 0.7); }
+    .est-formule { margin-top: 1.25rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.5rem; border-radius: 1rem; background: rgba(243, 249, 210, 0.08); padding: 0.8rem 1rem; font-size: 0.875rem; }
+    .est-formule strong { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 1.125rem; color: #C0D684; }
+    .est-block-title { margin-top: 1.25rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(243, 249, 210, 0.6); }
+    .est-lines { margin-top: 0.5rem; display: grid; gap: 0.45rem; font-size: 0.875rem; }
+    .est-lines li { display: flex; justify-content: space-between; gap: 1rem; }
+    .est-line-price { flex-shrink: 0; font-weight: 600; font-variant-numeric: tabular-nums; color: #fff; }
+    .est-included { margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .est-included li { border-radius: 999px; background: rgba(192, 214, 132, 0.16); padding: 0.2rem 0.6rem; font-size: 0.75rem; font-weight: 600; color: #C9E4A6; }
+    .est-meta { margin-top: 1.25rem; display: grid; gap: 0.5rem; border-top: 1px solid rgba(243, 249, 210, 0.12); padding-top: 1rem; font-size: 0.875rem; }
+    .est-meta div { display: flex; justify-content: space-between; gap: 1rem; }
+    .est-meta dt { color: rgba(243, 249, 210, 0.7); }
+    .est-meta dd { margin: 0; text-align: right; font-weight: 600; }
+    .est-alert { margin-top: 1rem; border-radius: 0.9rem; background: rgba(243, 249, 210, 0.08); padding: 0.7rem 0.9rem; font-size: 0.8125rem; color: rgba(243, 249, 210, 0.85); }
+    .est-nudge { margin-top: 1rem; border-radius: 0.9rem; border: 1px dashed rgba(192, 214, 132, 0.55); padding: 0.75rem 0.9rem; font-size: 0.8125rem; color: rgba(243, 249, 210, 0.9); }
+    .est-nudge strong { color: #C0D684; }
+    .est-alert[hidden], .est-nudge[hidden] { display: none; }
+    .est-actions { margin-top: 1.5rem; display: grid; gap: 0.6rem; }
+    .est-actions > a { width: 100%; }
+    .est-summary .btn-secondary { background: rgba(243, 249, 210, 0.12); }
+    .est-links { margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.25rem; }
+    .est-link { background: none; border: 0; padding: 0.25rem 0; font-size: 0.8125rem; font-weight: 600; color: rgba(243, 249, 210, 0.75); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .est-link:hover { color: #fff; }
+    .est-fineprint { margin-top: 1rem; font-size: 0.75rem; line-height: 1.5; color: rgba(243, 249, 210, 0.6); }
+    .est-fineprint a { color: inherit; text-decoration: underline; }
+
+    /* Formulaire */
+    .est-devis { scroll-margin-top: 5rem; }
+    .est-recap { white-space: pre-wrap; word-break: break-word; border-radius: 1rem; background: rgba(61, 11, 55, 0.05); padding: 1rem 1.1rem; font-family: inherit; font-size: 0.8125rem; line-height: 1.6; color: rgba(26, 26, 26, 0.8); }
+
+    /* Barre mobile */
+    .est-mobilebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom)); background: #3D0B37; color: #F3F9D2; box-shadow: 0 -12px 30px -12px rgba(0, 0, 0, 0.35); transform: translateY(110%); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .est-mobilebar.is-visible { transform: translateY(0); }
+    .est-mobilebar-label { display: block; font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #C9E4A6; }
+    .est-mobilebar-total { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: 1.25rem; color: #fff; font-variant-numeric: tabular-nums; }
+    .est-mobilebar button { flex-shrink: 0; border: 0; border-radius: 999px; background: #C0D684; padding: 0.6rem 1.1rem; font-size: 0.875rem; font-weight: 700; color: #3D0B37; cursor: pointer; }
+    @media (min-width: 1024px) { .est-mobilebar { display: none; } }
+    @media (max-width: 1023px) {
+      body.est-has-bar .contact-fab,
+      body.est-has-bar .back-to-top,
+      body.est-has-bar .storage-notice { bottom: 5.5rem; }
+    }
+
+    /* Mode sombre */
+    html.dark .est-step { background: rgba(243, 249, 210, 0.04); box-shadow: 0 0 0 1px rgba(243, 249, 210, 0.1); }
+    html.dark .est-step-title,
+    html.dark .est-choice-title,
+    html.dark .est-suggest { color: #F3F9D2; }
+    html.dark .est-step-hint,
+    html.dark .est-choice-desc { color: rgba(243, 249, 210, 0.68); }
+    html.dark .est-subtitle { color: #C9E4A6; }
+    html.dark .est-choice-box { background: rgba(243, 249, 210, 0.04); border-color: rgba(243, 249, 210, 0.12); }
+    html.dark .est-choice:hover .est-choice-box { border-color: rgba(243, 249, 210, 0.3); }
+    html.dark .est-choice input:checked + .est-choice-box { border-color: #C0D684; background: rgba(192, 214, 132, 0.12); }
+    html.dark .est-choice input:focus-visible + .est-choice-box { outline-color: #C0D684; }
+    html.dark .est-tick { border-color: rgba(243, 249, 210, 0.3); }
+    html.dark .est-choice input:checked + .est-choice-box .est-tick { border-color: #C0D684; background: #C0D684; }
+    html.dark .est-choice input:checked + .est-choice-box .est-tick::after { border-color: #3D0B37; }
+    html.dark .est-choice-price { color: #C9E4A6; }
+    html.dark .est-choice-price.is-included { color: #C0D684; }
+    html.dark .est-note { background: rgba(192, 214, 132, 0.1); color: rgba(243, 249, 210, 0.85); }
+    html.dark .est-suggest { border-color: rgba(243, 249, 210, 0.2); }
+    html.dark .est-summary,
+    html.dark .est-mobilebar { background: #4E1446; }
+    html.dark .est-summary { box-shadow: 0 0 0 1px rgba(243, 249, 210, 0.12); }
+    html.dark .est-recap { background: rgba(243, 249, 210, 0.05); color: rgba(243, 249, 210, 0.8); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .est-choice-box, .est-tick, .est-mobilebar { transition: none; }
+      .est-choice:hover .est-choice-box { transform: none; }
+      .is-bump { animation: none; }
+    }
+    @media print {
+      .est-mobilebar, .est-actions, .est-links, .est-devis { display: none !important; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://kreapro.re/" },
+      { "@type": "ListItem", "position": 2, "name": "Tarifs", "item": "https://kreapro.re/prix.html" },
+      { "@type": "ListItem", "position": 3, "name": "Simulateur de prix", "item": "https://kreapro.re/estimation.html" }
+    ]
+  }
+  </script>
+</head>
+<body data-fx>
+  <a href="#main" class="skip-link">Aller au contenu principal</a>
+  <div class="progress-bar no-print" aria-hidden="true"><div class="progress-bar-fill" data-progress-fill></div></div>
+
+  <!-- Sprite d'icônes réutilisable -->
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="icon-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.902.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.908.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="icon-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="icon-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 9-9 4 0 8 3 8 8a7 7 0 0 1-7 7c-1 0-2-.2-3-1z"/><path d="M4 13c3-1 6-3 9-9"/></symbol>
+    <symbol id="icon-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+  </svg>
+
+  <!-- ===== HEADER ===== -->
+  <div data-kap-numerik-banner class="no-print bg-willow-green px-4 py-2 text-center text-xs font-semibold text-midnight-violet sm:text-sm">
+    <a href="prix.html#aide-kap-numerik" class="hover:underline">Aide Région Réunion (Kap Numérik) : en pause pour le moment — en savoir plus</a>
+  </div>
+  <header class="sticky top-0 z-40 border-b border-midnight-violet/5 bg-cream/80 backdrop-blur-md dark:border-cream/10 dark:bg-midnight-violet/85">
+    <div class="container-page flex h-20 items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5" aria-label="KréaPro — Accueil">
+        <img src="assets/img/logo/kreapro-symbole.svg" alt="" width="36" height="36" class="h-9 w-9 shrink-0" />
+        <span class="font-heading text-lg font-bold text-midnight-violet sm:text-xl dark:text-cream">Kréa<span class="text-blackberry-cream dark:text-tea-green">Pro</span></span>
+      </a>
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Navigation principale">
+        <a data-nav-link href="index.html" class="nav-link px-2">Accueil</a>
+        <a data-nav-link href="services.html" class="nav-link px-2">Services</a>
+        <a data-nav-link href="prix.html" class="nav-link px-2">Tarifs</a>
+        <a data-nav-link href="portfolio.html" class="nav-link px-2">Portfolio</a>
+        <a data-nav-link href="a-propos.html" class="nav-link px-2">À propos</a>
+        <button type="button" data-search-open class="ml-2 inline-flex h-10 w-10 items-center justify-center rounded-full text-midnight-violet/80 transition-colors hover:bg-midnight-violet/5 hover:text-midnight-violet dark:text-cream/80 dark:hover:bg-cream/10 dark:hover:text-cream" aria-label="Rechercher sur le site">
+          <svg class="h-5 w-5"><use href="#icon-search" /></svg>
+        </button>
+        <button type="button" data-theme-toggle class="inline-flex h-10 w-10 items-center justify-center rounded-full text-midnight-violet/80 transition-colors hover:bg-midnight-violet/5 hover:text-midnight-violet dark:text-cream/80 dark:hover:bg-cream/10 dark:hover:text-cream" aria-pressed="false" aria-label="Basculer le mode sombre">
+          <svg class="h-5 w-5 dark:hidden"><use href="#icon-moon" /></svg>
+          <svg class="hidden h-5 w-5 dark:block"><use href="#icon-sun" /></svg>
+        </button>
+        <a href="contact.html" class="btn-primary !min-h-0 ml-2 px-5 py-2.5 text-sm">Parlons de votre projet</a>
+      </nav>
+      <button data-nav-toggle type="button" class="inline-flex items-center justify-center rounded-full p-2.5 text-midnight-violet dark:text-cream md:hidden" aria-expanded="false" aria-label="Ouvrir le menu">
+        <svg class="h-6 w-6"><use href="#icon-menu" /></svg>
+      </button>
+    </div>
+    <div data-nav-menu class="hidden flex-col gap-1 border-t border-midnight-violet/5 bg-cream px-5 pb-6 pt-3 dark:border-cream/10 dark:bg-midnight-violet md:hidden">
+      <a href="index.html" class="rounded-lg px-3 py-3 text-sm font-semibold text-midnight-violet/80 transition-colors hover:bg-midnight-violet/5 dark:text-cream/80 dark:hover:bg-cream/5">Accueil</a>
+      <a href="services.html" class="rounded-lg px-3 py-3 text-sm font-semibold text-midnight-violet/80 transition-colors hover:bg-midnight-violet/5 dark:text-cream/80 dark:hover:bg-cream/5">Services</a>
+      <a href="prix.html" class="rounded-lg px-3 py-3 text-sm font-semibold text-midnight-violet transition-colors hover:bg-midnight-violet/5 dark:text-cream dark:hover:bg-cream/5">Tarifs</a>
+      <a href="portfolio.html" class="rounded-lg px-3 py-3 text-sm font-semibold text-midnight-violet/80 transition-colors hover:bg-midnight-violet/5 dark:text-cream/80 dark:hover:bg-cream/5">Portfolio</a>
+      <a href="a-propos.html" class="rounded-lg px-3 py-3 text-sm font-semibold text-midnight-violet/80 transition-colors hover:bg-midnight-violet/5 dark:text-cream/80 dark:hover:bg-cream/5">À propos</a>
+      <div class="mt-2 flex items-center gap-2 border-t border-midnight-violet/5 pt-3 dark:border-cream/10">
+        <button type="button" data-search-open class="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-midnight-violet/10 px-4 py-2.5 text-sm font-semibold text-midnight-violet transition-colors hover:bg-midnight-violet/5 dark:border-cream/15 dark:text-cream dark:hover:bg-cream/5">
+          <svg class="h-4 w-4"><use href="#icon-search" /></svg> Rechercher
+        </button>
+        <button type="button" data-theme-toggle class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-midnight-violet/10 text-midnight-violet transition-colors hover:bg-midnight-violet/5 dark:border-cream/15 dark:text-cream dark:hover:bg-cream/5" aria-pressed="false" aria-label="Basculer le mode sombre">
+          <svg class="h-5 w-5 dark:hidden"><use href="#icon-moon" /></svg>
+          <svg class="hidden h-5 w-5 dark:block"><use href="#icon-sun" /></svg>
+        </button>
+      </div>
+      <a href="contact.html" class="btn-primary mt-2">Parlons de votre projet</a>
+    </div>
+  </header>
+  <main id="main">
+    <!-- ===== HERO ===== -->
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-tea-green/40 via-cream to-cream dark:from-blackberry-cream/15 dark:via-midnight-violet dark:to-midnight-violet"></div>
+      <div class="absolute -right-24 -top-24 -z-10 h-96 w-96 rounded-full bg-willow-green/25 blur-[100px]"></div>
+      <div class="container-page py-16 text-center" data-reveal>
+        <p class="section-eyebrow justify-center">
+          <svg class="h-4 w-4"><use href="#icon-leaf" /></svg>
+          Simulateur de prix
+        </p>
+        <h1 class="mx-auto max-w-2xl text-4xl leading-tight sm:text-5xl">Combien coûte votre site&nbsp;? Estimez-le en 1&nbsp;minute.</h1>
+        <p class="mx-auto mt-6 max-w-xl text-lg text-ink/80">Choisissez ce dont vous avez besoin : le prix se met à jour en direct. Sans inscription, sans engagement.</p>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <span class="badge">Prix TTC</span>
+          <span class="badge">Payé à la livraison</span>
+          <span class="badge">Site 100 % à vous</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SIMULATEUR =====
+         Choix générés par assets/js/estimation.js à partir de KREAPRO_TARIFS
+         (seule source des prix et des options). -->
+    <section class="container-page pb-16" aria-label="Simulateur de prix">
+      <noscript>
+        <p class="rounded-xl bg-willow-green/15 px-4 py-3 text-sm text-ink/75">Le simulateur a besoin de JavaScript. Consultez nos <a href="prix.html" class="font-semibold underline">tarifs</a> ou <a href="contact.html" class="font-semibold underline">demandez un devis gratuit</a>.</p>
+      </noscript>
+
+      <div class="est-layout" data-estimateur>
+        <div class="est-steps">
+
+          <div class="est-step" role="group" aria-labelledby="est-t1">
+            <div class="est-step-head">
+              <span class="est-step-num" aria-hidden="true">1</span>
+              <div>
+                <h2 id="est-t1" class="est-step-title">Votre projet et votre activité</h2>
+                <p class="est-step-hint">On coche pour vous les options utiles à votre métier.</p>
+              </div>
+            </div>
+            <div class="est-choices est-choices--duo" role="radiogroup" aria-label="Votre projet" data-est-projets></div>
+            <div class="est-choices" role="radiogroup" aria-label="Votre activité" data-est-activites></div>
+          </div>
+
+          <div class="est-step" role="group" aria-labelledby="est-t2">
+            <div class="est-step-head">
+              <span class="est-step-num" aria-hidden="true">2</span>
+              <div>
+                <h2 id="est-t2" class="est-step-title">Taille du site</h2>
+                <p class="est-step-hint">Pas sûr&nbsp;? Comptez une page par service, plus l'accueil et le contact.</p>
+              </div>
+            </div>
+            <div class="est-choices est-choices--compact" role="radiogroup" aria-labelledby="est-t2" data-est-pages></div>
+          </div>
+
+          <div class="est-step" role="group" aria-labelledby="est-t3">
+            <div class="est-step-head">
+              <span class="est-step-num" aria-hidden="true">3</span>
+              <div>
+                <h2 id="est-t3" class="est-step-title">Fonctionnalités</h2>
+                <p class="est-step-hint">Le prix affiché tient compte de ce que la formule inclut déjà.</p>
+              </div>
+            </div>
+            <p class="est-note" data-est-note hidden>Suggestions pour «&nbsp;<span data-est-note-label></span>&nbsp;» cochées. Ajustez librement.</p>
+            <button type="button" class="est-suggest" data-est-suggest hidden>Cocher les suggestions pour «&nbsp;<span data-est-suggest-label></span>&nbsp;»</button>
+            <div class="est-choices" data-est-options></div>
+          </div>
+
+          <div class="est-step" role="group" aria-labelledby="est-t4">
+            <div class="est-step-head">
+              <span class="est-step-num" aria-hidden="true">4</span>
+              <div>
+                <h2 id="est-t4" class="est-step-title">Logo, textes et photos</h2>
+                <p class="est-step-hint">Ce que vous avez déjà, et ce que vous préférez nous confier.</p>
+              </div>
+            </div>
+            <p id="est-t4-logo" class="est-subtitle">Logo</p>
+            <div class="est-choices est-choices--compact" role="radiogroup" aria-labelledby="est-t4-logo" data-est-logo></div>
+            <p id="est-t4-textes" class="est-subtitle">Textes</p>
+            <div class="est-choices est-choices--compact" role="radiogroup" aria-labelledby="est-t4-textes" data-est-textes></div>
+            <p id="est-t4-photos" class="est-subtitle">Photos</p>
+            <div class="est-choices est-choices--compact" role="radiogroup" aria-labelledby="est-t4-photos" data-est-photos></div>
+          </div>
+
+          <div class="est-step" role="group" aria-labelledby="est-t5">
+            <div class="est-step-head">
+              <span class="est-step-num" aria-hidden="true">5</span>
+              <div>
+                <h2 id="est-t5" class="est-step-title">Après la mise en ligne</h2>
+                <p class="est-step-hint">Optionnel et sans engagement : le site vous appartient dès la livraison.</p>
+              </div>
+            </div>
+            <div class="est-choices" data-est-abonnements></div>
+          </div>
+        </div>
+
+        <!-- Résumé : collant sur grand écran, en fin de parcours sur mobile -->
+        <aside class="est-summary" data-est-summary aria-labelledby="est-resume-titre">
+          <h2 id="est-resume-titre" class="est-summary-label">Votre estimation</h2>
+          <p class="est-total" data-est-bump><span class="est-total-prefix" data-est-prefix></span><span data-est-total>790 €</span></p>
+          <p class="est-total-sub">Création du site, TTC · payée à la livraison</p>
+          <p class="sr-only" aria-live="polite" data-est-live></p>
+
+          <p class="est-formule">Formule conseillée <strong data-est-formule>Salazie</strong> <span data-est-formule-pages>1 page</span></p>
+
+          <p class="est-block-title">Détail</p>
+          <ul class="est-lines" data-est-lignes></ul>
+
+          <p class="est-block-title">Inclus</p>
+          <ul class="est-included" data-est-inclus></ul>
+
+          <dl class="est-meta">
+            <div><dt>Délai estimé</dt><dd data-est-delai>2 à 3 semaines</dd></div>
+            <div><dt>Abonnements</dt><dd data-est-abonnements-total>Aucun</dd></div>
+          </dl>
+
+          <p class="est-alert" data-est-surdevis hidden>Certains éléments (vente en ligne, grand site) seront chiffrés précisément après un échange.</p>
+          <p class="est-nudge" data-est-nudge hidden>Pour environ <strong data-est-nudge-ecart></strong> de plus, la formule <strong data-est-nudge-formule></strong> vous apporte aussi : <span data-est-nudge-gains></span>.</p>
+
+          <div class="est-actions">
+            <a href="#devis" class="btn-primary">Recevoir mon devis détaillé</a>
+            <a href="https://wa.me/262693860802" target="_blank" rel="noopener" class="btn-secondary" data-est-whatsapp>
+              <svg class="h-4 w-4"><use href="#icon-chat" /></svg>
+              Envoyer sur WhatsApp
+            </a>
+          </div>
+          <div class="est-links">
+            <button type="button" class="est-link" data-est-share>Copier le lien de mon estimation</button>
+            <button type="button" class="est-link" data-est-reset>Recommencer</button>
+          </div>
+          <p class="est-fineprint">Estimation indicative, établie à partir de nos <a href="prix.html">tarifs publics</a>. Le devis définitif est fait après un échange gratuit, sans engagement.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== DEMANDE DE DEVIS ===== -->
+    <section id="devis" class="est-devis bg-white/50 py-16">
+      <div class="container-page">
+        <div class="mx-auto max-w-3xl">
+          <h2 class="section-title text-center">Recevez votre devis détaillé, gratuit</h2>
+          <p class="mx-auto mt-3 max-w-xl text-center text-ink/70">Votre estimation est jointe automatiquement. Réponse sous 24&nbsp;h, par e-mail ou WhatsApp.</p>
+
+          <div class="mt-8 rounded-xl2 bg-white/70 p-8 shadow-soft ring-1 ring-midnight-violet/5 sm:p-10">
+            <!-- Envoi géré par Web3Forms (même clé que contact.html), via initWeb3Form dans main.js. -->
+            <form data-contact-form data-est-form class="space-y-5" action="https://api.web3forms.com/submit" method="POST" novalidate>
+              <input type="hidden" name="access_key" value="f712c610-b092-47c5-ab7f-7fc9a9440ce0" />
+              <input type="hidden" name="subject" value="Nouvelle estimation — simulateur KréaPro" />
+              <input type="hidden" name="from_name" value="Simulateur KréaPro" />
+              <input type="hidden" name="estimation" value="" />
+              <input type="hidden" name="recapitulatif" value="" />
+              <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" style="display:none !important" />
+              <div class="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="est-name" class="mb-1.5 block text-sm font-semibold text-midnight-violet">Nom complet</label>
+                  <input id="est-name" name="name" type="text" required autocomplete="name" class="w-full rounded-xl border border-midnight-violet/15 bg-white px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-willow-green" placeholder="Votre nom" />
+                </div>
+                <div>
+                  <label for="est-email" class="mb-1.5 block text-sm font-semibold text-midnight-violet">Email</label>
+                  <input id="est-email" name="email" type="email" required autocomplete="email" class="w-full rounded-xl border border-midnight-violet/15 bg-white px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-willow-green" placeholder="vous@exemple.com" />
+                </div>
+              </div>
+              <div class="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="est-phone" class="mb-1.5 block text-sm font-semibold text-midnight-violet">Téléphone <span class="font-normal text-ink/50">(optionnel)</span></label>
+                  <input id="est-phone" name="phone" type="tel" autocomplete="tel" class="w-full rounded-xl border border-midnight-violet/15 bg-white px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-willow-green" placeholder="0692 00 00 00" />
+                </div>
+                <div>
+                  <label for="est-activite" class="mb-1.5 block text-sm font-semibold text-midnight-violet">Nom de votre activité <span class="font-normal text-ink/50">(optionnel)</span></label>
+                  <input id="est-activite" name="entreprise" type="text" autocomplete="organization" class="w-full rounded-xl border border-midnight-violet/15 bg-white px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-willow-green" placeholder="Ex. : Snack Ti Kaz" />
+                </div>
+              </div>
+              <div>
+                <label for="est-message" class="mb-1.5 block text-sm font-semibold text-midnight-violet">Un détail à ajouter&nbsp;? <span class="font-normal text-ink/50">(optionnel)</span></label>
+                <textarea id="est-message" name="message" rows="3" class="w-full resize-none rounded-xl border border-midnight-violet/15 bg-white px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-willow-green" placeholder="Votre ville, une date souhaitée, un site que vous aimez…"></textarea>
+              </div>
+              <div>
+                <p class="mb-1.5 block text-sm font-semibold text-midnight-violet">Votre estimation, envoyée avec votre message</p>
+                <pre class="est-recap" data-est-recap></pre>
+              </div>
+              <label class="flex items-start gap-2.5 text-xs text-ink/60">
+                <input type="checkbox" required class="mt-0.5 h-4 w-4 rounded border-midnight-violet/30 text-willow-green focus:ring-willow-green" />
+                J'accepte que mes informations soient utilisées pour être recontacté(e) au sujet de ma demande.
+              </label>
+              <button type="submit" class="btn-primary w-full sm:w-auto" data-tilt-btn data-loading-label="Envoi en cours…">Envoyer mon estimation</button>
+
+              <div data-contact-error class="hidden rounded-xl bg-blackberry-cream/10 p-4 text-sm text-blackberry-cream">
+                L'envoi n'a pas fonctionné. Merci de nous écrire directement sur
+                <a href="https://wa.me/262693860802" target="_blank" rel="noopener" class="font-semibold underline" data-est-whatsapp>WhatsApp</a>
+                ou à <a href="mailto:contact@kreapro.re" class="font-semibold underline">contact@kreapro.re</a>.
+              </div>
+            </form>
+
+            <div data-contact-confirmation tabindex="-1" class="hidden rounded-xl2 bg-willow-green/20 p-8 text-center outline-none">
+              <svg class="mx-auto h-10 w-10 text-blackberry-cream"><use href="#icon-check-circle" /></svg>
+              <h3 class="mt-4 font-heading text-xl font-bold text-midnight-violet">Merci, votre estimation est bien partie&nbsp;!</h3>
+              <p class="mt-2 text-sm text-ink/70">Nous revenons vers vous sous 24&nbsp;h avec un devis détaillé. Pour une réponse immédiate, écrivez-nous sur WhatsApp.</p>
+            </div>
+          </div>
+
+          <p class="mt-6 text-center text-sm text-ink/60">Vous préférez en parler de vive voix&nbsp;? <a href="https://wa.me/262693860802" target="_blank" rel="noopener" class="font-semibold underline" data-est-whatsapp>Envoyez votre estimation sur WhatsApp</a> ou appelez le <a href="tel:+262693860802" class="font-semibold underline">0693&nbsp;86&nbsp;08&nbsp;02</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Barre d'estimation sur mobile (voir estimation.js) -->
+  <div class="est-mobilebar no-print" data-est-mobilebar>
+    <div>
+      <span class="est-mobilebar-label">Votre estimation</span>
+      <span class="est-mobilebar-total"><span class="est-mobilebar-prefix" data-est-prefix></span><span data-est-total>790 €</span></span>
+    </div>
+    <button type="button" data-est-voir>Voir le détail</button>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-midnight-violet text-cream">
+    <div class="container-page grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <p class="flex items-center gap-2.5">
+          <img src="assets/img/logo/kreapro-symbole-blanc.svg" alt="" width="30" height="30" class="h-8 w-8 shrink-0" />
+          <span class="font-heading text-lg font-bold text-cream">Kréa<span class="text-willow-green">Pro</span></span>
+        </p>
+        <p class="mt-3 text-sm text-cream/70">Sites web et identités visuelles pour les entrepreneurs de La Réunion. Simple, rapide, et 100 % à vous.</p>
+      </div>
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-wide text-tea-green">Navigation</p>
+        <ul class="mt-4 space-y-2 text-sm text-cream/80">
+          <li><a href="index.html" class="hover:text-willow-green">Accueil</a></li>
+          <li><a href="services.html" class="hover:text-willow-green">Services</a></li>
+          <li><a href="prix.html" class="hover:text-willow-green">Tarifs</a></li>
+          <li><a href="portfolio.html" class="hover:text-willow-green">Portfolio</a></li>
+          <li><a href="a-propos.html" class="hover:text-willow-green">À propos</a></li>
+          <li><a href="guides/index.html" class="hover:text-willow-green">Guides</a></li>
+          <li><a href="contact.html" class="hover:text-willow-green">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-wide text-tea-green">Contact</p>
+        <ul class="mt-4 space-y-2 text-sm text-cream/80">
+          <li><a href="mailto:contact@kreapro.re" class="inline-flex items-center gap-2 hover:text-willow-green"><svg class="h-4 w-4"><use href="#icon-mail" /></svg> contact@kreapro.re</a></li>
+          <li><a href="https://wa.me/262693860802" target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:text-willow-green"><svg class="h-4 w-4"><use href="#icon-chat" /></svg> WhatsApp</a></li>
+          <li class="inline-flex items-center gap-2"><svg class="h-4 w-4"><use href="#icon-map-pin" /></svg> Saint-Denis, La Réunion (974)</li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-wide text-tea-green">Informations</p>
+        <ul class="mt-4 space-y-2 text-sm text-cream/80">
+          <li><a href="mentions-legales.html" class="hover:text-willow-green">Mentions légales</a></li>
+          <li><a href="politique-confidentialite.html" class="hover:text-willow-green">Politique de confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Newsletter — même service Web3Forms que le formulaire de contact. -->
+    <div class="no-print border-t border-cream/10">
+      <div class="container-page flex flex-col items-center justify-between gap-4 py-8 sm:flex-row">
+        <div class="text-center sm:text-left">
+          <p class="font-heading text-base font-bold text-cream">Un conseil utile par mois, pas plus.</p>
+          <p class="mt-1 text-sm text-cream/70">Visibilité locale et astuces web pour votre activité. Zéro sollicitation, désinscription en un clic.</p>
+        </div>
+        <form data-newsletter-form action="https://api.web3forms.com/submit" method="POST" class="flex w-full max-w-sm flex-col gap-2.5 sm:w-auto sm:flex-row" novalidate>
+          <input type="hidden" name="access_key" value="f712c610-b092-47c5-ab7f-7fc9a9440ce0" />
+          <input type="hidden" name="subject" value="Nouvelle inscription newsletter — site KréaPro" />
+          <input type="hidden" name="from_name" value="Newsletter KréaPro" />
+          <label for="newsletter-email" class="sr-only">Adresse e-mail</label>
+          <input id="newsletter-email" name="email" type="email" required autocomplete="email" placeholder="Votre e-mail" class="newsletter-input" />
+          <button type="submit" data-loading-label="Inscription…" class="btn-primary !min-h-0 px-5 py-3 text-sm">S'inscrire</button>
+        </form>
+        <div data-newsletter-confirmation tabindex="-1" class="hidden max-w-sm rounded-xl2 bg-willow-green/15 px-5 py-3 text-center text-sm font-semibold text-tea-green sm:text-left" role="status">
+          Merci, vous êtes inscrit(e) ! Vous recevrez nos prochains conseils par e-mail.
+        </div>
+        <p data-newsletter-error class="hidden text-sm text-red-300" role="alert">L'inscription a échoué. Réessayez, ou écrivez-nous directement à contact@kreapro.re.</p>
+      </div>
+    </div>
+
+    <div class="border-t border-cream/10">
+      <div class="container-page flex flex-col items-center justify-between gap-3 py-6 text-xs text-cream/60 sm:flex-row">
+        <p>© 2026 KréaPro. Tous droits réservés.</p>
+        <div class="flex gap-4">
+          <a href="mentions-legales.html" class="hover:text-cream">Mentions légales</a>
+          <a href="politique-confidentialite.html" class="hover:text-cream">Politique de confidentialité</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bouton de contact flottant (WhatsApp / e-mail / téléphone) -->
+  <div class="contact-fab no-print">
+    <div data-fab-menu class="contact-fab-menu hidden">
+      <a href="https://wa.me/262693860802?text=Bonjour%20KréaPro%2C%20je%20souhaite%20discuter%20d%27un%20projet." target="_blank" rel="noopener" class="contact-fab-item">
+        <svg class="h-4 w-4"><use href="#icon-chat" /></svg> WhatsApp
+      </a>
+      <a href="mailto:contact@kreapro.re" class="contact-fab-item">
+        <svg class="h-4 w-4"><use href="#icon-mail" /></svg> Email
+      </a>
+      <a href="tel:+262693860802" class="contact-fab-item">
+        <svg class="h-4 w-4"><use href="#icon-phone" /></svg> Appeler
+      </a>
+    </div>
+    <button type="button" data-fab-toggle class="contact-fab-toggle" aria-expanded="false" aria-label="Options de contact">
+      <svg class="h-6 w-6"><use href="#icon-chat" /></svg>
+    </button>
+  </div>
+
+  <!-- Retour en haut de page -->
+  <button type="button" data-back-to-top class="back-to-top no-print" aria-label="Retour en haut de page">
+    <svg class="h-5 w-5"><use href="#icon-arrow-up" /></svg>
+  </button>
+
+  <!-- Recherche du site -->
+  <div data-search-backdrop class="search-modal-backdrop no-print hidden">
+    <div class="search-modal" role="dialog" aria-modal="true" aria-label="Recherche">
+      <div class="flex items-center gap-3">
+        <svg class="h-5 w-5 shrink-0 text-midnight-violet/50 dark:text-cream/50"><use href="#icon-search" /></svg>
+        <input type="search" data-search-input aria-label="Rechercher une page" class="search-modal-input" placeholder="Rechercher une page…" />
+      </div>
+      <div data-search-results class="mt-4 max-h-80 space-y-1 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Bandeau d'information sur le stockage local -->
+  <div data-storage-notice class="storage-notice hidden no-print">
+    <div class="storage-notice-inner">
+      <p>Stockage local utilisé uniquement pour votre préférence d'affichage. Aucun cookie de suivi.</p>
+      <button type="button" data-storage-dismiss class="shrink-0 rounded-full bg-midnight-violet px-4 py-1.5 text-xs font-semibold text-cream transition-colors hover:brightness-110 dark:bg-cream dark:text-midnight-violet">J'ai compris</button>
+    </div>
+  </div>
+
+  <script src="assets/js/search-index.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/estimation.js" defer></script>
+</body>
+</html>

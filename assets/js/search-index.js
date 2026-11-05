@@ -20,6 +20,11 @@ window.KREAPRO_SEARCH_INDEX = [
     description: "Prix d'un site internet à La Réunion : 790 €, 1 490 € ou 2 690 €. SEO local inclus, site 100 % à vous, sans abonnement obligatoire.",
   },
   {
+    title: "Simulateur de prix",
+    url: "estimation.html",
+    description: "Estimez en 1 minute le prix de votre site internet à La Réunion : pages, réservation, logo, textes… Le prix se calcule en direct, dès 790 € TTC, payé à la livraison.",
+  },
+  {
     title: "Portfolio",
     url: "portfolio.html",
     description: "Exemples de sites vitrines pour artisans, restaurants, salons et commerces de La Réunion : ce que KréaPro peut créer pour votre activité.",
