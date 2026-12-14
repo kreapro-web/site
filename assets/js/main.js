@@ -130,6 +130,108 @@ function initScrollReveal() {
   items.forEach((item) => observer.observe(item));
 }
 
+// Feuillage : des frondes de fanjan sortent des bords à l'arrivée d'une section
+// et repartent vers les côtés quand elle s'en va. Décor pur : ajouté ici pour que
+// le HTML reste propre, invisible aux lecteurs d'écran, sans effet sur les clics.
+function initFeuillage() {
+  const main = document.querySelector("main");
+  if (!main || !("IntersectionObserver" in window)) return;
+
+  let sections = Array.from(main.querySelectorAll(":scope > section"));
+  // La 404 n'a pas de section ; les pages légales (colonne de texte) restent nues.
+  if (!sections.length) {
+    if (main.classList.contains("container-page")) return;
+    sections = [main];
+  } else if (sections.length > 1) {
+    sections.pop(); // le bas de page a déjà sa rangée de fanjans
+  }
+
+  const groups = [];
+  const addGroup = (section, side, top, wideOnly) => {
+    const group = document.createElement("div");
+    group.className = `feuillage feuillage--${side}${wideOnly ? " feuillage--large" : ""}`;
+    group.setAttribute("aria-hidden", "true");
+    group.style.setProperty("--haut", `${top}%`);
+    ["prune", "verte", "claire"].forEach((name) => {
+      const frond = document.createElement("span");
+      frond.className = `fronde fronde--${name}`;
+      frond.appendChild(document.createElement("i"));
+      group.appendChild(frond);
+    });
+    section.classList.add("porte-feuillage");
+    section.appendChild(group);
+    groups.push(group);
+  };
+
+  // Mesurer avant d'ajouter, pour ne pas forcer plusieurs mises en page.
+  const heights = sections.map((section) => section.offsetHeight);
+  // Sur petit écran le feuillage vit dans l'espace sous la section : s'il est
+  // trop court, on le réserve aux grands écrans pour ne jamais passer sous un texte.
+  const tight = sections.map((section) => parseFloat(getComputedStyle(section).paddingBottom) < 60);
+  let left = true;
+  sections.forEach((section, index) => {
+    if (heights[index] < 260) return;
+    if (index === 0) {
+      addGroup(section, "gauche", 34, false);
+      addGroup(section, "droite", 8, false);
+      return;
+    }
+    // Une section très longue reçoit un groupe de plus, de l'autre côté.
+    const count = Math.max(1, Math.min(3, Math.round(heights[index] / 1100)));
+    for (let i = 0; i < count; i += 1) {
+      addGroup(section, left ? "gauche" : "droite", Math.round(((i + 0.3) / count) * 100), i > 0 || tight[index]);
+      left = !left;
+    }
+  });
+  if (!groups.length) return;
+  main.classList.add("a-feuillage");
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    groups.forEach((group) => group.classList.add("est-sorti"));
+    return;
+  }
+
+  const visible = new Set();
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(({ target, intersectionRatio }) => {
+        const isOut = intersectionRatio >= 0.3;
+        target.classList.toggle("est-sorti", isOut);
+        if (isOut) {
+          visible.add(target);
+        } else {
+          visible.delete(target);
+          target.style.removeProperty("--vent");
+        }
+      });
+    },
+    { threshold: [0, 0.3], rootMargin: "-12% 0px -6% 0px" }
+  );
+  groups.forEach((group) => observer.observe(group));
+
+  // Un léger coup de vent suit le défilement, puis retombe.
+  let lastY = window.scrollY;
+  let ticking = false;
+  let calm;
+  const blow = (degrees) => visible.forEach((group) => group.style.setProperty("--vent", `${degrees}deg`));
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const delta = window.scrollY - lastY;
+        lastY = window.scrollY;
+        ticking = false;
+        blow(Math.max(-7, Math.min(7, delta * 0.2)).toFixed(1));
+        clearTimeout(calm);
+        calm = setTimeout(() => blow(0), 140);
+      });
+    },
+    { passive: true }
+  );
+}
+
 // Compact the sticky header visually without changing its layout box.
 function initCompactHeader() {
   const header = document.querySelector("header");
@@ -452,6 +554,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initPortfolioFilters();
   initHeroEntrance();
   initScrollReveal();
+  initFeuillage();
   initCompactHeader();
   initActiveNavLink();
   initDarkMode();

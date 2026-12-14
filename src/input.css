@@ -1317,7 +1317,103 @@ html.dark .footer-foret::before { filter: brightness(1.9) saturate(0.7); }
 }
 
 @media print {
-  .hero-scene-media, .cta-scene-media, .footer-foret::before { display: none !important; }
+  .feuillage, .hero-scene-media, .cta-scene-media, .footer-foret::before { display: none !important; }
+}
+
+/* ===== Feuillage vivant =====
+   Des frondes de fanjan sortent des bords de l'écran quand une section arrive,
+   puis repartent vite vers les côtés quand elle s'en va (classe .est-sorti,
+   posée par initFeuillage dans main.js). Elles restent dans les marges, sous le
+   contenu, ne captent aucun clic et se calment dès que l'on arrête de défiler. */
+main.a-feuillage { overflow-x: clip; }
+.porte-feuillage { position: relative; isolation: isolate; }
+.feuillage {
+  --f: 5rem;
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  width: calc(var(--f) * 1.25);
+  height: calc(var(--f) * 0.8);
+  margin: 0 !important;
+  pointer-events: none;
+}
+.feuillage--droite {
+  left: auto;
+  right: calc(50% - 50vw);
+  transform: scaleX(-1);
+}
+.feuillage--large { display: none; }
+.fronde {
+  --h: calc(var(--f) * var(--taille));
+  position: absolute;
+  bottom: calc(var(--f) * var(--bas));
+  left: calc(var(--f) * var(--bord) - var(--h) * 0.292);
+  width: calc(var(--h) * 0.826);
+  height: var(--h);
+  transform-origin: 35.4% 100%;
+  transform: translateX(calc(var(--f) * -1.7)) rotate(calc(var(--angle) - 40deg));
+  transition: transform 620ms cubic-bezier(0.55, 0, 0.85, 0.35);
+}
+.est-sorti .fronde {
+  transform: translateX(0) rotate(var(--angle));
+  transition: transform 1100ms cubic-bezier(0.2, 1.2, 0.36, 1) var(--attente);
+}
+.fronde i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--feuille) 0 0 / 100% 100% no-repeat;
+  transform-origin: 35.4% 100%;
+  transform: rotate(var(--vent, 0deg));
+  transition: transform 900ms ease-out;
+}
+.est-sorti .fronde i { animation: kp-brise 5s ease-in-out calc(var(--attente) + 900ms) both; }
+.fronde--prune { --feuille: url("../img/illustrations/fronde-prune.webp"); --taille: 1.2; --bord: -0.16; --bas: 0.7; --angle: 6deg; --attente: 0ms; display: none; }
+.fronde--verte { --feuille: url("../img/illustrations/fronde-verte.webp"); --taille: 0.95; --bord: -0.05; --bas: 0.42; --angle: 84deg; --attente: 90ms; }
+.fronde--claire { --feuille: url("../img/illustrations/fronde-claire.webp"); --taille: 0.8; --bord: -0.05; --bas: 0.3; --angle: 52deg; --attente: 180ms; }
+html.dark .feuillage { opacity: 0.8; }
+
+/* La brise s'éteint d'elle-même en cinq secondes */
+@keyframes kp-brise {
+  0%, 100% { rotate: 0deg; }
+  14% { rotate: 3.2deg; }
+  32% { rotate: -2.4deg; }
+  52% { rotate: 1.6deg; }
+  72% { rotate: -0.9deg; }
+  88% { rotate: 0.3deg; }
+}
+
+@media (min-width: 1280px) {
+  .feuillage {
+    --f: min(calc((50vw - 34rem) * 0.85), 18rem);
+    bottom: auto;
+    top: var(--haut, 30%);
+    height: calc(var(--f) * 1.9);
+  }
+  .feuillage--large { display: block; }
+  .fronde--prune { display: block; }
+  .fronde--verte { --taille: 1.08; --bord: -0.08; --angle: 62deg; }
+  .fronde--claire { --taille: 0.95; --bord: -0.07; --bas: 0.5; --angle: 18deg; }
+}
+
+/* Les trois crosses de la méthode poussent à leur arrivée */
+.methode-etapes .motion-enter img {
+  transform-origin: 50% 100%;
+  animation: kp-pousse 520ms var(--kp-ease) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+@keyframes kp-pousse {
+  from { transform: scale(0.6) rotate(-9deg); }
+  to { transform: none; }
+}
+
+@supports not (overflow: clip) {
+  .feuillage { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fronde, .est-sorti .fronde, .fronde i { transition: none; }
+  .est-sorti .fronde i, .methode-etapes .motion-enter img { animation: none !important; }
 }
 
 /* ===== Impression =====
