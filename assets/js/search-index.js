@@ -12,27 +12,27 @@ window.KREAPRO_SEARCH_INDEX = [
   {
     title: "Services",
     url: "services.html",
-    description: "Site vitrine, identité visuelle, landing page et réservation en ligne pour artisans et commerces de La Réunion. SEO local inclus, site 100 % à vous.",
+    description: "Site vitrine, logo, réservation en ligne et référencement local pour les artisans et commerces de La Réunion. Un site créé pour vous, et 100 % à vous.",
   },
   {
     title: "Tarifs",
     url: "prix.html",
-    description: "Prix d'un site internet à La Réunion : 790 €, 1 490 € ou 2 690 €. SEO local inclus, site 100 % à vous, sans abonnement obligatoire.",
+    description: "Prix d'un site internet à La Réunion : 790 €, 1 490 € ou 2 690 €. Première année d'hébergement comprise, acompte remboursable, site 100 % à vous.",
   },
   {
     title: "Portfolio",
     url: "portfolio.html",
-    description: "Exemples de sites vitrines pour artisans, restaurants, salons et commerces de La Réunion : ce que KréaPro peut créer pour votre activité.",
+    description: "Exemples de sites pour artisans, restaurants, salons et commerces de La Réunion : trouvez celui qui ressemble à votre activité.",
   },
   {
     title: "À propos",
     url: "a-propos.html",
-    description: "KréaPro, agence web basée à Saint-Denis : des sites clairs et rapides pour les artisans et commerces de toute La Réunion, sans jargon technique.",
+    description: "KréaPro, à Saint-Denis : une seule personne crée votre site internet, du premier appel à la mise en ligne. Pour les artisans et commerces de La Réunion.",
   },
   {
     title: "Contact",
     url: "contact.html",
-    description: "Demandez votre devis gratuit pour un site internet à La Réunion. Réponse sous 24 h par formulaire, e-mail ou WhatsApp au +262 693 86 08 02.",
+    description: "Votre devis gratuit pour un site internet à La Réunion. Appelez ou écrivez sur WhatsApp au +262 693 86 08 02 : réponse sous 24 h, sans engagement.",
   },
   {
     title: "Mentions légales",
@@ -45,24 +45,24 @@ window.KREAPRO_SEARCH_INDEX = [
     description: "Politique de confidentialité et gestion des données personnelles du site de l'agence KréaPro (La Réunion).",
   },
   {
-    title: "Étude de cas — Case Créole Traiteur",
+    title: "Exemple de site — Case Créole Traiteur",
     url: "projets/case-creole-traiteur.html",
-    description: "Étude de cas : démo réalisée par l'agence KréaPro pour une identité visuelle et un site vitrine appliqués à un traiteur créole à Saint-Pierre, La Réunion.",
+    description: "Un exemple de logo, de couleurs et de site pour un traiteur créole à Saint-Pierre, La Réunion : les plats, la carte et la réservation.",
   },
   {
-    title: "Étude de cas — Clairvoie Conseil",
+    title: "Exemple de site — Clairvoie Conseil",
     url: "projets/clairvoie-conseil.html",
-    description: "Étude de cas : démo réalisée par l'agence KréaPro pour l'offre One-Page Conversion, appliquée à un cabinet de conseil en stratégie.",
+    description: "Un exemple de site pour un cabinet de conseil : une seule page claire, de l'expertise à la prise de rendez-vous.",
   },
   {
-    title: "Étude de cas — Épicerie Peï Bio",
+    title: "Exemple de site — Épicerie Peï Bio",
     url: "projets/epicerie-pei-bio.html",
-    description: "Étude de cas : démo réalisée par l'agence KréaPro pour un site vitrine appliqué à un commerce alimentaire bio et local à Saint-André, La Réunion.",
+    description: "Un exemple de site pour une épicerie bio et locale à Saint-André, La Réunion : les producteurs, les horaires et le plan d'accès.",
   },
   {
-    title: "Étude de cas — Plomberie Durand",
+    title: "Exemple de site — Plomberie Durand",
     url: "projets/plombier-durand.html",
-    description: "Étude de cas : démo réalisée par l'agence KréaPro pour l'offre Salazie, appliquée à un artisan plombier.",
+    description: "Un exemple de site pour un artisan plombier à La Réunion : le numéro, la zone et les services visibles en quelques secondes. Offre Salazie, 790 €.",
   },
   {
     title: "La Réunion, portrait d'une île volcanique",
@@ -70,19 +70,19 @@ window.KREAPRO_SEARCH_INDEX = [
     description: "Projet personnel : site éditorial bilingue explorant le patrimoine volcanique de La Réunion (Piton des Neiges, coulées de la Fournaise, flore pionnière).",
   },
   {
-    title: "Étude de cas — Salon Tropical Coiffure",
+    title: "Exemple de site — Salon Tropical Coiffure",
     url: "projets/salon-tropical-coiffure.html",
-    description: "Étude de cas : démo réalisée par l'agence KréaPro pour une landing page de rendez-vous appliquée à un salon de coiffure à Saint-Denis, La Réunion.",
+    description: "Un exemple de site pour un salon de coiffure à Saint-Denis, La Réunion : les prestations, les tarifs et la prise de rendez-vous sur une seule page.",
   },
   {
-    title: "Étude de cas — Ti Kaz Gourmande",
+    title: "Exemple de site — Ti Kaz Gourmande",
     url: "projets/ti-kaz-gourmande.html",
-    description: "Étude de cas : démo réalisée par l'agence KréaPro pour l'offre Site + Fonctionnalité Métier, appliquée à un restaurant avec réservation en ligne.",
+    description: "Un exemple de site pour un restaurant de La Réunion : la carte, l'ambiance et la réservation en ligne depuis un téléphone.",
   },
   {
-    title: "Étude de cas — Villa Bleu Lagon",
+    title: "Exemple de site — Villa Bleu Lagon",
     url: "projets/villa-bleu-lagon.html",
-    description: "Étude de cas : démo réalisée par l'agence KréaPro pour un site de réservation appliqué à un hébergement touristique à Saint-Leu, La Réunion.",
+    description: "Un exemple de site pour une villa d'hôtes à Saint-Leu, La Réunion : les photos, les chambres et la demande de séjour en direct.",
   },
   {
     title: "Guides pratiques",

@@ -587,7 +587,7 @@ function initWeb3Form(formSelector, confirmationSelector, errorSelector) {
         errorBox.classList.remove("hidden");
       } else {
         window.alert(
-          "L'envoi a échoué. Merci de nous écrire directement sur WhatsApp ou à contact@kreapro.re."
+          "L'envoi a échoué. Écrivez-moi directement sur WhatsApp ou à contact@kreapro.re."
         );
       }
     } finally {
