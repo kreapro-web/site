@@ -1317,62 +1317,87 @@ html.dark .footer-foret::before { filter: brightness(1.9) saturate(0.7); }
 }
 
 @media print {
-  .feuillage, .hero-scene-media, .cta-scene-media, .footer-foret::before { display: none !important; }
+  .feuillage-calque, .hero-scene-media, .cta-scene-media, .footer-foret::before { display: none !important; }
 }
 
 /* ===== Feuillage vivant =====
-   Des frondes de fanjan sortent des bords de l'écran quand une section arrive,
-   puis repartent vite vers les côtés quand elle s'en va (classe .est-sorti,
-   posée par initFeuillage dans main.js). Elles restent dans les marges, sous le
-   contenu, ne captent aucun clic et se calment dès que l'on arrête de défiler. */
-main.a-feuillage { overflow-x: clip; }
-.porte-feuillage { position: relative; isolation: isolate; }
-.feuillage {
-  --f: 5rem;
+   Six plantes de l'île (frondes, crosses, vacoa, fanjan, nid-d'oiseau, latanier)
+   sortent des bords de l'écran et repartent vite vers les côtés (classe
+   .est-sorti, posée par initFeuillage dans main.js). Elles vivent dans un calque
+   unique au-dessus de toute la page : jamais coupées par la fin d'un bloc. Le
+   script les place dans l'espace vide entre deux blocs, hors des textes ; elles
+   ne captent aucun clic et restent sous le menu. */
+main.a-feuillage { position: relative; }
+.feuillage-calque {
   position: absolute;
-  z-index: -1;
-  bottom: 0;
-  left: calc(50% - 50vw);
-  width: calc(var(--f) * 1.25);
-  height: calc(var(--f) * 0.8);
+  inset: 0;
+  z-index: 30;
   margin: 0 !important;
+  overflow-x: clip;
+  overflow-y: visible;
   pointer-events: none;
+}
+.feuillage {
+  --f: clamp(4.5rem, calc(var(--bande, 5rem) * 1.1), 7.5rem);
+  position: absolute;
+  top: calc(var(--y, 0px) - var(--f));
+  left: 0;
+  width: calc(var(--f) * 1.2);
+  height: calc(var(--f) * 2);
 }
 .feuillage--droite {
   left: auto;
-  right: calc(50% - 50vw);
+  right: 0;
   transform: scaleX(-1);
 }
 .feuillage--large { display: none; }
-.fronde {
+.pousse {
   --h: calc(var(--f) * var(--taille));
   position: absolute;
   bottom: calc(var(--f) * var(--bas));
-  left: calc(var(--f) * var(--bord) - var(--h) * 0.292);
-  width: calc(var(--h) * 0.826);
+  left: calc(var(--f) * var(--bord) - var(--h) * var(--ratio) * var(--rx));
+  width: calc(var(--h) * var(--ratio));
   height: var(--h);
-  transform-origin: 35.4% 100%;
-  transform: translateX(calc(var(--f) * -1.7)) rotate(calc(var(--angle) - 40deg));
+  transform-origin: calc(var(--rx) * 100%) 100%;
+  transform: translateX(calc(var(--f) * -1.9)) rotate(calc(var(--angle) - 40deg));
   transition: transform 620ms cubic-bezier(0.55, 0, 0.85, 0.35);
 }
-.est-sorti .fronde {
+.pousse:nth-child(2) { --attente: 90ms; }
+.pousse:nth-child(3) { --attente: 180ms; }
+.est-sorti .pousse {
   transform: translateX(0) rotate(var(--angle));
-  transition: transform 1100ms cubic-bezier(0.2, 1.2, 0.36, 1) var(--attente);
+  transition: transform 1100ms cubic-bezier(0.2, 1.2, 0.36, 1) var(--attente, 0ms);
 }
-.fronde i {
+.pousse i {
   display: block;
   width: 100%;
   height: 100%;
-  background: var(--feuille) 0 0 / 100% 100% no-repeat;
-  transform-origin: 35.4% 100%;
+  transform-origin: calc(var(--rx) * 100%) 100%;
   transform: rotate(var(--vent, 0deg));
   transition: transform 900ms ease-out;
 }
-.est-sorti .fronde i { animation: kp-brise 5s ease-in-out calc(var(--attente) + 900ms) both; }
-.fronde--prune { --feuille: url("../img/illustrations/fronde-prune.webp"); --taille: 1.2; --bord: -0.16; --bas: 0.7; --angle: 6deg; --attente: 0ms; display: none; }
-.fronde--verte { --feuille: url("../img/illustrations/fronde-verte.webp"); --taille: 0.95; --bord: -0.05; --bas: 0.42; --angle: 84deg; --attente: 90ms; }
-.fronde--claire { --feuille: url("../img/illustrations/fronde-claire.webp"); --taille: 0.8; --bord: -0.05; --bas: 0.3; --angle: 52deg; --attente: 180ms; }
-html.dark .feuillage { opacity: 0.8; }
+.est-prete .pousse i { background: var(--img) 0 0 / 100% 100% no-repeat; }
+.est-sorti .pousse i { animation: kp-brise 5s ease-in-out calc(var(--attente, 0ms) + 900ms) both; }
+
+/* Composition de chaque plante : racine hors écran, mesures en parts de --f */
+.plante--frondes > :nth-child(1) { --img: url("../img/illustrations/plantes/fronde-prune.webp"); --ratio: 0.827; --rx: 0.353; --bord: -0.16; --taille: 1.15; --bas: 1.12; --angle: 4deg; display: none; }
+.plante--frondes > :nth-child(2) { --img: url("../img/illustrations/plantes/fronde-verte.webp"); --ratio: 0.827; --rx: 0.353; --bord: -0.08; --taille: 0.98; --bas: 1; --angle: 74deg; }
+.plante--frondes > :nth-child(3) { --img: url("../img/illustrations/plantes/fronde-claire.webp"); --ratio: 0.827; --rx: 0.353; --bord: -0.07; --taille: 0.74; --bas: 0.92; --angle: 46deg; }
+.plante--crosses > :nth-child(1) { --img: url("../img/illustrations/plantes/fronde-prune.webp"); --ratio: 0.827; --rx: 0.353; --bord: -0.1; --taille: 0.8; --bas: 0.98; --angle: 90deg; }
+.plante--crosses > :nth-child(2) { --img: url("../img/illustrations/plantes/crosse-deroulee.webp"); --ratio: 0.537; --rx: 0.367; --bord: -0.1; --taille: 0.98; --bas: 1; --angle: 78deg; }
+.plante--crosses > :nth-child(3) { --img: url("../img/illustrations/plantes/crosse-enroulee.webp"); --ratio: 0.657; --rx: 0.475; --bord: -0.07; --taille: 0.74; --bas: 1.42; --angle: 46deg; display: none; }
+.plante--vacoa > :nth-child(1) { --img: url("../img/illustrations/plantes/fronde-verte.webp"); --ratio: 0.827; --rx: 0.353; --bord: -0.08; --taille: 0.85; --bas: 0.82; --angle: 100deg; display: none; }
+.plante--vacoa > :nth-child(2) { --img: url("../img/illustrations/plantes/vacoa.webp"); --ratio: 1.02; --rx: 0.495; --bord: -0.14; --taille: 0.82; --bas: 1; --angle: 86deg; }
+.plante--vacoa > :nth-child(3) { --img: url("../img/illustrations/plantes/fronde-prune.webp"); --ratio: 0.827; --rx: 0.353; --bord: -0.08; --taille: 0.72; --bas: 1.25; --angle: 0deg; display: none; }
+.plante--fanjan > :nth-child(1) { --img: url("../img/illustrations/plantes/fronde-prune.webp"); --ratio: 0.827; --rx: 0.353; --bord: -0.1; --taille: 0.72; --bas: 0.92; --angle: 84deg; }
+.plante--fanjan > :nth-child(2) { --img: url("../img/illustrations/plantes/fanjan.webp"); --ratio: 0.847; --rx: 0.415; --bord: -0.16; --taille: 1.02; --bas: 1; --angle: 82deg; }
+.plante--fanjan > :nth-child(3) { --img: url("../img/illustrations/plantes/fronde-claire.webp"); --ratio: 0.827; --rx: 0.353; --bord: -0.08; --taille: 0.7; --bas: 1.2; --angle: -2deg; display: none; }
+.plante--nid > :nth-child(1) { --img: url("../img/illustrations/plantes/crosse-enroulee.webp"); --ratio: 0.657; --rx: 0.475; --bord: -0.06; --taille: 0.6; --bas: 1.62; --angle: 50deg; display: none; }
+.plante--nid > :nth-child(2) { --img: url("../img/illustrations/plantes/nid-oiseau.webp"); --ratio: 1.25; --rx: 0.493; --bord: -0.1; --taille: 0.78; --bas: 1; --angle: 90deg; }
+.plante--nid > :nth-child(3) { --img: url("../img/illustrations/plantes/crosse-deroulee.webp"); --ratio: 0.537; --rx: 0.367; --bord: -0.06; --taille: 0.5; --bas: 0.62; --angle: 118deg; display: none; }
+.plante--latanier > :nth-child(1) { --img: url("../img/illustrations/plantes/latanier-prune.webp"); --ratio: 0.864; --rx: 0.501; --bord: -0.1; --taille: 0.9; --bas: 1.18; --angle: 14deg; display: none; }
+.plante--latanier > :nth-child(2) { --img: url("../img/illustrations/plantes/latanier.webp"); --ratio: 0.864; --rx: 0.501; --bord: -0.12; --taille: 1; --bas: 1; --angle: 84deg; }
+.plante--latanier > :nth-child(3) { --img: url("../img/illustrations/plantes/latanier-prune.webp"); --ratio: 0.864; --rx: 0.501; --bord: -0.08; --taille: 0.62; --bas: 0.8; --angle: 120deg; display: none; }
 
 /* La brise s'éteint d'elle-même en cinq secondes */
 @keyframes kp-brise {
@@ -1385,16 +1410,27 @@ html.dark .feuillage { opacity: 0.8; }
 }
 
 @media (min-width: 1280px) {
-  .feuillage {
-    --f: min(calc((50vw - 34rem) * 0.85), 18rem);
-    bottom: auto;
-    top: var(--haut, 30%);
-    height: calc(var(--f) * 1.9);
-  }
+  .feuillage { --f: calc(min(50vw - 32rem, 18rem) * var(--echelle, 1)); }
   .feuillage--large { display: block; }
-  .fronde--prune { display: block; }
-  .fronde--verte { --taille: 1.08; --bord: -0.08; --angle: 62deg; }
-  .fronde--claire { --taille: 0.95; --bord: -0.07; --bas: 0.5; --angle: 18deg; }
+  .feuillage--etroit { display: none; }
+  .plante--frondes > :nth-child(1) { display: block; }
+  .plante--frondes > :nth-child(2) { --taille: 1.08; --bas: 0.92; --angle: 62deg; }
+  .plante--frondes > :nth-child(3) { --taille: 0.92; --bas: 1; --angle: 16deg; }
+  .plante--crosses > :nth-child(1) { --taille: 0.95; --bas: 0.95; --angle: 96deg; }
+  .plante--crosses > :nth-child(2) { --taille: 1.1; --bas: 0.92; --angle: 62deg; }
+  .plante--crosses > :nth-child(3) { display: block; }
+  .plante--vacoa > :nth-child(1) { display: block; }
+  .plante--vacoa > :nth-child(2) { --taille: 1.12; --bas: 1; --angle: 70deg; }
+  .plante--vacoa > :nth-child(3) { display: block; }
+  .plante--fanjan > :nth-child(1) { --taille: 0.9; --bas: 0.8; --angle: 92deg; }
+  .plante--fanjan > :nth-child(2) { --taille: 1.2; --bas: 0.86; --angle: 64deg; }
+  .plante--fanjan > :nth-child(3) { display: block; }
+  .plante--nid > :nth-child(1) { display: block; }
+  .plante--nid > :nth-child(2) { --taille: 0.92; --bas: 1; --angle: 84deg; }
+  .plante--nid > :nth-child(3) { display: block; }
+  .plante--latanier > :nth-child(1) { display: block; }
+  .plante--latanier > :nth-child(2) { --taille: 1.08; --bas: 0.92; --angle: 64deg; }
+  .plante--latanier > :nth-child(3) { display: block; }
 }
 
 /* Les trois crosses de la méthode poussent à leur arrivée */
@@ -1409,11 +1445,11 @@ html.dark .feuillage { opacity: 0.8; }
 }
 
 @supports not (overflow: clip) {
-  .feuillage { display: none; }
+  .feuillage-calque { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fronde, .est-sorti .fronde, .fronde i { transition: none; }
-  .est-sorti .fronde i, .methode-etapes .motion-enter img { animation: none !important; }
+  .pousse, .est-sorti .pousse, .pousse i { transition: none; }
+  .est-sorti .pousse i, .methode-etapes .motion-enter img { animation: none !important; }
 }
 
 /* ===== Impression =====

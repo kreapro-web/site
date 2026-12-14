@@ -130,72 +130,135 @@ function initScrollReveal() {
   items.forEach((item) => observer.observe(item));
 }
 
-// Feuillage : des frondes de fanjan sortent des bords à l'arrivée d'une section
-// et repartent vers les côtés quand elle s'en va. Décor pur : ajouté ici pour que
-// le HTML reste propre, invisible aux lecteurs d'écran, sans effet sur les clics.
+// Feuillage : des plantes de l'île sortent des bords à la jonction des blocs et
+// repartent vers les côtés. Elles sont posées dans un calque unique, au-dessus du
+// contenu, pour n'être jamais coupées par la fin d'un bloc. Décor pur : invisible
+// aux lecteurs d'écran et sans effet sur les clics.
 function initFeuillage() {
   const main = document.querySelector("main");
   if (!main || !("IntersectionObserver" in window)) return;
 
   let sections = Array.from(main.querySelectorAll(":scope > section"));
-  // La 404 n'a pas de section ; les pages légales (colonne de texte) restent nues.
   if (!sections.length) {
+    // Les pages légales (simple colonne de texte) restent nues ; la 404 est un seul bloc.
     if (main.classList.contains("container-page")) return;
     sections = [main];
-  } else if (sections.length > 1) {
-    sections.pop(); // le bas de page a déjà sa rangée de fanjans
   }
 
+  // Chaque page commence par une plante différente, puis elles se suivent sans se répéter.
+  const plants = ["fanjan", "crosses", "latanier", "frondes", "nid", "vacoa"];
+  const page = window.location.pathname.split("/").pop() || "index.html";
+  let next = Array.from(page).reduce((sum, letter) => sum + letter.charCodeAt(0), 0);
+
+  const layer = document.createElement("div");
+  layer.className = "feuillage-calque";
+  layer.setAttribute("aria-hidden", "true");
   const groups = [];
-  const addGroup = (section, side, top, wideOnly) => {
-    const group = document.createElement("div");
-    group.className = `feuillage feuillage--${side}${wideOnly ? " feuillage--large" : ""}`;
-    group.setAttribute("aria-hidden", "true");
-    group.style.setProperty("--haut", `${top}%`);
-    ["prune", "verte", "claire"].forEach((name) => {
-      const frond = document.createElement("span");
-      frond.className = `fronde fronde--${name}`;
-      frond.appendChild(document.createElement("i"));
-      group.appendChild(frond);
-    });
-    section.classList.add("porte-feuillage");
-    section.appendChild(group);
-    groups.push(group);
+  // where : { joint: i } = entre les blocs i et i+1 ; { section: i, at } = dans la marge du bloc i.
+  const addGroup = (side, where, extra = "") => {
+    const element = document.createElement("div");
+    element.className = `feuillage feuillage--${side} plante--${plants[next % plants.length]} ${extra}`.trim();
+    next += 1;
+    for (let i = 0; i < 3; i += 1) {
+      const sprout = document.createElement("span");
+      sprout.className = "pousse";
+      sprout.appendChild(document.createElement("i"));
+      element.appendChild(sprout);
+    }
+    layer.appendChild(element);
+    groups.push({ element, where });
   };
 
-  // Mesurer avant d'ajouter, pour ne pas forcer plusieurs mises en page.
   const heights = sections.map((section) => section.offsetHeight);
-  // Sur petit écran le feuillage vit dans l'espace sous la section : s'il est
-  // trop court, on le réserve aux grands écrans pour ne jamais passer sous un texte.
-  const tight = sections.map((section) => parseFloat(getComputedStyle(section).paddingBottom) < 60);
-  let left = true;
-  sections.forEach((section, index) => {
-    if (heights[index] < 260) return;
-    if (index === 0) {
-      addGroup(section, "gauche", 34, false);
-      addGroup(section, "droite", 8, false);
-      return;
+  addGroup("droite", { section: 0, at: 0.2 }, "feuillage--large");
+  addGroup("gauche", { section: 0, at: 0.52 }, "feuillage--large");
+  if (sections.length === 1) {
+    addGroup("gauche", { section: 0, at: 0 }, "feuillage--etroit");
+    addGroup("droite", { section: 0, at: 0 }, "feuillage--etroit");
+  }
+  let left = false;
+  for (let i = 0; i < sections.length; i += 1) {
+    if (i > 0 && heights[i] > 1300) {
+      const count = Math.min(2, Math.floor(heights[i] / 1300));
+      for (let k = 1; k <= count; k += 1) {
+        addGroup(left ? "gauche" : "droite", { section: i, at: k / (count + 1) }, "feuillage--large");
+        left = !left;
+      }
     }
-    // Une section très longue reçoit un groupe de plus, de l'autre côté.
-    const count = Math.max(1, Math.min(3, Math.round(heights[index] / 1100)));
-    for (let i = 0; i < count; i += 1) {
-      addGroup(section, left ? "gauche" : "droite", Math.round(((i + 0.3) / count) * 100), i > 0 || tight[index]);
+    // Pas de plante juste avant une barre basse (filtres du portfolio).
+    if (i + 1 < sections.length && heights[i + 1] >= 200) {
+      addGroup(left ? "gauche" : "droite", { joint: i });
       left = !left;
+      if (i === 0) addGroup("gauche", { joint: 0 }, "feuillage--etroit");
     }
-  });
-  if (!groups.length) return;
+  }
   main.classList.add("a-feuillage");
+  main.appendChild(layer);
 
+  // Espace vide en haut ou en bas d'un bloc (porté par le bloc ou par son conteneur).
+  const blank = (section, side) => {
+    const read = (element) => (element ? parseFloat(getComputedStyle(element)[`padding${side}`]) || 0 : 0);
+    const inner = side === "Top" ? section.firstElementChild : section.lastElementChild;
+    return Math.min(96, read(section) || read(inner));
+  };
+  const place = () => {
+    const spots = groups.map(({ where }) => {
+      if (where.joint === undefined) {
+        const section = sections[where.section];
+        const top = section === main ? 0 : section.offsetTop;
+        return { y: where.at ? top + section.offsetHeight * where.at : top + 40, band: 80, scale: 0.7 };
+      }
+      // Sous une grande image d'ouverture, la plante peut mordre un peu sur l'image.
+      const overImage = sections[where.joint].querySelector(".hero-duo-media") ? 40 : 0;
+      const above = blank(sections[where.joint], "Bottom") + overImage;
+      const below = blank(sections[where.joint + 1], "Top");
+      const band = above + below;
+      return { y: sections[where.joint + 1].offsetTop + (below - above) / 2, band, scale: band < 120 ? 0.82 : 1, joint: true };
+    });
+    spots.forEach(({ y, band, scale, joint }, index) => {
+      const { element } = groups[index];
+      element.style.setProperty("--y", `${Math.round(y)}px`);
+      element.style.setProperty("--bande", `${Math.round(band)}px`);
+      element.style.setProperty("--echelle", scale);
+      // Trop peu d'espace vide : la plante est réservée aux grands écrans.
+      if (joint) element.classList.toggle("feuillage--large", band < 56);
+    });
+  };
+  place();
+  if ("ResizeObserver" in window) {
+    let waiting = false;
+    new ResizeObserver(() => {
+      if (waiting) return;
+      waiting = true;
+      window.requestAnimationFrame(() => {
+        waiting = false;
+        place();
+      });
+    }).observe(main);
+  }
+
+  const elements = groups.map(({ element }) => element);
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    groups.forEach((group) => group.classList.add("est-sorti"));
+    elements.forEach((element) => element.classList.add("est-prete", "est-sorti"));
     return;
   }
 
+  // Les images ne sont chargées qu'à l'approche de la plante.
+  const loader = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        target.classList.add("est-prete");
+        loader.unobserve(target);
+      });
+    },
+    { rootMargin: "700px 0px" }
+  );
   const visible = new Set();
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach(({ target, intersectionRatio }) => {
-        const isOut = intersectionRatio >= 0.3;
+        const isOut = intersectionRatio >= 0.35;
         target.classList.toggle("est-sorti", isOut);
         if (isOut) {
           visible.add(target);
@@ -205,9 +268,12 @@ function initFeuillage() {
         }
       });
     },
-    { threshold: [0, 0.3], rootMargin: "-12% 0px -6% 0px" }
+    { threshold: [0, 0.35], rootMargin: "-12% 0px -6% 0px" }
   );
-  groups.forEach((group) => observer.observe(group));
+  elements.forEach((element) => {
+    loader.observe(element);
+    observer.observe(element);
+  });
 
   // Un léger coup de vent suit le défilement, puis retombe.
   let lastY = window.scrollY;
