@@ -1376,46 +1376,48 @@ main.a-feuillage { position: relative; }
   width: 100%;
   height: 100%;
   transform-origin: calc(var(--rx) * 100%) 100%;
+  scale: var(--sens, 1) 1;
   transform: rotate(calc(var(--vent, 0) * var(--souple) * 1deg));
   transition: transform 2200ms ease-out;
 }
 .est-prete .pousse i { background: var(--img) 0 0 / 100% 100% no-repeat; }
 .est-sorti .pousse i { animation: kp-brise 11s ease-in-out calc(var(--attente, 0ms) + 1800ms) both; }
 
-/* Compositions, générées à partir des dimensions des images */
+/* Compositions, générées à partir des dimensions des images (--sens : plante retournée) */
 /* bebour */
-.paysage--bebour > :nth-child(1) { --img: url("../img/illustrations/plantes/fanjan-fin.webp"); --ratio: 0.772; --rx: 0.428; --taille: 0.64; --pied: 0.35; --sol: 0.06; --penche: 1.5deg; --souple: 0.9; display: block; }
-.paysage--bebour > :nth-child(2) { --img: url("../img/illustrations/plantes/fanjan-haut.webp"); --ratio: 0.789; --rx: 0.413; --taille: 1; --pied: 0.19; --sol: 0.08; --penche: 0deg; --souple: 0.8; display: block; }
-.paysage--bebour > :nth-child(3) { --img: url("../img/illustrations/plantes/butte.webp"); --ratio: 5.291; --rx: 0; --taille: 0.19; --pied: 0; --sol: -0.012; --penche: 0deg; --souple: 0; display: block; }
-.paysage--bebour > :nth-child(4) { --img: url("../img/illustrations/plantes/fougere.webp"); --ratio: 2; --rx: 0.478; --taille: 0.2; --pied: 0.47; --sol: 0.02; --penche: 0deg; --souple: 2.2; display: block; }
-.paysage--bebour > :nth-child(5) { --img: url("../img/illustrations/plantes/nid-oiseau.webp"); --ratio: 1.253; --rx: 0.494; --taille: 0.13; --pied: 0.17; --sol: 0.06; --penche: 0deg; --souple: 1.6; display: block; }
+.paysage--bebour > :nth-child(1) { --img: url("../img/illustrations/plantes/fanjan-haut-petit.webp"); --ratio: 0.586; --rx: 0.501; --taille: 0.68; --pied: 0.42; --sol: 0.05; --penche: 1.5deg; --souple: 0.9; --sens: -1; display: block; }
+.paysage--bebour > :nth-child(2) { --img: url("../img/illustrations/plantes/fanjan-haut-petit.webp"); --ratio: 0.586; --rx: 0.501; --taille: 1; --pied: 0.2; --sol: 0.08; --penche: 0deg; --souple: 0.8; display: block; }
+.paysage--bebour > :nth-child(3) { --img: url("../img/illustrations/plantes/butte-petit.webp"); --ratio: 5.294; --rx: 0; --taille: 0.19; --pied: 0; --sol: -0.012; --penche: 0deg; --souple: 0; display: block; }
+.paysage--bebour > :nth-child(4) { --img: url("../img/illustrations/plantes/fougere-petit.webp"); --ratio: 1.191; --rx: 0.503; --taille: 0.23; --pied: 0.53; --sol: 0.01; --penche: 0deg; --souple: 2; display: block; }
+.paysage--bebour > :nth-child(5) { --img: url("../img/illustrations/plantes/nid-oiseau-petit.webp"); --ratio: 1.119; --rx: 0.503; --taille: 0.14; --pied: 0.1; --sol: 0.06; --penche: 0deg; --souple: 1.5; display: block; }
 /* littoral */
-.paysage--littoral > :nth-child(1) { --img: url("../img/illustrations/plantes/vacoa.webp"); --ratio: 0.705; --rx: 0.45; --taille: 0.84; --pied: 0.23; --sol: 0.09; --penche: 0deg; --souple: 0.7; display: block; }
-.paysage--littoral > :nth-child(2) { --img: url("../img/illustrations/plantes/butte.webp"); --ratio: 5.291; --rx: 0; --taille: 0.19; --pied: 0; --sol: -0.012; --penche: 0deg; --souple: 0; display: block; }
-.paysage--littoral > :nth-child(3) { --img: url("../img/illustrations/plantes/latanier-jeune.webp"); --ratio: 1.368; --rx: 0.512; --taille: 0.25; --pied: 0.5; --sol: 0.02; --penche: 0deg; --souple: 1.8; display: block; }
-.paysage--littoral > :nth-child(4) { --img: url("../img/illustrations/plantes/fougere.webp"); --ratio: 2; --rx: 0.478; --taille: 0.15; --pied: 0.1; --sol: 0.05; --penche: 0deg; --souple: 2.2; display: block; }
+.paysage--littoral > :nth-child(1) { --img: url("../img/illustrations/plantes/vacoa-petit.webp"); --ratio: 0.819; --rx: 0.497; --taille: 0.84; --pied: 0.25; --sol: 0.07; --penche: 0deg; --souple: 0.6; display: block; }
+.paysage--littoral > :nth-child(2) { --img: url("../img/illustrations/plantes/butte-petit.webp"); --ratio: 5.294; --rx: 0; --taille: 0.19; --pied: 0; --sol: -0.012; --penche: 0deg; --souple: 0; display: block; }
+.paysage--littoral > :nth-child(3) { --img: url("../img/illustrations/plantes/latanier-jeune-petit.webp"); --ratio: 1.118; --rx: 0.507; --taille: 0.27; --pied: 0.57; --sol: 0.005; --penche: 0deg; --souple: 1.6; display: block; }
+.paysage--littoral > :nth-child(4) { --img: url("../img/illustrations/plantes/fougere-petit.webp"); --ratio: 1.191; --rx: 0.503; --taille: 0.17; --pied: 0.08; --sol: 0.05; --penche: 0deg; --souple: 2; display: block; }
 /* lisiere */
-.paysage--lisiere > :nth-child(1) { --img: url("../img/illustrations/plantes/fanjan-large.webp"); --ratio: 1.084; --rx: 0.499; --taille: 0.7; --pied: 0.17; --sol: 0.1; --penche: 0deg; --souple: 0.8; display: block; }
-.paysage--lisiere > :nth-child(2) { --img: url("../img/illustrations/plantes/butte.webp"); --ratio: 5.291; --rx: 0; --taille: 0.19; --pied: 0; --sol: -0.012; --penche: 0deg; --souple: 0; display: block; }
-.paysage--lisiere > :nth-child(3) { --img: url("../img/illustrations/plantes/fougere.webp"); --ratio: 2; --rx: 0.478; --taille: 0.22; --pied: 0.45; --sol: 0.02; --penche: 0deg; --souple: 2.2; display: block; }
-.paysage--lisiere > :nth-child(4) { --img: url("../img/illustrations/plantes/nid-oiseau.webp"); --ratio: 1.253; --rx: 0.494; --taille: 0.14; --pied: 0.68; --sol: -0.005; --penche: 0deg; --souple: 1.6; display: block; }
+.paysage--lisiere > :nth-child(1) { --img: url("../img/illustrations/plantes/fanjan-haut-petit.webp"); --ratio: 0.586; --rx: 0.501; --taille: 0.9; --pied: 0.12; --sol: 0.1; --penche: -1deg; --souple: 0.8; --sens: -1; display: block; }
+.paysage--lisiere > :nth-child(2) { --img: url("../img/illustrations/plantes/fanjan-trapu-petit.webp"); --ratio: 0.998; --rx: 0.5; --taille: 0.52; --pied: 0.4; --sol: 0.05; --penche: 0deg; --souple: 0.8; display: block; }
+.paysage--lisiere > :nth-child(3) { --img: url("../img/illustrations/plantes/butte-petit.webp"); --ratio: 5.294; --rx: 0; --taille: 0.19; --pied: 0; --sol: -0.012; --penche: 0deg; --souple: 0; display: block; }
+.paysage--lisiere > :nth-child(4) { --img: url("../img/illustrations/plantes/fougere-petit.webp"); --ratio: 1.191; --rx: 0.503; --taille: 0.2; --pied: 0.16; --sol: 0.04; --penche: 0deg; --souple: 2; --sens: -1; display: block; }
+.paysage--lisiere > :nth-child(5) { --img: url("../img/illustrations/plantes/nid-oiseau-petit.webp"); --ratio: 1.119; --rx: 0.503; --taille: 0.14; --pied: 0.64; --sol: 0; --penche: 0deg; --souple: 1.5; display: block; }
 /* lataniers */
-.paysage--lataniers > :nth-child(1) { --img: url("../img/illustrations/plantes/latanier.webp"); --ratio: 0.502; --rx: 0.509; --taille: 0.72; --pied: 0.4; --sol: 0.06; --penche: 2deg; --souple: 0.9; display: block; }
-.paysage--lataniers > :nth-child(2) { --img: url("../img/illustrations/plantes/latanier.webp"); --ratio: 0.502; --rx: 0.509; --taille: 0.97; --pied: 0.2; --sol: 0.09; --penche: -1deg; --souple: 0.8; display: block; }
-.paysage--lataniers > :nth-child(3) { --img: url("../img/illustrations/plantes/butte.webp"); --ratio: 5.291; --rx: 0; --taille: 0.19; --pied: 0; --sol: -0.012; --penche: 0deg; --souple: 0; display: block; }
-.paysage--lataniers > :nth-child(4) { --img: url("../img/illustrations/plantes/latanier-jeune.webp"); --ratio: 1.368; --rx: 0.512; --taille: 0.24; --pied: 0.52; --sol: 0.015; --penche: 0deg; --souple: 1.8; display: block; }
-.paysage--lataniers > :nth-child(5) { --img: url("../img/illustrations/plantes/fougere.webp"); --ratio: 2; --rx: 0.478; --taille: 0.15; --pied: 0.13; --sol: 0.04; --penche: 0deg; --souple: 2.2; display: block; }
+.paysage--lataniers > :nth-child(1) { --img: url("../img/illustrations/plantes/latanier-petit.webp"); --ratio: 0.687; --rx: 0.499; --taille: 0.6; --pied: 0.43; --sol: 0.05; --penche: 1.5deg; --souple: 0.9; --sens: -1; display: block; }
+.paysage--lataniers > :nth-child(2) { --img: url("../img/illustrations/plantes/latanier-petit.webp"); --ratio: 0.687; --rx: 0.499; --taille: 0.86; --pied: 0.19; --sol: 0.08; --penche: -1deg; --souple: 0.8; display: block; }
+.paysage--lataniers > :nth-child(3) { --img: url("../img/illustrations/plantes/butte-petit.webp"); --ratio: 5.294; --rx: 0; --taille: 0.19; --pied: 0; --sol: -0.012; --penche: 0deg; --souple: 0; display: block; }
+.paysage--lataniers > :nth-child(4) { --img: url("../img/illustrations/plantes/latanier-jeune-petit.webp"); --ratio: 1.118; --rx: 0.507; --taille: 0.25; --pied: 0.58; --sol: 0.005; --penche: 0deg; --souple: 1.6; --sens: -1; display: block; }
+.paysage--lataniers > :nth-child(5) { --img: url("../img/illustrations/plantes/fougere-petit.webp"); --ratio: 1.191; --rx: 0.503; --taille: 0.17; --pied: 0.07; --sol: 0.05; --penche: 0deg; --souple: 2; display: block; }
 /* ravine */
-.paysage--ravine > :nth-child(1) { --img: url("../img/illustrations/plantes/vacoa-penche.webp"); --ratio: 0.689; --rx: 0.36; --taille: 0.8; --pied: 0.2; --sol: 0.09; --penche: 0deg; --souple: 0.7; display: block; }
-.paysage--ravine > :nth-child(2) { --img: url("../img/illustrations/plantes/butte.webp"); --ratio: 5.291; --rx: 0; --taille: 0.19; --pied: 0; --sol: -0.012; --penche: 0deg; --souple: 0; display: block; }
-.paysage--ravine > :nth-child(3) { --img: url("../img/illustrations/plantes/fougere.webp"); --ratio: 2; --rx: 0.478; --taille: 0.2; --pied: 0.5; --sol: 0.015; --penche: 0deg; --souple: 2.2; display: block; }
-.paysage--ravine > :nth-child(4) { --img: url("../img/illustrations/plantes/nid-oiseau.webp"); --ratio: 1.253; --rx: 0.494; --taille: 0.14; --pied: 0.27; --sol: 0.04; --penche: 0deg; --souple: 1.6; display: block; }
+.paysage--ravine > :nth-child(1) { --img: url("../img/illustrations/plantes/vacoa-petit.webp"); --ratio: 0.819; --rx: 0.497; --taille: 0.8; --pied: 0.24; --sol: 0.07; --penche: 0deg; --souple: 0.6; --sens: -1; display: block; }
+.paysage--ravine > :nth-child(2) { --img: url("../img/illustrations/plantes/butte-petit.webp"); --ratio: 5.294; --rx: 0; --taille: 0.19; --pied: 0; --sol: -0.012; --penche: 0deg; --souple: 0; display: block; }
+.paysage--ravine > :nth-child(3) { --img: url("../img/illustrations/plantes/fougere-petit.webp"); --ratio: 1.191; --rx: 0.503; --taille: 0.22; --pied: 0.52; --sol: 0.01; --penche: 0deg; --souple: 2; display: block; }
+.paysage--ravine > :nth-child(4) { --img: url("../img/illustrations/plantes/nid-oiseau-petit.webp"); --ratio: 1.119; --rx: 0.503; --taille: 0.15; --pied: 0.08; --sol: 0.06; --penche: 0deg; --souple: 1.5; --sens: -1; display: block; }
 /* hauts */
-.paysage--hauts > :nth-child(1) { --img: url("../img/illustrations/plantes/fanjan-haut.webp"); --ratio: 0.789; --rx: 0.413; --taille: 0.6; --pied: 0.345; --sol: 0.06; --penche: 2deg; --souple: 0.9; display: block; }
-.paysage--hauts > :nth-child(2) { --img: url("../img/illustrations/plantes/fanjan-fin.webp"); --ratio: 0.772; --rx: 0.428; --taille: 0.94; --pied: 0.17; --sol: 0.09; --penche: -1deg; --souple: 0.8; display: block; }
-.paysage--hauts > :nth-child(3) { --img: url("../img/illustrations/plantes/butte.webp"); --ratio: 5.291; --rx: 0; --taille: 0.19; --pied: 0; --sol: -0.012; --penche: 0deg; --souple: 0; display: block; }
-.paysage--hauts > :nth-child(4) { --img: url("../img/illustrations/plantes/fougere.webp"); --ratio: 2; --rx: 0.478; --taille: 0.17; --pied: 0.56; --sol: 0.01; --penche: 0deg; --souple: 2.2; display: block; }
-.paysage--hauts > :nth-child(5) { --img: url("../img/illustrations/plantes/fougere.webp"); --ratio: 2; --rx: 0.478; --taille: 0.2; --pied: 0.2; --sol: 0.03; --penche: 0deg; --souple: 2.2; display: block; }
+.paysage--hauts > :nth-child(1) { --img: url("../img/illustrations/plantes/fanjan-haut-petit.webp"); --ratio: 0.586; --rx: 0.501; --taille: 0.96; --pied: 0.17; --sol: 0.08; --penche: -0.5deg; --souple: 0.8; --sens: -1; display: block; }
+.paysage--hauts > :nth-child(2) { --img: url("../img/illustrations/plantes/fanjan-trapu-petit.webp"); --ratio: 0.998; --rx: 0.5; --taille: 0.46; --pied: 0.42; --sol: 0.04; --penche: 0deg; --souple: 0.8; --sens: -1; display: block; }
+.paysage--hauts > :nth-child(3) { --img: url("../img/illustrations/plantes/butte-petit.webp"); --ratio: 5.294; --rx: 0; --taille: 0.19; --pied: 0; --sol: -0.012; --penche: 0deg; --souple: 0; display: block; }
+.paysage--hauts > :nth-child(4) { --img: url("../img/illustrations/plantes/fougere-petit.webp"); --ratio: 1.191; --rx: 0.503; --taille: 0.21; --pied: 0.1; --sol: 0.05; --penche: 0deg; --souple: 2; display: block; }
+.paysage--hauts > :nth-child(5) { --img: url("../img/illustrations/plantes/fougere-petit.webp"); --ratio: 1.191; --rx: 0.503; --taille: 0.18; --pied: 0.62; --sol: 0; --penche: 0deg; --souple: 2; --sens: -1; display: block; }
 
 /* La brise, lente, s'éteint d'elle-même ; un arbre plie moins qu'une fougère */
 @keyframes kp-brise {
@@ -1431,6 +1433,34 @@ main.a-feuillage { position: relative; }
 @media (min-width: 1280px) {
   .paysage { --f: min(calc((50vw - 33.5rem) * 1.55), 27rem); }
   .paysage--large { display: block; }
+  .paysage--bebour > :nth-child(1) { --img: url("../img/illustrations/plantes/fanjan-haut.webp"); }
+  .paysage--bebour > :nth-child(2) { --img: url("../img/illustrations/plantes/fanjan-haut.webp"); }
+  .paysage--bebour > :nth-child(3) { --img: url("../img/illustrations/plantes/butte.webp"); }
+  .paysage--bebour > :nth-child(4) { --img: url("../img/illustrations/plantes/fougere.webp"); }
+  .paysage--bebour > :nth-child(5) { --img: url("../img/illustrations/plantes/nid-oiseau.webp"); }
+  .paysage--littoral > :nth-child(1) { --img: url("../img/illustrations/plantes/vacoa.webp"); }
+  .paysage--littoral > :nth-child(2) { --img: url("../img/illustrations/plantes/butte.webp"); }
+  .paysage--littoral > :nth-child(3) { --img: url("../img/illustrations/plantes/latanier-jeune.webp"); }
+  .paysage--littoral > :nth-child(4) { --img: url("../img/illustrations/plantes/fougere.webp"); }
+  .paysage--lisiere > :nth-child(1) { --img: url("../img/illustrations/plantes/fanjan-haut.webp"); }
+  .paysage--lisiere > :nth-child(2) { --img: url("../img/illustrations/plantes/fanjan-trapu.webp"); }
+  .paysage--lisiere > :nth-child(3) { --img: url("../img/illustrations/plantes/butte.webp"); }
+  .paysage--lisiere > :nth-child(4) { --img: url("../img/illustrations/plantes/fougere.webp"); }
+  .paysage--lisiere > :nth-child(5) { --img: url("../img/illustrations/plantes/nid-oiseau.webp"); }
+  .paysage--lataniers > :nth-child(1) { --img: url("../img/illustrations/plantes/latanier.webp"); }
+  .paysage--lataniers > :nth-child(2) { --img: url("../img/illustrations/plantes/latanier.webp"); }
+  .paysage--lataniers > :nth-child(3) { --img: url("../img/illustrations/plantes/butte.webp"); }
+  .paysage--lataniers > :nth-child(4) { --img: url("../img/illustrations/plantes/latanier-jeune.webp"); }
+  .paysage--lataniers > :nth-child(5) { --img: url("../img/illustrations/plantes/fougere.webp"); }
+  .paysage--ravine > :nth-child(1) { --img: url("../img/illustrations/plantes/vacoa.webp"); }
+  .paysage--ravine > :nth-child(2) { --img: url("../img/illustrations/plantes/butte.webp"); }
+  .paysage--ravine > :nth-child(3) { --img: url("../img/illustrations/plantes/fougere.webp"); }
+  .paysage--ravine > :nth-child(4) { --img: url("../img/illustrations/plantes/nid-oiseau.webp"); }
+  .paysage--hauts > :nth-child(1) { --img: url("../img/illustrations/plantes/fanjan-haut.webp"); }
+  .paysage--hauts > :nth-child(2) { --img: url("../img/illustrations/plantes/fanjan-trapu.webp"); }
+  .paysage--hauts > :nth-child(3) { --img: url("../img/illustrations/plantes/butte.webp"); }
+  .paysage--hauts > :nth-child(4) { --img: url("../img/illustrations/plantes/fougere.webp"); }
+  .paysage--hauts > :nth-child(5) { --img: url("../img/illustrations/plantes/fougere.webp"); }
 }
 
 /* Les trois crosses de la méthode poussent à leur arrivée */
