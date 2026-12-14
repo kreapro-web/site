@@ -254,11 +254,17 @@ function initFeuillage() {
     observer.observe(element);
   });
 
-  // Un léger coup de vent suit le défilement, puis retombe.
+  // Un léger souffle suit le sens du défilement, puis retombe. Trois valeurs
+  // seulement, posées quand elles changent : rien n'est recalculé à chaque image.
   let lastY = window.scrollY;
   let ticking = false;
   let calm;
-  const blow = (force) => visible.forEach((group) => group.style.setProperty("--vent", force));
+  let wind = 0;
+  const blow = (force) => {
+    if (force === wind) return;
+    wind = force;
+    visible.forEach((group) => group.style.setProperty("--vent", force));
+  };
   window.addEventListener(
     "scroll",
     () => {
@@ -268,9 +274,9 @@ function initFeuillage() {
         const delta = window.scrollY - lastY;
         lastY = window.scrollY;
         ticking = false;
-        blow(Math.max(-1.6, Math.min(1.6, delta * 0.05)).toFixed(2));
+        if (Math.abs(delta) > 6) blow(delta > 0 ? 1 : -1);
         clearTimeout(calm);
-        calm = setTimeout(() => blow(0), 140);
+        calm = setTimeout(() => blow(0), 400);
       });
     },
     { passive: true }
