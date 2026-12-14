@@ -15,3 +15,14 @@ _a_supprimer/
 
 # Images sources brutes (intégrées en WebP dans assets/img/)
 demos/img/
+
+# Dossiers de travail privés (clients, prospects, dashboard) : NE JAMAIS publier
+/kreapro-clients/
+/kreapro-dashboard/
+/kreapro-demos/
+/kreapro-matin/
+/kreapro-plan/
+/graphify-out/
+
+# Images d'origine (les versions web sont dans assets/img/)
+/src/img/
