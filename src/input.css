@@ -1051,6 +1051,275 @@ header.is-compact > .container-page {
   }
 }
 
+/* ===== Illustrations « La case qui s'allume » =====
+   Images dans assets/img/illustrations/. Aucun visage, aucune équipe :
+   la rivière, les cirques, les fanjans et les métiers portent l'histoire. */
+.scene-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--kp-radius-card);
+}
+
+/* Accueil : la vallée à la tombée de la nuit, texte sur la partie sombre */
+.hero-scene {
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: min(44rem, 88vh);
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  background: #260E21;
+}
+.hero-scene-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.hero-scene-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 60%;
+}
+.hero-scene-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(38, 14, 33, 0.95) 0%, rgba(38, 14, 33, 0.88) calc(50% + 3rem), rgba(38, 14, 33, 0) calc(50% + 24rem));
+}
+.hero-scene .hero-3d-title { max-width: 14ch; }
+.hero-scene .hero-copy { max-width: 34rem; margin-inline: 0; text-align: left; }
+
+/* Haut des pages intérieures et sections : texte d'un côté, image de l'autre */
+.hero-duo,
+.scene-duo {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+.hero-duo-text > :is(h1, p) { margin-inline: 0; }
+.hero-duo-text > .section-eyebrow { justify-content: flex-start; }
+.scene-img--ile { max-height: 32rem; object-fit: cover; object-position: 50% 45%; }
+
+@media (min-width: 1024px) {
+  .hero-duo { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+  .scene-duo { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+  .scene-duo--reverse { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+  .scene-duo--reverse > :last-child { order: -1; }
+}
+
+/* Méthode : la crosse de fougère se déroule en trois temps */
+.methode {
+  padding-block: var(--kp-space-7);
+  background: var(--kp-plum);
+  color: var(--kp-cream);
+}
+.methode-etapes {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  list-style: none;
+}
+.methode-etapes li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  column-gap: 1.25rem;
+  align-items: end;
+}
+.methode-etapes img {
+  grid-row: 1 / 3;
+  width: 100%;
+  height: auto;
+}
+.methode-num {
+  font-family: var(--kp-font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--kp-willow);
+}
+.methode-etapes p { align-self: start; margin-top: 0.5rem; }
+@media (min-width: 768px) {
+  .methode-etapes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; }
+  .methode-etapes li { display: block; }
+  .methode-etapes img { width: min(100%, 15rem); margin-bottom: 1.25rem; }
+}
+
+/* Cartes illustrées */
+.card-media {
+  display: block;
+  width: calc(100% + 3rem);
+  max-width: none;
+  height: auto;
+  margin: -1.5rem -1.5rem 1.5rem;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: calc(var(--kp-radius-card) - 1px) calc(var(--kp-radius-card) - 1px) 0 0;
+}
+.card-media--inset {
+  width: 100%;
+  margin: 0 0 1.25rem;
+  border-radius: var(--kp-radius-control);
+}
+.pricing-plan-grid .card { position: relative; }
+.card-media-badge { position: absolute; top: 1rem; left: 1rem; }
+.service-audiences .card:has(.card-media),
+.pricing-subscriptions .card:has(.card-media) {
+  border-top: 0;
+  padding-inline: 0;
+  padding-top: 0;
+}
+
+/* Grille des services (accueil) */
+.bento-card.has-art { isolation: isolate; justify-content: flex-end; }
+.bento-art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bento-card.has-art::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--kp-surface) 34%, rgba(251, 252, 235, 0.86) 58%, rgba(251, 252, 235, 0.1) 100%);
+}
+.bento-card.has-art--full::before {
+  background: linear-gradient(0deg, rgba(42, 7, 38, 0.95) 12%, rgba(42, 7, 38, 0.72) 46%, rgba(42, 7, 38, 0) 80%);
+}
+.bento-card.has-art--full { min-height: 22rem; }
+.bento-card.has-art--full .bento-card-icon { display: none; }
+html.dark .bento-card.has-art:not(.has-art--full)::before {
+  background: linear-gradient(90deg, #34092F 34%, rgba(52, 9, 47, 0.86) 58%, rgba(52, 9, 47, 0.2) 100%);
+}
+
+/* Détail des services : une vraie démo ou une illustration à droite */
+.service-media {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--kp-radius-control);
+  border: 1px solid rgba(61, 11, 55, 0.12);
+}
+.service-media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Bloc final : l'atelier est allumé */
+.cta-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--kp-radius-card);
+  background: #390F32;
+  padding: clamp(2rem, 5vw, 4.5rem);
+  color: var(--kp-cream);
+}
+.cta-scene-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 50%;
+}
+.cta-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(57, 15, 50, 0.97) 0%, rgba(57, 15, 50, 0.9) 35rem, rgba(57, 15, 50, 0) 54rem);
+}
+.cta-scene > :is(h2, p) { margin-inline: 0; max-width: 28rem; color: var(--kp-cream); }
+.cta-scene > h2,
+.cta-scene > .section-title { max-width: 18ch; }
+.cta-scene > a { color: var(--kp-tea); }
+.cta-scene > a:hover { color: var(--kp-cream); }
+.cta-scene .btn-primary { background: var(--kp-willow); color: var(--kp-plum); }
+.cta-scene-actions { max-width: 30rem; }
+
+/* Carte « Intervention sur toute l'île » (à propos) */
+.zone-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--kp-radius-card);
+  background: var(--kp-surface);
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+html.dark .zone-scene { background: #34092F; }
+.zone-scene-media { display: block; width: 100%; height: auto; border-radius: var(--kp-radius-control); }
+.zone-scene > .grid { margin-top: 1.75rem; }
+@media (min-width: 1024px) {
+  .zone-scene { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: 3rem; }
+  .zone-scene > .grid { margin-top: 0; }
+}
+
+/* Crosses miniatures (étapes de la page Tarifs) et page 404 */
+.crosse-pastille {
+  display: flex;
+  width: 6rem;
+  height: 6rem;
+  align-items: center;
+  justify-content: center;
+  margin-inline: auto;
+  border-radius: var(--kp-radius-pill);
+  background: var(--kp-plum);
+}
+.crosse-pastille img { width: auto; height: 4.75rem; }
+html.dark .crosse-pastille { background: rgba(243, 249, 210, 0.08); }
+.erreur-media {
+  display: block;
+  width: min(100%, 34rem);
+  height: auto;
+  margin: 1.5rem auto;
+  border-radius: var(--kp-radius-card);
+}
+
+/* Fanjans en bas de page et sous les titres sans image */
+.footer-foret { position: relative; margin-top: clamp(2.5rem, 6vw, 5rem); }
+.footer-foret::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(100% - 1px);
+  height: clamp(4rem, 9vw, 8rem);
+  background: url("../img/illustrations/frise-fanjans.webp") repeat-x 50% 100% / auto 100%;
+  pointer-events: none;
+}
+html.dark .footer-foret::before { filter: brightness(1.9) saturate(0.7); }
+
+@media (max-width: 1023px) {
+  /* La scène passe sous le texte : lisible en plein soleil */
+  .hero-scene { display: block; min-height: 0; padding-block: 2.5rem 23rem; background: #390F32; }
+  .hero-scene-media { top: auto; height: 34rem; }
+  .hero-scene-media img { object-position: 50% 100%; }
+  .hero-scene-media::after { background: linear-gradient(180deg, #390F32 0%, rgba(57, 15, 50, 0.75) 32%, rgba(57, 15, 50, 0) 58%); }
+
+  .bento-card.has-art:not(.has-art--full)::before { background: linear-gradient(90deg, var(--kp-surface) 52%, rgba(251, 252, 235, 0.9) 78%, rgba(251, 252, 235, 0.55) 100%); }
+  html.dark .bento-card.has-art:not(.has-art--full)::before { background: linear-gradient(90deg, #34092F 52%, rgba(52, 9, 47, 0.9) 78%, rgba(52, 9, 47, 0.55) 100%); }
+
+  .cta-scene { padding: 2rem 1.25rem 15.5rem; }
+  .cta-scene-media { top: auto; height: 17rem; object-position: 86% 50%; }
+  .cta-scene::after { background: linear-gradient(0deg, rgba(57, 15, 50, 0) 8rem, #390F32 16.5rem); }
+}
+
+@media (max-width: 639px) {
+  .cta-scene-actions > a { width: 100%; }
+}
+
+@media print {
+  .hero-scene-media, .cta-scene-media, .footer-foret::before { display: none !important; }
+}
+
 /* ===== Impression =====
    Convention .no-print déjà utilisée dans devis-template.html, reprise ici
    pour qu'elle s'applique automatiquement à toutes les pages qui chargent

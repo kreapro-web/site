@@ -176,7 +176,8 @@
     <section class="relative overflow-hidden">
       <div class="absolute inset-0 -z-10 bg-gradient-to-b from-tea-green/40 via-cream to-cream dark:from-blackberry-cream/15 dark:via-midnight-violet dark:to-midnight-violet"></div>
       <div class="absolute -right-24 -top-24 -z-10 h-96 w-96 rounded-full bg-willow-green/25 blur-[100px]"></div>
-      <div class="container-page hero-intro py-16 text-center lg:py-20" data-reveal>
+      <div class="container-page hero-duo py-12 lg:py-16">
+        <div class="hero-duo-text">
         <p class="section-eyebrow justify-center">
           <svg class="h-4 w-4"><use href="#icon-leaf" /></svg>
           KréaPro — Agence web &amp; design à La Réunion
@@ -189,6 +190,10 @@
           <span class="badge">Tous les accès remis</span>
         </div>
         <p class="mx-auto mt-5 max-w-xl text-sm text-ink/60">Professionnel à La Réunion ? L'aide Kap Numérik de la Région Réunion est en pause pour le moment — nous vous informerons de sa réouverture.</p>
+        </div>
+        <div class="hero-duo-media">
+          <img src="assets/img/illustrations/ile-reunion-fanjans.webp" alt="L'île de La Réunion vue du ciel, entre deux fanjans." width="895" height="1120" class="scene-img scene-img--ile" />
+        </div>
       </div>
     </section>
 
@@ -198,6 +203,7 @@
       <div class="pricing-plan-grid mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 
         <div class="card scroll-card" style="--d:0s">
+          <img src="assets/img/illustrations/offre-salazie.webp" alt="Une case créole au pied des cascades de Salazie, entourée de fanjans." width="960" height="720" class="card-media" loading="lazy" />
           <h3 class="font-heading text-lg font-bold text-midnight-violet">01 — Salazie</h3>
           <div class="mt-3 font-heading text-3xl font-bold text-blackberry-cream">790 €</div>
           <p class="mt-1 text-sm italic text-ink/70">Le site vitrine indispensable</p>
@@ -214,7 +220,8 @@
         </div>
 
         <div class="card scroll-card" style="--d:0.1s">
-          <span class="mb-3 inline-flex items-center rounded-full bg-willow-green px-3 py-1 text-xs font-semibold uppercase tracking-wide text-midnight-violet">Recommandée</span>
+          <img src="assets/img/illustrations/offre-cilaos.webp" alt="Un village de cinq cases sur un plateau du cirque de Cilaos." width="960" height="720" class="card-media" loading="lazy" />
+          <span class="card-media-badge inline-flex items-center rounded-full bg-willow-green px-3 py-1 text-xs font-semibold uppercase tracking-wide text-midnight-violet">Recommandée</span>
           <h3 class="font-heading text-lg font-bold text-midnight-violet">02 — Cilaos</h3>
           <div class="mt-3 font-heading text-3xl font-bold text-blackberry-cream">1 490 €</div>
           <p class="mt-1 text-sm italic text-ink/70">Le meilleur équilibre prix / résultat</p>
@@ -232,6 +239,7 @@
         </div>
 
         <div class="card scroll-card" style="--d:0.2s">
+          <img src="assets/img/illustrations/offre-mafate.webp" alt="Des cases réparties sur trois îlets de Mafate, reliées par un sentier." width="960" height="720" class="card-media" loading="lazy" />
           <h3 class="font-heading text-lg font-bold text-midnight-violet">03 — Mafate</h3>
           <div class="mt-3 font-heading text-3xl font-bold text-blackberry-cream">2 690 €</div>
           <p class="mt-1 text-sm italic text-ink/70">Présence en ligne complète</p>
@@ -258,18 +266,21 @@
         <p class="mt-3 text-ink/70">Aucun engagement, souscrivez ensemble ou séparément.</p>
         <div class="subscription-grid mt-8 grid gap-6 sm:grid-cols-3" data-reveal-group>
           <div class="card text-center" data-reveal>
+            <img src="assets/img/illustrations/abo-takamaka.webp" alt="Les cascades de la gorge de Takamaka, dans une forêt de fanjans." width="960" height="640" class="card-media card-media--inset" loading="lazy" />
             <h3 class="font-heading font-bold text-midnight-violet">04 — Takamaka</h3>
             <div class="mt-2 font-heading text-2xl font-bold text-blackberry-cream">120 € / an</div>
             <p class="mt-1 text-sm italic text-ink/70">Hébergement &amp; domaine</p>
             <p class="mt-2 text-sm text-ink/70">Hébergement performant, nom de domaine et renouvellement annuel.</p>
           </div>
           <div class="card text-center" data-reveal>
+            <img src="assets/img/illustrations/abo-langevin.webp" alt="Les cascades et le bassin de la rivière Langevin." width="960" height="640" class="card-media card-media--inset" loading="lazy" />
             <h3 class="font-heading font-bold text-midnight-violet">05 — Langevin</h3>
             <div class="mt-2 font-heading text-2xl font-bold text-blackberry-cream">29 € / mois</div>
             <p class="mt-1 text-sm italic text-ink/70">Maintenance technique</p>
             <p class="mt-2 text-sm text-ink/70">Sécurité, sauvegardes, mises à jour et corrections en continu.</p>
           </div>
           <div class="card text-center" data-reveal>
+            <img src="assets/img/illustrations/abo-grand-etang.webp" alt="Le Grand Étang au pied des remparts, entouré de fanjans." width="960" height="640" class="card-media card-media--inset" loading="lazy" />
             <h3 class="font-heading font-bold text-midnight-violet">06 — Grand Étang</h3>
             <div class="mt-2 font-heading text-2xl font-bold text-blackberry-cream">99 € / mois</div>
             <p class="mt-1 text-sm italic text-ink/70">Accompagnement &amp; SEO</p>
@@ -359,33 +370,41 @@
       <h2 class="section-title">La suite : trois étapes, aucune surprise</h2>
       <div class="mt-10 grid gap-6 sm:grid-cols-3" data-reveal-group>
         <div class="card text-center" data-reveal>
-          <span class="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-blackberry-cream font-heading text-sm font-bold text-cream">01</span>
+          <span class="crosse-pastille"><img src="assets/img/illustrations/crosse-1.webp" alt="" width="360" height="430" loading="lazy" /></span>
           <h3 class="mt-3 font-heading font-bold text-midnight-violet">Échange</h3>
           <p class="mt-2 text-sm text-ink/70">Un premier appel pour comprendre votre activité et vos objectifs.</p>
         </div>
         <div class="card text-center" data-reveal>
-          <span class="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-blackberry-cream font-heading text-sm font-bold text-cream">02</span>
+          <span class="crosse-pastille"><img src="assets/img/illustrations/crosse-2.webp" alt="" width="360" height="430" loading="lazy" /></span>
           <h3 class="mt-3 font-heading font-bold text-midnight-violet">Proposition</h3>
           <p class="mt-2 text-sm text-ink/70">Devis détaillé, planning précis, livrables clairs.</p>
         </div>
         <div class="card text-center" data-reveal>
-          <span class="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-blackberry-cream font-heading text-sm font-bold text-cream">03</span>
+          <span class="crosse-pastille"><img src="assets/img/illustrations/crosse-3.webp" alt="" width="360" height="430" loading="lazy" /></span>
           <h3 class="mt-3 font-heading font-bold text-midnight-violet">Lancement</h3>
           <p class="mt-2 text-sm text-ink/70">Création, itérations, mise en ligne — tous les accès à vous.</p>
         </div>
       </div>
-      <div class="mt-10 flex flex-wrap justify-center gap-4">
-        <a href="contact.html" class="btn-primary" data-tilt-btn>Parlons de votre projet</a>
-        <a href="https://wa.me/262693860802?text=Bonjour%20KréaPro%2C%20je%20souhaite%20discuter%20d%27un%20projet." target="_blank" rel="noopener" class="btn-secondary">
-          <svg class="h-4 w-4"><use href="#icon-chat" /></svg>
-          Écrire sur WhatsApp
-        </a>
+      <div class="cta-scene mt-12" data-reveal>
+        <img src="assets/img/illustrations/cta-atelier-allume.webp" alt="" width="1493" height="640" class="cta-scene-media" loading="lazy" />
+        <p class="section-title">Parlons de votre projet</p>
+        <div class="cta-scene-actions mt-8 flex flex-wrap gap-4">
+          <a href="tel:+262693860802" class="btn-primary">
+            <svg class="h-4 w-4"><use href="#icon-phone" /></svg>
+            Appeler
+          </a>
+          <a href="contact.html" class="btn-ghost-dark" data-tilt-btn>Obtenir mon devis gratuit</a>
+          <a href="https://wa.me/262693860802?text=Bonjour%20KréaPro%2C%20je%20souhaite%20discuter%20d%27un%20projet." target="_blank" rel="noopener" class="btn-ghost-dark">
+            <svg class="h-4 w-4"><use href="#icon-chat" /></svg>
+            Écrire sur WhatsApp
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
   <!-- ===== FOOTER ===== -->
-  <footer class="bg-midnight-violet text-cream">
+  <footer class="footer-foret bg-midnight-violet text-cream">
     <div class="container-page grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4">
       <div>
         <p class="flex items-center gap-2.5">
