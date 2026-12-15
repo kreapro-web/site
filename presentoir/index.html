@@ -42,6 +42,7 @@ svg.i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border:0;border-radius:99px;background:var(--violet);color:var(--creme);font-weight:600;text-decoration:none}
 .nuit .btn{background:var(--vert);color:var(--violet)}
+.btn:disabled{opacity:.6;cursor:default}
 .btn.clair,.nuit .btn.clair{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .ligne{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .choix{display:inline-flex;flex-wrap:wrap;max-width:100%;padding:4px;border-radius:28px;background:#3d0b3718}
@@ -175,6 +176,9 @@ dd{margin:0;font:600 21px/1.3 var(--titre)}
 .champs{display:grid;gap:16px}
 .champs label{display:grid;gap:6px;font-weight:600}
 .champs input{width:100%;min-height:52px;padding:10px 16px;border:2px solid #3d0b3750;border-radius:14px;background:#fff;color:var(--encre);font-weight:400}
+#envoi{max-width:520px}
+#etat{font-weight:600}#etat:empty{display:none}
+#etat.souci{padding:12px 16px;border-radius:14px;background:var(--creme);color:var(--mauve)}
 .joindre{margin-top:28px;font-size:18px}
 .joindre b{display:block;font:700 clamp(30px,4vw,44px)/1.2 var(--titre);white-space:nowrap}
 
@@ -259,6 +263,7 @@ dialog .ligne{margin-top:8px;justify-content:space-between}
 <symbol id="haut" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
 <symbol id="bas" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="mobile" viewBox="0 0 24 24"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/></symbol>
+<symbol id="lettre" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
 <symbol id="ordi" viewBox="0 0 24 24"><rect x="2.500" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
 <symbol id="grand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
 <symbol id="maison" viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12zM10 21v-6h4v6"/></symbol>
@@ -378,13 +383,20 @@ dialog .ligne{margin-top:8px;justify-content:space-between}
     <div>
       <h2>On résume pour <span data-t="nomOuVous"></span></h2>
       <dl id="resume"></dl>
-      <div class="champs si-rdv" style="max-width:420px"><label for="mobile-client">Votre numéro WhatsApp, pour recevoir ce résumé
-        <input id="mobile-client" type="tel" inputmode="tel" autocomplete="off" placeholder="0692 00 00 00"></label></div>
-      <div class="ligne" style="margin-top:16px">
-        <a class="btn si-visite" href="tel:+262693860802"><svg class="i"><use href="#appel"/></svg>Appeler</a>
-        <a class="btn" id="whatsapp" target="_blank" rel="noopener"><span class="si-rdv">Préparer le message WhatsApp</span><span class="si-visite">M'envoyer ce choix sur WhatsApp</span></a>
-        <button class="btn clair" id="copier">Copier le résumé</button>
-      </div>
+      <form id="envoi" class="champs" novalidate>
+        <label class="si-visite" for="votre-nom">Votre nom<input id="votre-nom" maxlength="60" autocomplete="name"></label>
+        <label for="mobile-client"><span class="si-rdv">Votre numéro WhatsApp, pour recevoir ce résumé</span><span class="si-visite">Votre numéro de téléphone</span>
+          <input id="mobile-client" type="tel" inputmode="tel" maxlength="24" autocomplete="off" placeholder="0692 00 00 00" aria-describedby="etat"></label>
+        <input id="piege" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+        <p id="etat" role="status"></p>
+        <div class="ligne">
+          <button class="btn" id="envoyer"><svg class="i"><use href="#lettre"/></svg><span class="si-rdv">Envoyer à KréaPro</span><span class="si-visite">Envoyer ma demande</span></button>
+          <a class="btn clair si-visite" href="tel:+262693860802"><svg class="i"><use href="#appel"/></svg>Appeler</a>
+          <a class="btn clair" id="whatsapp" target="_blank" rel="noopener"><span class="si-rdv">Préparer le message WhatsApp</span><span class="si-visite">M'écrire sur WhatsApp</span></a>
+          <button class="btn clair si-rdv" id="copier" type="button">Copier le résumé</button>
+        </div>
+        <p class="note">Vos informations arrivent dans ma boîte mail et servent seulement à vous répondre. <a href="https://kreapro.re/politique-confidentialite.html" target="_blank" rel="noopener">Ce que je fais de vos données</a></p>
+      </form>
       <p class="joindre">Pour me joindre<b>0693 86 08 02</b>contact@kreapro.re, kreapro.re</p>
     </div>
     <img src="../assets/img/illustrations/contact-varangue.webp" alt="" loading="lazy">
@@ -635,6 +647,7 @@ function afficher(ajout) {
     ["En ligne en", `${o.semaines[0]} à ${o.semaines[1]} semaines`],
   ].map(([k, v]) => `<div><dt>${k}</dt><dd>${nb(v)}</dd></div>`).join("");
   lienWhatsapp();
+  etat();
   demo();
   try { if (!VISITE) localStorage.setItem(CLE, JSON.stringify(c)); } catch {}
 }
@@ -673,7 +686,62 @@ $("#agrandir").onclick = () => plein(true);
 $("#fermer").onclick = () => plein(false);
 $("#gain").max = GAINS.length - 1;
 $("#gain").oninput = (e) => { c.gain = GAINS[e.target.value]; afficher(); };
-$("#mobile-client").oninput = lienWhatsapp;
+$("#mobile-client").oninput = () => { lienWhatsapp(); etat(); };
+$("#votre-nom").oninput = () => etat();
+if (VISITE) $("#mobile-client").autocomplete = "tel";
+
+// Envoi à contact@kreapro.re par Web3Forms, avec la même clé publique que le formulaire de contact.html.
+const ENVOI = { url: "https://api.web3forms.com/submit", cle: "f712c610-b092-47c5-ab7f-7fc9a9440ce0" };
+let enCours = false;
+function etat(texte = "", souci = false) {
+  if (enCours) return;
+  $("#etat").textContent = texte;
+  $("#etat").classList.toggle("souci", souci);
+  $("#envoyer").disabled = false;
+  $("#mobile-client").removeAttribute("aria-invalid");
+}
+$("#envoi").onsubmit = async (e) => {
+  e.preventDefault();
+  if (enCours || $("#envoyer").disabled) return;
+  const tel = $("#mobile-client"), saisi = tel.value.trim(), nom = $("#votre-nom").value.trim();
+  if (saisi ? !numero(saisi) : VISITE) {
+    etat(saisi ? "Ce numéro semble incomplet. Vérifiez-le, puis renvoyez." : "Ajoutez votre numéro, pour que je puisse vous rappeler.", true);
+    tel.setAttribute("aria-invalid", "true");
+    return tel.focus();
+  }
+  const o = OFFRES[retenue()], envoi = new FormData();
+  const champs = {
+    access_key: ENVOI.cle,
+    from_name: "Présentoir KréaPro",
+    subject: `${VISITE ? "Nouvelle demande" : "Fiche de rendez-vous"} : ${c.nom || nom || c.mot || METIERS[c.metier].mot}, offre ${o.nom}`,
+    name: nom || c.nom || "Non indiqué",
+    phone: saisi || "Non indiqué",
+    message: [
+      VISITE ? "Demande envoyée depuis « Composer mon site », sur la page Prix." : "Fiche envoyée depuis le présentoir, en rendez-vous.", "",
+      `Entreprise : ${c.nom || "non indiquée"}`,
+      `Activité : ${c.mot || METIERS[c.metier].mot}`,
+      `Commune : ${c.commune || "non indiquée"}`, "",
+      "Attentes :", ...(c.besoins.length ? c.besoins.map((b) => "- " + BESOINS[b].quoi) : ["- Rien de coché"]), "",
+      `Offre : ${o.nom}, ${euros(o.prix)}`,
+      `Paiement : ${versements().map(([q, s]) => `${euros(s)} ${q}`).join(", ")}`,
+      `Délai affiché : ${o.semaines[0]} à ${o.semaines[1]} semaines`,
+    ].join("\n"),
+  };
+  for (const [k, v] of Object.entries(champs)) envoi.append(k, v);
+  if ($("#piege").checked) envoi.append("botcheck", "on");
+  tel.blur(); // referme le clavier du téléphone, pour laisser voir la réponse
+  etat("Envoi en cours…");
+  $("#envoyer").disabled = enCours = true;
+  let parti = false;
+  try {
+    const r = await fetch(ENVOI.url, { method: "POST", headers: { Accept: "application/json" }, body: envoi, signal: AbortSignal.timeout?.(20000) });
+    parti = r.ok && (await r.json()).success === true;
+  } catch {}
+  enCours = false;
+  if (!parti) return etat("L'envoi n'a pas fonctionné. Vérifiez le réseau et réessayez, ou passez par WhatsApp.", true);
+  etat(VISITE ? "C'est envoyé, merci ! Je vous réponds sous 24 h, par téléphone ou WhatsApp." : "La fiche est envoyée à contact@kreapro.re.");
+  $("#envoyer").disabled = true; // jusqu'au prochain changement, pour ne pas envoyer deux fois
+};
 $("#copier").onclick = async () => {
   const b = $("#copier");
   try { await navigator.clipboard.writeText(resumeTexte()); b.textContent = "Résumé copié"; }
@@ -711,7 +779,7 @@ $("#vider").onclick = () => {
   c = neuf();
   avecSite = false;
   exemple = null;
-  $("#mobile-client").value = "";
+  $("#mobile-client").value = $("#votre-nom").value = "";
   afficher();
   remplirFiche();
   $("#nom").focus();

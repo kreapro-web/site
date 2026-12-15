@@ -48,6 +48,8 @@ Elle s'installe sur l'écran d'accueil et marche sans réseau après une premiè
 Le bouton « Composer mon site » de `prix.html` ouvre la même page avec `?visite` : le visiteur envoie son choix à
 KréaPro, rien n'est gardé sur son appareil.
 
+Le formulaire de fin envoie la demande à contact@kreapro.re par Web3Forms (même clé que `contact.html`).
+
 Les prix, offres et métiers sont en haut du script de `presentoir/index.html` : les changer en même temps que
 `prix.html`. Après toute modification du présentoir ou des démos, relancer la fabrication, sinon les appareils
 gardent l'ancienne version :

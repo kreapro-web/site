@@ -1,5 +1,5 @@
 // Fichier fabriqué par presentoir/construire.mjs. Garde le présentoir sur l'appareil.
-const CACHE = "presentoir-46626bd859";
+const CACHE = "presentoir-1e03b1a802";
 const FICHIERS = [
  "../assets/css/style.css",
  "../assets/fonts/source-sans-3-latin.woff2",
