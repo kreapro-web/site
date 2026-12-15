@@ -178,6 +178,19 @@ dd{margin:0;font:600 21px/1.3 var(--titre)}
 .joindre{margin-top:28px;font-size:18px}
 .joindre b{display:block;font:700 clamp(30px,4vw,44px)/1.2 var(--titre);white-space:nowrap}
 
+/* Petites plantes dans les deux coins du bas : debout, sur leur butte, à l'échelle entre elles, sous le texte.
+   --h est la hauteur du jeune latanier (environ 2 m) ; les autres en prennent leur part réelle. */
+.bande{position:relative;isolation:isolate}
+#demo.plein{z-index:60}
+.bande>.touffe{--h:clamp(80px,7.6vw,100px);position:absolute;z-index:-1;bottom:0;left:0;width:calc(var(--h)*2.1);max-width:46vw;height:var(--h);margin:0;pointer-events:none}
+.bande>.touffe.d{left:auto;right:0;transform:scaleX(-1)}
+.touffe img{position:absolute;max-width:none}
+.touffe .butte{left:0;bottom:-1px;width:calc(var(--h)*2);height:calc(var(--h)*.3)}
+.touffe .p{left:calc(var(--h)*var(--x));bottom:calc(var(--h)*var(--y));height:calc(var(--h)*var(--t));width:auto;transform-origin:50% 96%;animation:brise var(--s) ease-in-out infinite alternate paused}
+.touffe.vue .p{animation-play-state:running}
+@keyframes brise{from{transform:rotate(-1.2deg)}to{transform:rotate(1.4deg)}}
+@media(min-width:1600px){.bande>.touffe{--h:min(24vh,calc((100vw - 1240px)/4.4))}}
+
 /* Barre de pilotage */
 .pied{position:fixed;z-index:40;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;max-width:calc(100vw - 24px);padding:5px;border-radius:99px;background:var(--creme);color:var(--violet);box-shadow:0 6px 24px #0005,0 0 0 1px #3d0b3722}
 .pied button{display:flex;align-items:center;justify-content:center;gap:9px;min-width:46px;min-height:46px;padding:0 12px;border:0;border-radius:99px;background:none;font-weight:600}
@@ -199,7 +212,7 @@ dialog .ligne{margin-top:8px;justify-content:space-between}
  #resume{grid-template-columns:1fr 1fr;gap:12px 28px}#resume div:nth-child(1),#resume div:nth-child(3){grid-column:1/-1}
  #resume div:nth-child(2){order:1}#resume div:nth-child(4){order:2}#resume div:nth-child(3){order:3}
  .colonne{position:sticky;top:24px;align-self:start}
- .pied{left:auto;right:20px;transform:none}.pied span{max-width:260px}
+ .pied span{max-width:260px}
 }
 @media(min-width:1100px){
  #composer .deux{grid-template-columns:1.5fr .7fr}
@@ -248,7 +261,7 @@ dialog .ligne{margin-top:8px;justify-content:space-between}
 <section id="recherche" class="bande creme">
   <div class="deux">
     <div>
-      <h2>Quand on cherche «&nbsp;<span data-t="requete"></span>&nbsp;», est-ce qu'on tombe sur vous&nbsp;?</h2>
+      <h2>Quand on cherche «&nbsp;<span data-t="requete"></span>&nbsp;», <span style="white-space:nowrap">est-ce</span> qu'on tombe sur vous&nbsp;?</h2>
       <p class="intro">On sort son téléphone, on tape un métier et une commune, et on appelle quelqu'un de la liste. Encore faut-il y être.</p>
       <div class="ligne" style="margin:28px 0 18px">
         <div class="choix" id="avant"><button aria-pressed="true" data-v="">Sans site</button><button aria-pressed="false" data-v="1">Avec votre site</button></div>
@@ -466,7 +479,7 @@ function textes() {
     nomOuVous: c.nom || "votre entreprise",
     regler: c.nom ? "Modifier la fiche" : "Commencer par votre entreprise",
     pastille: c.nom || "Votre entreprise",
-    requete: (c.mot || m.mot) + " " + (c.commune || "près de chez moi").replace(/ /g, "\u00a0"),
+    requete: (c.mot || m.mot) + " " + (c.commune.replace(/ /g, "\u00a0") || "près de chez moi"),
     titreDemo: !exemple && c.nom ? `Et si c'était le site de ${c.nom} ?` : "Voilà à quoi ressemble un site que je fabrique",
     introDemo: exemple ? `Un autre exemple : ${METIERS[exemple].nom.toLowerCase()}. Faites défiler, touchez les boutons.`
       : c.mot && c.mot.toLowerCase() !== m.mot ? `J'ai pris l'exemple d'un autre métier (${m.mot}). Le vôtre parlera de votre activité : ${c.mot}. Faites défiler, touchez les boutons.`
@@ -689,6 +702,25 @@ addEventListener("keydown", (e) => {
   const sens = { PageDown: 1, ArrowRight: 1, PageUp: -1, ArrowLeft: -1 }[e.key];
   if (sens) { e.preventDefault(); aller(sens); }
 });
+
+// Petites plantes de l'île, une composition différente de chaque côté et d'une partie à l'autre.
+// t : hauteur, x : position, y : hauteur du pied sur la butte (en parts du jeune latanier).
+const PLANTES = {
+  latanier: { img: "../assets/img/illustrations/plantes/latanier-jeune.webp", t: 0.88 },
+  fougere: { img: "../assets/img/illustrations/plantes/fougere.webp", t: 0.7 },
+  nid: { img: "../assets/img/illustrations/plantes/nid-oiseau.webp", t: 0.48 },
+};
+const BUTTE = "../assets/img/illustrations/plantes/butte.webp";
+const TOUFFES = [
+  [["fougere", 0.04, 0.13], ["nid", 0.84, 0.05]],
+  [["latanier", 0.02, 0.11], ["nid", 1, 0.04]],
+  [["nid", 0.04, 0.15], ["fougere", 0.6, 0.06]],
+];
+const touffe = (n, cote) => `<div class="touffe ${cote}" aria-hidden="true"><img class="butte" src="${BUTTE}" alt="">${TOUFFES[n % 3].map(([p, x, y], k) =>
+  `<img class="p" src="${PLANTES[p].img}" alt="" style="--t:${PLANTES[p].t};--x:${x};--y:${y};--s:${5 + ((n + k) % 3)}s">`).join("")}</div>`;
+const brise = new IntersectionObserver((l) => l.forEach((e) => e.target.classList.toggle("vue", e.isIntersecting)));
+parties.slice(1).forEach((p, i) => p.insertAdjacentHTML("beforeend", touffe(i, "g") + touffe(i + 1, "d")));
+document.querySelectorAll(".touffe").forEach((t) => brise.observe(t));
 
 // L'écran ne s'éteint pas pendant le rendez-vous.
 const eveil = async () => { try { if (document.visibilityState === "visible") await navigator.wakeLock?.request("screen"); } catch {} };

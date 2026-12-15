@@ -1,5 +1,5 @@
 // Fichier fabriqué par presentoir/construire.mjs. Garde le présentoir sur l'appareil.
-const CACHE = "presentoir-83d9fa1ac9";
+const CACHE = "presentoir-21d16cec4d";
 const FICHIERS = [
  "../assets/css/style.css",
  "../assets/fonts/source-sans-3-latin.woff2",
@@ -58,6 +58,10 @@ const FICHIERS = [
  "../assets/img/illustrations/offre-cilaos.webp",
  "../assets/img/illustrations/offre-mafate.webp",
  "../assets/img/illustrations/offre-salazie.webp",
+ "../assets/img/illustrations/plantes/butte.webp",
+ "../assets/img/illustrations/plantes/fougere.webp",
+ "../assets/img/illustrations/plantes/latanier-jeune.webp",
+ "../assets/img/illustrations/plantes/nid-oiseau.webp",
  "../assets/img/logo/kreapro-symbole-fond-sombre.svg",
  "./",
  "demos/coiffure.html",
@@ -71,12 +75,11 @@ const FICHIERS = [
  "polices/abril-fatface-f6c1b8.woff2",
  "polices/cormorant-garamond-abcaa8.woff2",
  "polices/cormorant-garamond-d25230.woff2",
- "polices/cormorant-garamond-d540cc.woff2",
  "polices/fraunces-368013.woff2",
  "polices/fraunces-7382a7.woff2",
  "polices/inter-6327a8.woff2",
  "polices/island-moments-7db142.woff2",
- "polices/jost-46fa11.woff2",
+ "polices/jost-b58a58.woff2",
  "polices/lora-1ace0d.woff2",
  "polices/lora-50c0af.woff2",
  "polices/oswald-78c7a4.woff2",
