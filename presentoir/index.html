@@ -178,6 +178,11 @@ dd{margin:0;font:600 21px/1.3 var(--titre)}
 .joindre{margin-top:28px;font-size:18px}
 .joindre b{display:block;font:700 clamp(30px,4vw,44px)/1.2 var(--titre);white-space:nowrap}
 
+/* Ouvert depuis la page Prix (?visite) : le client est seul devant l'écran. */
+body:not(.visite) .si-visite,.visite .si-rdv{display:none!important}
+.haut{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.haut a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+
 /* Petites plantes dans les deux coins du bas : debout, sur leur butte, à l'échelle entre elles, sous le texte.
    --h est la hauteur du jeune latanier (environ 2 m) ; les autres en prennent leur part réelle. */
 .bande{position:relative;isolation:isolate}
@@ -235,6 +240,7 @@ dialog .ligne{margin-top:8px;justify-content:space-between}
 </style>
 </head>
 <body>
+<script>document.body.classList.toggle("visite", new URLSearchParams(location.search).has("visite"));</script>
 <svg hidden aria-hidden="true">
 <symbol id="ok" viewBox="0 0 24 24"><path d="m5 13 4.500 4.500L19 7"/></symbol>
 <symbol id="loupe" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.500 16.500 4.500 4.500"/></symbol>
@@ -250,7 +256,7 @@ dialog .ligne{margin-top:8px;justify-content:space-between}
 <main>
 <section id="accueil" class="bande nuit">
   <picture><source media="(max-width:819px),(orientation:portrait)" srcset="../assets/img/illustrations/hero-riviere-soir-mobile.webp"><img src="../assets/img/illustrations/hero-riviere-soir.webp" alt=""></picture>
-  <div class="logo"><img src="../assets/img/logo/kreapro-symbole-fond-sombre.svg" alt="">KréaPro</div>
+  <div class="haut"><div class="logo"><img src="../assets/img/logo/kreapro-symbole-fond-sombre.svg" alt="">KréaPro</div><a class="si-visite" href="../prix.html">Retour aux prix</a></div>
   <div class="mots">
     <h1>Un site pour <span data-t="nomOuVous"></span></h1>
     <p class="intro">Ce que vos clients voient aujourd'hui, ce que je peux vous construire, et ce que ça coûte.</p>
@@ -360,10 +366,11 @@ dialog .ligne{margin-top:8px;justify-content:space-between}
     <div>
       <h2>On résume pour <span data-t="nomOuVous"></span></h2>
       <dl id="resume"></dl>
-      <div class="champs" style="max-width:420px"><label for="mobile-client">Votre numéro WhatsApp, pour recevoir ce résumé
+      <div class="champs si-rdv" style="max-width:420px"><label for="mobile-client">Votre numéro WhatsApp, pour recevoir ce résumé
         <input id="mobile-client" type="tel" inputmode="tel" autocomplete="off" placeholder="0692 00 00 00"></label></div>
       <div class="ligne" style="margin-top:16px">
-        <a class="btn" id="whatsapp" target="_blank" rel="noopener">Préparer le message WhatsApp</a>
+        <a class="btn si-visite" href="tel:+262693860802"><svg class="i"><use href="#appel"/></svg>Appeler</a>
+        <a class="btn" id="whatsapp" target="_blank" rel="noopener"><span class="si-rdv">Préparer le message WhatsApp</span><span class="si-visite">M'envoyer ce choix sur WhatsApp</span></a>
         <button class="btn clair" id="copier">Copier le résumé</button>
       </div>
       <p class="joindre">Pour me joindre<b>0693 86 08 02</b>contact@kreapro.re, kreapro.re</p>
@@ -432,10 +439,12 @@ const GAINS = [5, 8, 10, 15, 20, 25, 30, 40, 50, 60, 80, 100, 120, 150, 200, 250
 const COMMUNES = "Bras-Panon,Cilaos,Entre-Deux,L'Étang-Salé,La Plaine-des-Palmistes,La Possession,Le Port,Le Tampon,Les Avirons,Les Trois-Bassins,Petite-Île,Saint-André,Saint-Benoît,Saint-Denis,Saint-Joseph,Saint-Leu,Saint-Louis,Saint-Paul,Saint-Philippe,Saint-Pierre,Sainte-Marie,Sainte-Rose,Sainte-Suzanne,Salazie".split(",");
 
 const CLE = "kreapro-presentoir";
+// Visite depuis la page Prix : rien n'est gardé sur l'appareil du visiteur, et son message part vers KréaPro.
+const VISITE = document.body.classList.contains("visite");
 const neuf = () => ({ nom: "", commune: "", metier: "artisan", mot: "plombier", besoins: [], gain: 120, offre: null, fois: 1 });
 let c = neuf();
 try {
-  const lu = JSON.parse(localStorage.getItem(CLE));
+  const lu = VISITE ? null : JSON.parse(localStorage.getItem(CLE));
   if (lu && METIERS[lu.metier]) c = { ...c, ...lu, besoins: (lu.besoins || []).filter((b) => BESOINS[b]) };
 } catch {}
 let avecSite = false, exemple = null, vue = "tel";
@@ -502,6 +511,15 @@ function versements() {
 
 function resumeTexte() {
   const o = OFFRES[retenue()];
+  if (VISITE) return nb([
+    "Bonjour, j'ai composé mon site sur kreapro.re.", "",
+    ...(c.nom ? [`Mon entreprise : ${c.nom}`] : []),
+    `Mon activité : ${c.mot || METIERS[c.metier].mot}${c.commune ? ", " + c.commune : ""}`, "",
+    "Ce que je veux :", "- Qu'on me trouve, qu'on me comprenne, qu'on m'appelle",
+    ...c.besoins.map((b) => "- " + BESOINS[b].quoi), "",
+    `L'offre qui correspond : ${o.nom}, ${euros(o.prix)}`, "",
+    "On peut en parler ?",
+  ].join("\n"));
   return nb([
     `Bonjour, voici le résumé de notre échange${c.nom ? " pour " + c.nom : ""}.`, "",
     "Ce que vous attendez du site :", "- Qu'on vous trouve, qu'on vous comprenne, qu'on vous appelle",
@@ -524,7 +542,7 @@ function numero(t) {
   return n.length >= 11 ? n : "";
 }
 function lienWhatsapp() {
-  $("#whatsapp").href = `https://wa.me/${numero($("#mobile-client").value)}?text=${encodeURIComponent(resumeTexte())}`;
+  $("#whatsapp").href = `https://wa.me/${VISITE ? "262693860802" : numero($("#mobile-client").value)}?text=${encodeURIComponent(resumeTexte())}`;
 }
 
 function resultats() {
@@ -603,7 +621,7 @@ function afficher(ajout) {
   ].map(([k, v]) => `<div><dt>${k}</dt><dd>${nb(v)}</dd></div>`).join("");
   lienWhatsapp();
   demo();
-  try { localStorage.setItem(CLE, JSON.stringify(c)); } catch {}
+  try { if (!VISITE) localStorage.setItem(CLE, JSON.stringify(c)); } catch {}
 }
 
 const cadre = $("#cadre"), vitrine = $("#vitrine");
@@ -723,7 +741,7 @@ parties.slice(1).forEach((p, i) => p.insertAdjacentHTML("beforeend", touffe(i, "
 document.querySelectorAll(".touffe").forEach((t) => brise.observe(t));
 
 // L'écran ne s'éteint pas pendant le rendez-vous.
-const eveil = async () => { try { if (document.visibilityState === "visible") await navigator.wakeLock?.request("screen"); } catch {} };
+const eveil = async () => { try { if (!VISITE && document.visibilityState === "visible") await navigator.wakeLock?.request("screen"); } catch {} };
 document.addEventListener("visibilitychange", eveil);
 addEventListener("pointerdown", eveil, { once: true });
 eveil();
@@ -731,7 +749,7 @@ eveil();
 afficher();
 
 // Garde le présentoir sur l'appareil, pour les rendez-vous sans réseau.
-try { if (location.protocol.startsWith("http")) navigator.serviceWorker?.register("sw.js").catch(() => {}); } catch {}
+try { if (!VISITE && location.protocol.startsWith("http")) navigator.serviceWorker?.register("sw.js").catch(() => {}); } catch {}
 }
 </script>
 </body>

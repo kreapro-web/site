@@ -42,8 +42,11 @@ relancer `npm run build` après avoir ajouté ou modifié des classes Tailwind.
 
 ## Présentoir (rendez-vous clients)
 
-`presentoir/` est la page à montrer pendant un rendez-vous : https://kreapro.re/presentoir/ (en `noindex`,
-aucun lien depuis le site). Elle s'installe sur l'écran d'accueil et marche sans réseau après une première visite.
+`presentoir/` est la page à montrer pendant un rendez-vous : https://kreapro.re/presentoir/ (en `noindex`).
+Elle s'installe sur l'écran d'accueil et marche sans réseau après une première visite.
+
+Le bouton « Composer mon site » de `prix.html` ouvre la même page avec `?visite` : le visiteur envoie son choix à
+KréaPro, rien n'est gardé sur son appareil.
 
 Les prix, offres et métiers sont en haut du script de `presentoir/index.html` : les changer en même temps que
 `prix.html`. Après toute modification du présentoir ou des démos, relancer la fabrication, sinon les appareils
