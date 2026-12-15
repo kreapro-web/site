@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Présentoir KréaPro</title>
+<meta name="claude:search" content="Support de rendez-vous pour KréaPro, création de sites internet à La Réunion. On règle le nom, la commune et le métier du client, puis on fait défiler : recherche Google, démo de site à son nom, site qui se compose selon ses besoins, offre, calcul de rentabilité, étapes et résumé à envoyer. Grandes bandes violettes, crème et vertes, illustrations de cirques et de rivière.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3D0B37">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:"Space Grotesk";font-weight:400 700;font-display:swap;src:url("../assets/fonts/space-grotesk-latin.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400 700;font-display:swap;src:url("../assets/fonts/source-sans-3-latin.woff2") format("woff2")}
+:root{color-scheme:light;--violet:#3d0b37;--mauve:#63264a;--creme:#f3f9d2;--the:#c9e4a6;--vert:#c0d684;--encre:#1a1a1a;--titre:"Space Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--violet);color:var(--encre);font:400 19px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:var(--titre);font-weight:700;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word}
+h1{font-size:clamp(38px,5.6vw,68px)}
+h2{font-size:clamp(32px,4.2vw,52px)}
+h3{font-size:22px}
+p{margin:0;max-width:60ch}
+img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+svg.i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--mauve);outline-offset:3px}
+.nuit :focus-visible{outline-color:var(--vert)}
+[hidden]{display:none!important}
+
+.bande{min-height:100svh;display:grid;align-content:center;padding:clamp(48px,7vh,88px) max(5vw,20px,env(safe-area-inset-right)) calc(112px + env(safe-area-inset-bottom)) max(5vw,20px,env(safe-area-inset-left))}
+.bande>*{width:100%;max-width:1240px;margin-inline:auto}
+.creme{background:var(--creme)}.the{background:var(--the)}.vert{background:var(--vert)}
+.nuit{background:var(--violet);color:var(--creme)}
+.creme h2,.the h2,.vert h2,.creme h3{color:var(--violet)}
+.intro{margin-top:16px;font-size:clamp(19px,1.8vw,23px)}
+.deux{display:grid;gap:clamp(28px,5vw,72px);align-items:center}
+.note{font-size:16px;opacity:.85}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border:0;border-radius:99px;background:var(--violet);color:var(--creme);font-weight:600;text-decoration:none}
+.nuit .btn{background:var(--vert);color:var(--violet)}
+.btn.clair,.nuit .btn.clair{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.ligne{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.choix{display:inline-flex;padding:4px;border-radius:99px;background:#3d0b3718}
+.choix button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:none;color:var(--violet);font-weight:600}
+.choix [aria-pressed=true]{background:var(--violet);color:var(--creme)}
+
+/* Accueil */
+#accueil{position:relative;align-content:start;padding-top:clamp(28px,5vh,56px);isolation:isolate;overflow:hidden}
+#accueil picture{position:absolute;inset:0;max-width:none;z-index:-1}
+#accueil picture img{width:100%;height:100%;object-fit:cover;object-position:100% 100%}
+.logo{display:flex;align-items:center;gap:12px;font:700 26px/1 var(--titre);letter-spacing:-.02em}
+.logo img{width:44px}
+#accueil .mots{margin-top:clamp(36px,14vh,150px)}
+#accueil h1{max-width:10em}
+#accueil .intro{max-width:20em;margin-bottom:28px}
+
+/* Téléphone */
+.tel{position:relative;width:min(340px,100%);margin-inline:auto;aspect-ratio:390/800;max-height:78svh;padding:10px;border-radius:46px;background:#16060f;box-shadow:0 2px 0 #ffffff30 inset,0 30px 60px -20px #2008}
+.ecran{position:relative;height:100%;border-radius:37px;overflow:hidden;background:#fff;color:#222;isolation:isolate}
+
+/* Recherche */
+.recherche{display:flex;flex-direction:column;gap:12px;padding:30px 14px 14px;background:#f4f5f2;font-size:16px;line-height:1.35}
+.barre{display:flex;align-items:center;gap:10px;min-height:50px;padding:8px 16px;border-radius:26px;background:#fff;box-shadow:0 1px 5px #0003;font-weight:600}
+.barre .i{color:#666}
+.rep{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px;border-radius:16px;background:#fff;color:#666}
+.rep b{color:#555}
+.rep i{grid-area:1/2/3/3;align-self:center;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#e8e9e5;color:#888}
+.rep.vous{background:var(--violet);color:#f3f9d2;animation:entre .5s cubic-bezier(.2,.9,.3,1.1)}
+.rep.vous b{color:#fff;font-size:18px;overflow-wrap:anywhere}
+.rep.vous i{background:var(--vert);color:var(--violet)}
+.vide{padding:14px;border:2px dashed #b9a5b4;border-radius:16px;color:var(--mauve);font-weight:600;text-align:center}
+@keyframes entre{from{opacity:0;transform:translateY(14px) scale(.96)}}
+
+/* Démo */
+.ecran iframe{position:absolute;inset:0 auto auto 0;border:0;background:#fff;transform-origin:0 0}
+.puces{display:flex;flex-wrap:wrap;gap:8px}
+.puces button{min-height:44px;padding:8px 16px;border:2px solid #3d0b3740;border-radius:99px;background:none;color:var(--violet);font-weight:600}
+.puces [aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:var(--creme)}
+#demo .texte{display:grid;gap:22px;align-content:center}
+#demo[data-vue=ordi] .deux{gap:24px}#demo[data-vue=ordi] .texte{gap:14px}#demo[data-vue=ordi] .intro{display:none}
+.tel{scroll-margin:16px 0 88px}
+#demo[data-vue=ordi] .deux{grid-template-columns:1fr}
+#demo[data-vue=ordi] .tel{width:min(1100px,100%);aspect-ratio:16/10;max-height:56svh;border-radius:18px;padding:12px}
+#demo[data-vue=ordi] .ecran{border-radius:8px}
+#fermer{display:none}
+#demo.plein .tel{position:fixed;inset:0;z-index:50;width:auto;max-width:none;max-height:none;aspect-ratio:auto;padding:calc(56px + env(safe-area-inset-top)) 0 0;border-radius:0;background:#16060f}
+#demo.plein .ecran{border-radius:0;margin-inline:auto}
+#demo.plein[data-vue=tel] .ecran{max-width:480px}
+.plein #fermer{display:inline-flex;position:fixed;z-index:51;right:12px;top:calc(6px + env(safe-area-inset-top));min-height:44px;padding-block:8px;background:var(--creme);color:var(--violet)}
+body.fige{overflow:hidden}body.fige .pied{display:none}
+
+/* Composer */
+.besoins{display:grid;gap:10px;margin-top:26px}
+.besoins button{display:grid;grid-template-columns:30px 1fr;gap:2px 14px;align-items:center;padding:13px 18px;border:2px solid #f3f9d24d;border-radius:18px;background:none;text-align:start;color:var(--creme)}
+.besoins b{font:600 19px/1.25 var(--titre)}
+.besoins small{grid-column:2;font-size:16px;line-height:1.35;opacity:.85}
+.besoins span{grid-area:1/1/3/2;display:grid;place-items:center;width:30px;height:30px;border:2px solid currentColor;border-radius:9px}
+.besoins span .i{width:20px;stroke-width:3;opacity:0}
+.besoins [aria-pressed=true]{background:var(--vert);border-color:var(--vert);color:var(--violet)}
+.besoins [aria-pressed=true] small,.besoins [aria-pressed=true] .i{opacity:1}
+.colonne{display:grid;gap:18px;justify-items:center}
+#site{overflow-y:auto;scroll-behavior:smooth;scrollbar-width:none;font-size:16px;line-height:1.4}
+#site header{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:26px 16px 12px;background:#fff;font:700 18px/1.15 var(--titre)}
+#site header em{flex:none;padding:5px 10px;border-radius:99px;background:var(--the);font:600 14px/1.2 "Source Sans 3",sans-serif}
+#site section{padding:18px 16px;animation:entre .5s cubic-bezier(.2,.9,.3,1.1)}
+#site .tete{display:grid;align-content:end;min-height:230px;padding:18px 16px;background-size:cover;background-position:center;color:#fff;font:700 27px/1.1 var(--titre)}
+#site h4{margin:0 0 10px;font:700 19px/1.2 var(--titre);color:var(--violet)}
+#site .b{display:grid;place-items:center;min-height:46px;border-radius:12px;background:var(--mauve);color:#fff;font-weight:600}
+#site .b+.b{background:#1f7a45}
+#site .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#site .g2 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+#site .g2 img:first-child{grid-column:span 2;aspect-ratio:2}
+#site ul{margin:0;padding:0;list-style:none}
+#site li{padding:9px 0;border-top:1px solid #0002}
+#site .champ{min-height:40px;margin-bottom:8px;padding:8px 12px;border:1px solid #0003;border-radius:10px;color:#666}
+#site .jours{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px;text-align:center}
+#site .jours i{padding:9px 0;border-radius:9px;background:#eef2e2;font-style:normal;font-size:15px}
+#site .jours i.o{background:var(--violet);color:#fff;font-weight:600}
+#site .plan{display:grid;place-items:center;min-height:88px;border-radius:12px;background:#dfe7d2;color:#2d3a24;font-weight:600;text-align:center}
+#site .avis{padding:14px;border-radius:12px;background:#f6f1df}
+#site .avis b{display:block;color:#a86400;font-size:20px;letter-spacing:3px}
+#site .alerte{position:sticky;bottom:12px;margin:0 12px 12px;padding:12px 14px;border-radius:14px;background:var(--violet);color:#fff;box-shadow:0 8px 24px #0005}
+
+/* Offre */
+.offre{display:grid;border-radius:32px;overflow:hidden;background:#fff;margin-top:22px}
+.tetiere{justify-content:space-between}
+.offre>img{width:100%;height:100%;min-height:200px;max-height:300px;object-fit:cover}
+.offre>div{display:grid;gap:16px;align-content:center;padding:clamp(22px,2.4vw,36px)}
+.prix{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;color:var(--violet)}
+.prix strong{font:700 clamp(52px,5.6vw,76px)/1 var(--titre);letter-spacing:-.04em;white-space:nowrap}
+.prix b{font:700 30px/1 var(--titre)}
+.coches{display:grid;gap:5px 24px;font-size:18px;line-height:1.4;margin:0;padding:0;list-style:none}
+.coches li{display:flex;gap:10px}
+.coches .i{margin-top:3px;color:#4f7320;stroke-width:3}
+.paye{display:flex;gap:6px}
+.paye div{flex:var(--p) 1 0;padding:12px 14px;border-radius:14px;background:var(--the);color:var(--violet);font-size:16px;line-height:1.25}
+.paye div:first-child{background:var(--violet);color:var(--creme)}
+.paye b{display:block;font:700 clamp(19px,2.2vw,26px)/1.2 var(--titre);white-space:nowrap}
+.garantie{padding:12px 18px;border-radius:18px;background:var(--creme);color:var(--violet);font-weight:600;max-width:none}
+
+/* Calcul */
+.gain{display:grid;gap:18px}
+.gain output{font:700 clamp(64px,9vw,120px)/1 var(--titre);letter-spacing:-.05em;color:var(--violet);white-space:nowrap}
+input[type=range]{appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:#3d0b3738}
+input[type=range]::-moz-range-track{height:12px;border-radius:9px;background:#3d0b3738}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:40px;height:40px;margin-top:-14px;border:0;border-radius:50%;background:var(--violet)}
+input[type=range]::-moz-range-thumb{width:40px;height:40px;border:0;border-radius:50%;background:var(--violet)}
+.barres{display:grid;gap:20px}
+.barres div{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:baseline;color:var(--violet)}
+.barres b{font:700 24px/1.1 var(--titre);white-space:nowrap}
+.barres i{grid-column:1/-1;display:block;height:22px;width:calc(var(--p)*1%);min-width:8px;border-radius:7px;background:#3d0b3755}
+.barres .oui i{background:var(--violet);height:40px}
+.barres .oui b{font-size:34px}
+
+/* Étapes */
+.etapes{display:grid;gap:26px;margin:34px 0 0;padding:0;list-style:none}
+.etapes li{display:grid;gap:8px;align-content:start;padding-top:20px;border-top:6px solid var(--violet)}
+.etapes h3{font-size:27px}
+.date{margin-top:34px;padding:24px 28px;border-radius:24px;background:var(--violet);color:var(--creme);font:600 clamp(21px,2.4vw,30px)/1.3 var(--titre);max-width:none}
+.date small{display:block;margin-top:6px;font:400 17px/1.4 "Source Sans 3",sans-serif;opacity:.9}
+.options{display:grid;gap:14px 32px;margin-top:26px}
+.options b{color:var(--violet)}
+
+/* Résumé */
+#fin .deux>img{width:100%;max-height:60svh;object-fit:cover;border-radius:32px}
+dl{display:grid;gap:14px;margin:26px 0}
+dl div{display:grid;gap:2px;padding-bottom:12px;border-bottom:1px solid #f3f9d240}
+dt{font-size:16px;opacity:.85}
+dd{margin:0;font:600 21px/1.3 var(--titre)}
+.champs{display:grid;gap:16px}
+.champs label{display:grid;gap:6px;font-weight:600}
+.champs input{width:100%;min-height:52px;padding:10px 16px;border:2px solid #3d0b3750;border-radius:14px;background:#fff;color:var(--encre);font-weight:400}
+.joindre{margin-top:28px;font-size:18px}
+.joindre b{display:block;font:700 clamp(30px,4vw,44px)/1.2 var(--titre);white-space:nowrap}
+
+/* Barre de pilotage */
+.pied{position:fixed;z-index:40;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;max-width:calc(100vw - 24px);padding:5px;border-radius:99px;background:var(--creme);color:var(--violet);box-shadow:0 6px 24px #0005,0 0 0 1px #3d0b3722}
+.pied button{display:flex;align-items:center;justify-content:center;gap:9px;min-width:46px;min-height:46px;padding:0 12px;border:0;border-radius:99px;background:none;font-weight:600}
+.pied button:hover{background:var(--the)}
+.pied span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:46vw}
+dialog{width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:26px;border:0;border-radius:28px;background:var(--creme);color:var(--encre)}
+dialog::backdrop{background:#1d041acc}
+dialog h2{font-size:30px;color:var(--violet)}
+dialog fieldset{margin:0;padding:0;border:0}
+dialog legend{margin-bottom:8px;padding:0;font-weight:600}
+dialog .ligne{margin-top:8px;justify-content:space-between}
+
+@media(min-width:820px){
+ .deux{grid-template-columns:1.15fr .85fr}
+ .coches{grid-template-columns:1fr 1fr}
+ .offre{grid-template-columns:.8fr 1.2fr}.offre>img{max-height:none}
+ .etapes,.options{grid-template-columns:repeat(3,1fr)}
+ #calcul .deux{grid-template-columns:1fr 1fr}
+ #resume{grid-template-columns:1fr 1fr;gap:12px 28px}#resume div:nth-child(1),#resume div:nth-child(3){grid-column:1/-1}
+ #resume div:nth-child(2){order:1}#resume div:nth-child(4){order:2}#resume div:nth-child(3){order:3}
+ .colonne{position:sticky;top:24px;align-self:start}
+ .pied{left:auto;right:20px;transform:none}.pied span{max-width:260px}
+}
+@media(min-width:1100px){
+ #composer .deux{grid-template-columns:1.5fr .7fr}
+ .besoins{grid-template-columns:1fr 1fr}
+}
+@media(max-width:819px){
+ #accueil .mots{margin-top:7vh}#accueil .intro{max-width:16em}
+ #recherche .deux,#demo .deux,#composer .deux{gap:20px}
+ #recherche .deux>div:first-child,#demo .texte,#composer .deux>div:first-child{display:contents}
+ #recherche .ligne{margin:0!important}#recherche .intro,#composer .intro{margin-top:0}
+ #recherche .note,#demo .puces,#demo .note{order:1}
+ #recherche .tel{aspect-ratio:auto}
+ .besoins{order:1;margin:0}
+ .colonne{position:sticky;top:0;z-index:3;gap:8px;margin-inline:-20px;padding:10px 20px 12px;background:var(--violet)}
+ .colonne .tel{width:100%;height:42svh;aspect-ratio:auto;padding:7px;border-radius:26px}
+ .colonne .ecran{border-radius:20px}
+ #site header{padding-top:14px}#site .tete{min-height:150px}
+ .besoins button{padding:12px 14px}.paye{flex-wrap:wrap}.paye div{flex-basis:45%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg hidden aria-hidden="true">
+<symbol id="ok" viewBox="0 0 24 24"><path d="m5 13 4.500 4.500L19 7"/></symbol>
+<symbol id="loupe" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.500 16.500 4.500 4.500"/></symbol>
+<symbol id="appel" viewBox="0 0 24 24"><path d="M22 16.920v3a2 2 0 0 1-2.180 2 19.790 19.790 0 0 1-8.630-3.070 19.500 19.500 0 0 1-6-6 19.790 19.790 0 0 1-3.070-8.670A2 2 0 0 1 4.110 2h3a2 2 0 0 1 2 1.720c.13.96.36 1.900.7 2.810a2 2 0 0 1-.45 2.110L8.090 9.910a16 16 0 0 0 6 6l1.270-1.270a2 2 0 0 1 2.110-.45c.91.34 1.850.57 2.810.7A2 2 0 0 1 22 16.920z"/></symbol>
+<symbol id="haut" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+<symbol id="bas" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="mobile" viewBox="0 0 24 24"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/></symbol>
+<symbol id="ordi" viewBox="0 0 24 24"><rect x="2.500" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="grand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="maison" viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12zM10 21v-6h4v6"/></symbol>
+</svg>
+
+<main>
+<section id="accueil" class="bande nuit">
+  <picture><source media="(max-width:819px),(orientation:portrait)" srcset="../assets/img/illustrations/hero-riviere-soir-mobile.webp"><img src="../assets/img/illustrations/hero-riviere-soir.webp" alt=""></picture>
+  <div class="logo"><img src="../assets/img/logo/kreapro-symbole-fond-sombre.svg" alt="">KréaPro</div>
+  <div class="mots">
+    <h1>Un site pour <span data-t="nomOuVous"></span></h1>
+    <p class="intro">Ce que vos clients voient aujourd'hui, ce que je peux vous construire, et ce que ça coûte.</p>
+    <button class="btn" id="regler"><svg class="i"><use href="#maison"/></svg><span data-t="regler"></span></button>
+  </div>
+</section>
+
+<section id="recherche" class="bande creme">
+  <div class="deux">
+    <div>
+      <h2>Quand on cherche «&nbsp;<span data-t="requete"></span>&nbsp;», est-ce qu'on tombe sur vous&nbsp;?</h2>
+      <p class="intro">On sort son téléphone, on tape un métier et une commune, et on appelle quelqu'un de la liste. Encore faut-il y être.</p>
+      <div class="ligne" style="margin:28px 0 18px">
+        <div class="choix" id="avant"><button aria-pressed="true" data-v="">Sans site</button><button aria-pressed="false" data-v="1">Avec votre site</button></div>
+        <a class="btn clair" id="google" target="_blank" rel="noopener"><svg class="i"><use href="#loupe"/></svg>Faire la vraie recherche</a>
+      </div>
+      <p class="note">L'écran est une illustration. Personne ne peut garantir une place sur Google, moi non plus&nbsp;: je prépare votre site pour lui donner les meilleures chances.</p>
+    </div>
+    <div class="tel"><div class="ecran recherche" id="resultats" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section id="demo" class="bande the" data-vue="tel">
+  <div class="deux">
+    <div class="texte">
+      <div>
+        <h2 data-t="titreDemo"></h2>
+        <p class="intro" data-t="introDemo"></p>
+      </div>
+      <div class="ligne">
+        <div class="choix" id="vue"><button aria-pressed="true" data-v="tel"><svg class="i"><use href="#mobile"/></svg>Téléphone</button><button aria-pressed="false" data-v="ordi"><svg class="i"><use href="#ordi"/></svg>Ordinateur</button></div>
+        <button class="btn" id="agrandir"><svg class="i"><use href="#grand"/></svg>Plein écran</button>
+      </div>
+      <div class="puces" id="exemples" role="group" aria-label="Voir un autre exemple"></div>
+      <p class="note">Site d'exemple&nbsp;: les textes, les photos, les prix et les avis sont inventés. Le vôtre est dessiné pour vous, avec vos informations.</p>
+    </div>
+    <div class="tel"><div class="ecran" id="cadre"><iframe title="Démo de site" id="vitrine"></iframe></div><button class="btn" id="fermer">Fermer</button></div>
+  </div>
+</section>
+
+<section id="composer" class="bande nuit">
+  <div class="deux">
+    <div>
+      <h2>Que voulez-vous que votre site vous apporte&nbsp;?</h2>
+      <p class="intro">Qu'on vous trouve, qu'on vous comprenne et qu'on vous appelle&nbsp;: c'est dans tous les sites. Le reste, c'est vous qui choisissez.</p>
+      <div class="besoins" id="besoins"></div>
+    </div>
+    <div class="colonne">
+      <div class="tel"><div class="ecran" id="site" tabindex="0" role="region" aria-label="Aperçu du site qui se compose"></div></div>
+      <p class="note" style="text-align:center" data-t="niveau"></p>
+    </div>
+  </div>
+</section>
+
+<section id="offre" class="bande creme">
+  <div>
+    <div class="ligne tetiere"><h2 data-t="titreOffre"></h2><div class="choix" id="offres"></div></div>
+    <p class="intro" data-t="pourquoi"></p>
+    <div class="offre">
+      <img id="cirque" alt="">
+      <div>
+        <div class="prix"><strong data-t="prix"></strong><span><b data-t="offreNom"></b><br>toutes taxes comprises</span></div>
+        <ul class="coches" id="inclus"></ul>
+        <div class="paye" id="paye"></div>
+        <div><div class="choix" id="fois"><button data-v="1">Reste en 1 fois</button><button data-v="2">En 2 fois sans frais</button></div></div>
+        <p class="garantie">La première maquette ne vous plaît pas&nbsp;? Vous avez 7&nbsp;jours pour me le dire, et je vous rends vos 30&nbsp;%.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="calcul" class="bande vert">
+  <div class="deux">
+    <div class="gain">
+      <h2>Combien de clients pour payer votre site&nbsp;?</h2>
+      <label for="gain" class="intro" style="margin:0">Ce qu'il vous reste sur un client, en moyenne</label>
+      <output for="gain" id="valeur"></output>
+      <input type="range" id="gain" min="0" step="1">
+      <p class="note">C'est votre chiffre, pas le mien&nbsp;: prenez ce que vous gagnez vraiment, une fois vos frais payés.</p>
+    </div>
+    <div>
+      <div class="barres" id="barres"></div>
+      <p class="intro" data-t="parMois"></p>
+    </div>
+  </div>
+</section>
+
+<section id="etapes" class="bande creme">
+  <div>
+    <h2>Trois étapes, et une seule personne à qui parler</h2>
+    <ol class="etapes">
+      <li><h3>On se parle</h3><p>Vous m'expliquez votre métier. Vous recevez un devis&nbsp;: le prix, la date et ce qui est compris, noir sur blanc.</p></li>
+      <li><h3>Je vous montre</h3><p>Vous voyez une première maquette. Elle vous plaît, je construis votre site. Sinon, je vous rends votre acompte.</p></li>
+      <li><h3>Je mets en ligne</h3><p>Vous recevez tous les accès. Le site est à vous, et <span data-t="formation"></span>.</p></li>
+    </ol>
+    <p class="date"><span data-t="dates"></span><small>Le délai compte à partir du moment où j'ai vos textes et vos photos.</small></p>
+    <div class="options">
+      <p><b>Hébergement et nom de domaine</b><br>Compris la première année, puis 120&nbsp;€ par an si vous voulez que je m'en occupe.</p>
+      <p><b>Entretien du site, au choix</b><br>29&nbsp;€ par mois&nbsp;: sécurité, sauvegardes, mises à jour. Vous arrêtez quand vous voulez.</p>
+      <p><b>Suivi sur Google, au choix</b><br>99&nbsp;€ par mois&nbsp;: j'améliore le site et je vous explique ce qui marche. Vous arrêtez quand vous voulez.</p>
+    </div>
+  </div>
+</section>
+
+<section id="fin" class="bande nuit">
+  <div class="deux">
+    <div>
+      <h2>On résume pour <span data-t="nomOuVous"></span></h2>
+      <dl id="resume"></dl>
+      <div class="champs" style="max-width:420px"><label for="mobile-client">Votre numéro WhatsApp, pour recevoir ce résumé
+        <input id="mobile-client" type="tel" inputmode="tel" autocomplete="off" placeholder="0692 00 00 00"></label></div>
+      <div class="ligne" style="margin-top:16px">
+        <a class="btn" id="whatsapp" target="_blank" rel="noopener">Préparer le message WhatsApp</a>
+        <button class="btn clair" id="copier">Copier le résumé</button>
+      </div>
+      <p class="joindre">Pour me joindre<b>0693 86 08 02</b>contact@kreapro.re, kreapro.re</p>
+    </div>
+    <img src="../assets/img/illustrations/contact-varangue.webp" alt="" loading="lazy">
+  </div>
+</section>
+</main>
+
+<nav class="pied" aria-label="Pilotage">
+  <button id="ouvrir"><svg class="i"><use href="#maison"/></svg><span data-t="pastille"></span></button>
+  <button id="monter" aria-label="Partie précédente"><svg class="i"><use href="#haut"/></svg></button>
+  <button id="descendre" aria-label="Partie suivante"><svg class="i"><use href="#bas"/></svg></button>
+</nav>
+
+<dialog id="fiche" aria-labelledby="fiche-titre">
+  <form method="dialog" class="champs">
+    <h2 id="fiche-titre">Votre entreprise</h2>
+    <label for="nom">Nom<input id="nom" maxlength="40" autocomplete="off"></label>
+    <label for="commune">Commune<input id="commune" maxlength="30" list="communes" autocomplete="off"></label>
+    <datalist id="communes"></datalist>
+    <fieldset><legend>Activité</legend><div class="puces" id="metiers"></div></fieldset>
+    <label for="mot">Le mot que vos clients tapent sur Google<input id="mot" maxlength="30" autocomplete="off"></label>
+    <div class="ligne"><button type="button" class="btn clair" id="vider">Tout effacer</button><button class="btn">C'est prêt</button></div>
+  </form>
+</dialog>
+
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const ech = (t) => String(t).replace(/[&<>"']/g, (x) => `&#${x.charCodeAt(0)};`);
+const ic = (n) => `<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
+// Espaces insécables : jamais un « ? » ou un « € » seul en début de ligne.
+const nb = (t) => t.replace(/ ([?!:;€%»])/g, " $1").replace(/(\d) (?=\d{3})/g, "$1 ").replace(/« /g, "« ");
+const euros = (n) => nb(n.toLocaleString("fr-FR", { minimumFractionDigits: n % 1 ? 2 : 0 }).replace(/\s/g, " ") + " €");
+const maj = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+
+const IMG = "../assets/img/demos/";
+// gain : simple point de départ du curseur, à régler avec le client.
+const METIERS = {
+  artisan: { nom: "Artisan", demo: "plombier", mot: "plombier", gain: 120, tete: "plombier-hero", photos: ["plombier-service-1", "plombier-service-2", "plombier-service-3"], services: ["Dépannage", "Installation", "Rénovation"], ordre: "devis photos avis zones suivi resa seul" },
+  resto: { nom: "Restaurant, snack", demo: "restaurant", mot: "restaurant", gain: 15, tete: "resto-ambiance", photos: ["resto-hero", "resto-plat-cari", "resto-plat-poisson"], services: ["La carte", "Les horaires", "À emporter"], ordre: "photos avis resa seul suivi devis zones" },
+  coiffure: { nom: "Coiffure, beauté", demo: "coiffure", mot: "coiffeur", gain: 25, tete: "coiffure-ambiance", photos: ["coiffure-hero", "coiffure-decoration", "coiffure-produits"], services: ["Coupe", "Couleur", "Soins"], ordre: "photos avis resa suivi seul devis zones" },
+  commerce: { nom: "Commerce", demo: "epicerie", mot: "épicerie", gain: 10, tete: "epicerie-hero", photos: ["epicerie-interieur", "epicerie-miel", "epicerie-bocaux"], services: ["Les produits", "Les horaires", "Les nouveautés"], ordre: "photos avis seul suivi devis zones resa" },
+  traiteur: { nom: "Traiteur, camion-bar", demo: "traiteur", mot: "traiteur", gain: 150, tete: "traiteur-hero", photos: ["traiteur-marche", "traiteur-plat-cari", "traiteur-plat-samoussas"], services: ["Les menus", "Les mariages", "Les entreprises"], ordre: "devis photos avis zones suivi resa seul" },
+  gite: { nom: "Gîte, villa", demo: "villa", mot: "gîte", gain: 150, tete: "villa-hero", photos: ["villa-exterieur", "villa-chambre-1", "villa-chambre-2"], services: ["Les chambres", "Les alentours", "Les tarifs"], ordre: "photos resa avis suivi seul devis zones" },
+  conseil: { nom: "Conseil, profession libérale", demo: "conseil", mot: "consultant", gain: 200, tete: "conseil-methode", photos: ["conseil-methode"], services: ["Mon métier", "Ma méthode", "Premier rendez-vous"], ordre: "avis devis resa suivi seul zones photos" },
+};
+// niveau : première offre qui comprend la demande (0 Salazie, 1 Cilaos, 2 Mafate), d'après prix.html.
+const BESOINS = {
+  devis: { nom: "Recevoir des demandes de devis", quoi: "Un formulaire de devis sur votre site", niveau: 1 },
+  photos: { nom: "Montrer mon travail en photos", quoi: "Une galerie photos", niveau: 1 },
+  avis: { nom: "Rassurer avec mes avis clients", quoi: "Les avis de vos clients, bien en vue", niveau: 1 },
+  resa: { nom: "Prendre des réservations, même la nuit", quoi: "La réservation en ligne", niveau: 2 },
+  zones: { nom: "Qu'on me trouve dans plusieurs communes", quoi: "Une page par service et par zone", niveau: 2 },
+  suivi: { nom: "Savoir combien de demandes viennent du site", quoi: "Le suivi des demandes reçues", niveau: 2 },
+  seul: { nom: "Gérer mon site sans aide", quoi: "Une formation complète", niveau: 2 },
+};
+const OFFRES = [
+  { nom: "Salazie", prix: 790, acompte: 237, semaines: [2, 3], img: "../assets/img/illustrations/offre-salazie.webp", inclus: ["3 pages : Accueil, Services, Contact", "Boutons d'appel et WhatsApp", "Formulaire de contact", "Plan Google Maps", "Les bases pour apparaître sur Google"] },
+  { nom: "Cilaos", prix: 1490, acompte: 447, semaines: [3, 5], img: "../assets/img/illustrations/offre-cilaos.webp", inclus: ["4 à 6 pages", "Tout ce que comprend Salazie", "Vos services expliqués en détail", "Formulaire de devis", "Galerie photos et avis clients", "Référencement renforcé dans votre commune"] },
+  { nom: "Mafate", prix: 2690, acompte: 807, semaines: [6, 8], img: "../assets/img/illustrations/offre-mafate.webp", inclus: ["8 à 12 pages", "Tout ce que comprend Cilaos", "Une page par service et par zone", "Réservation ou devis en ligne", "Un blog, pour être trouvé plus souvent", "Suivi des demandes", "Formation complète"] },
+];
+const TOUJOURS = ["Un design créé pour vous", "1re année d'hébergement et de nom de domaine", "Tous les accès remis"];
+const GAINS = [5, 8, 10, 15, 20, 25, 30, 40, 50, 60, 80, 100, 120, 150, 200, 250, 300, 400, 500, 700, 1000, 1500, 2000];
+const COMMUNES = "Bras-Panon,Cilaos,Entre-Deux,L'Étang-Salé,La Plaine-des-Palmistes,La Possession,Le Port,Le Tampon,Les Avirons,Les Trois-Bassins,Petite-Île,Saint-André,Saint-Benoît,Saint-Denis,Saint-Joseph,Saint-Leu,Saint-Louis,Saint-Paul,Saint-Philippe,Saint-Pierre,Sainte-Marie,Sainte-Rose,Sainte-Suzanne,Salazie".split(",");
+
+const CLE = "kreapro-presentoir";
+const neuf = () => ({ nom: "", commune: "", metier: "artisan", mot: "plombier", besoins: [], gain: 120, offre: null, fois: 1 });
+let c = neuf();
+try {
+  const lu = JSON.parse(localStorage.getItem(CLE));
+  if (lu && METIERS[lu.metier]) c = { ...c, ...lu, besoins: (lu.besoins || []).filter((b) => BESOINS[b]) };
+} catch {}
+let avecSite = false, exemple = null, vue = "tel";
+
+const aLieu = (v) => (/^Les? /.test(v) ? v.replace(/^Le /, "au ").replace(/^Les /, "aux ") : "à " + v);
+const niveauDe = (liste) => Math.max(0, ...liste.map((b) => BESOINS[b].niveau));
+const conseille = () => niveauDe(c.besoins);
+const retenue = () => c.offre ?? conseille();
+
+function pourquoi() {
+  const n = conseille();
+  if (c.offre !== null && c.offre < n) return `Elle ne comprend pas tout ce que vous avez choisi : pour ça, il faut ${OFFRES[n].nom}.`;
+  if (c.offre !== null && c.offre > n) return `${OFFRES[n].nom} suffit pour ce que vous avez choisi. Celle-ci laisse de la place pour grandir.`;
+  if (!c.besoins.length) return "Qu'on vous trouve, qu'on vous comprenne et qu'on vous appelle : elle fait ça, et elle le fait bien.";
+  const haut = c.besoins.filter((b) => BESOINS[b].niveau === n);
+  if (haut.length > 1) return "C'est la plus petite offre qui comprend tout ce que vous avez choisi.";
+  const sans = OFFRES[niveauDe(c.besoins.filter((b) => b !== haut[0]))];
+  return `C'est « ${BESOINS[haut[0]].nom.toLowerCase()} » qui demande cette offre. Sans ça, ${sans.nom} suffit, à ${euros(sans.prix)}.`;
+}
+
+function rythme() {
+  const o = OFFRES[retenue()], clients = Math.ceil(o.prix / c.gain), mois = Math.ceil(clients / 12);
+  if (clients === 1) return `Un seul client de plus, et votre site ${o.nom} est payé.`;
+  const duree = Math.ceil(clients / mois);
+  return `Avec ${mois === 1 ? "un seul client" : mois + " clients"} de plus par mois, votre site ${o.nom} est payé en ${duree === 1 ? "un mois" : duree === 12 ? "un an" : duree + " mois"}.`;
+}
+
+function dates() {
+  const o = OFFRES[retenue()];
+  const dans = (s) => {
+    const j = new Date();
+    j.setDate(j.getDate() + s * 7);
+    return j.toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+  };
+  return `En commençant aujourd'hui, votre site ${o.nom} serait en ligne entre le ${dans(o.semaines[0])} et le ${dans(o.semaines[1])}.`;
+}
+
+function textes() {
+  const m = METIERS[c.metier], n = retenue(), o = OFFRES[n], conseil = OFFRES[conseille()];
+  return {
+    nomOuVous: c.nom || "votre entreprise",
+    regler: c.nom ? "Modifier la fiche" : "Commencer par votre entreprise",
+    pastille: c.nom || "Votre entreprise",
+    requete: (c.mot || m.mot) + " " + (c.commune || "près de chez moi").replace(/ /g, "\u00a0"),
+    titreDemo: !exemple && c.nom ? `Et si c'était le site de ${c.nom} ?` : "Voilà à quoi ressemble un site que je fabrique",
+    introDemo: exemple ? `Un autre exemple : ${METIERS[exemple].nom.toLowerCase()}. Faites défiler, touchez les boutons.`
+      : c.mot && c.mot.toLowerCase() !== m.mot ? `J'ai pris l'exemple d'un autre métier (${m.mot}). Le vôtre parlera de votre activité : ${c.mot}. Faites défiler, touchez les boutons.`
+      : "C'est un vrai site, pas une image. Faites défiler, touchez les boutons.",
+    niveau: `Pour ce site-là : offre ${conseil.nom}, ${euros(conseil.prix)}`,
+    titreOffre: c.offre === null ? `Pour ce que vous voulez, c'est ${o.nom}` : `L'offre ${o.nom}`,
+    pourquoi: pourquoi(),
+    prix: euros(o.prix),
+    offreNom: o.nom,
+    parMois: rythme(),
+    formation: n === 2 ? "vous suivez une formation complète pour le gérer" : "on prend 30 minutes pour que vous sachiez vous en servir",
+    dates: dates(),
+  };
+}
+
+function versements() {
+  const o = OFFRES[retenue()], reste = o.prix - o.acompte;
+  return [["pour commencer", o.acompte], ...(c.fois === 2 ? [["à la livraison", reste / 2], ["un mois après", reste / 2]] : [["à la livraison", reste]])];
+}
+
+function resumeTexte() {
+  const o = OFFRES[retenue()];
+  return nb([
+    `Bonjour, voici le résumé de notre échange${c.nom ? " pour " + c.nom : ""}.`, "",
+    "Ce que vous attendez du site :", "- Qu'on vous trouve, qu'on vous comprenne, qu'on vous appelle",
+    ...c.besoins.map((b) => "- " + BESOINS[b].quoi), "",
+    `L'offre : ${o.nom}, ${euros(o.prix)} toutes taxes comprises`,
+    ...versements().map(([q, s]) => `- ${euros(s)} ${q}`),
+    "Si la première maquette ne vous plaît pas, vous avez 7 jours pour me le dire et je vous rends vos 30 %.", "",
+    `Délai : ${o.semaines[0]} à ${o.semaines[1]} semaines, une fois vos textes et vos photos reçus.`,
+    "Compris : le design créé pour vous, la première année d'hébergement et de nom de domaine, et tous les accès.", "",
+    "Ce message n'est pas un devis. Si l'offre vous convient, je vous en prépare un.",
+    "KréaPro, 0693 86 08 02, https://kreapro.re",
+  ].join("\n"));
+}
+
+// Numéros de La Réunion (0692, 0693, 0262, 0263) en 262, les autres numéros français en 33.
+function numero(t) {
+  let n = t.replace(/[^\d+]/g, "").replace(/^(\+|00)/, "");
+  if (/^0(692|693|262|263)\d{6}$/.test(n)) n = "262" + n.slice(1);
+  else if (/^0\d{9}$/.test(n)) n = "33" + n.slice(1);
+  return n.length >= 11 ? n : "";
+}
+function lienWhatsapp() {
+  $("#whatsapp").href = `https://wa.me/${numero($("#mobile-client").value)}?text=${encodeURIComponent(resumeTexte())}`;
+}
+
+function resultats() {
+  const mot = ech(maj(c.mot || METIERS[c.metier].mot)), nom = ech(c.nom || "Votre entreprise");
+  const rep = (titre, detail, classe = "") => `<div class="rep ${classe}"><b>${titre}</b><i>${ic("appel")}</i><span>${detail}</span></div>`;
+  $("#resultats").innerHTML = `<div class="barre">${ic("loupe")}<span>${ech(textes().requete)}</span></div>` +
+    rep("Un concurrent", mot) + (avecSite ? rep(nom, mot + (c.commune ? ", " + ech(c.commune) : ""), "vous") : "") +
+    rep("Un autre concurrent", mot) + rep("Encore un autre", mot) + (avecSite ? "" : `<div class="vide">${nom}&nbsp;: pas dans la liste</div>`);
+  document.querySelectorAll("#avant button").forEach((b) => b.setAttribute("aria-pressed", !!b.dataset.v === avecSite));
+}
+
+// Aperçu : chaque besoin choisi ajoute un bloc, visible tout de suite.
+const BLOCS = {
+  photos: (m) => `<h4>En photos</h4><div class="g2">${m.photos.map((p) => `<img src="${IMG}${p}.webp" alt="">`).join("")}</div>`,
+  resa: () => `<h4>Réserver</h4><div class="jours"><i>lun.</i><i>mar.</i><i class="o">mer.</i><i>jeu.</i><i>ven.</i></div><div class="b">Choisir une heure</div>`,
+  devis: () => `<h4>Demander un devis</h4><div class="champ">Votre besoin</div><div class="champ">Votre numéro</div><div class="b">Envoyer ma demande</div>`,
+  avis: () => `<h4>Ils en parlent</h4><div class="avis"><b>★★★★★</b>Ici, les vrais avis de vos clients.</div>`,
+  zones: () => `<h4>Où me trouver</h4><ul><li>${ech(c.commune || "Votre commune")}</li><li>Les communes voisines, une page pour chacune</li></ul>`,
+};
+function site(ajout) {
+  const m = METIERS[c.metier], a = (b) => c.besoins.includes(b), boite = $("#site"), avant = boite.scrollTop;
+  boite.innerHTML = `<header><span>${ech(c.nom || "Votre entreprise")}</span>${a("seul") ? "<em>Modifier</em>" : ""}</header>
+<div class="tete" style="background-image:linear-gradient(#0000 10%,#1a0517d9),url(${IMG}${m.tete}.webp)">${ech(maj(c.mot || m.mot) + (c.commune ? " " + aLieu(c.commune) : " près de chez vous"))}</div>
+<section class="g2"><div class="b">Appeler</div><div class="b">WhatsApp</div></section>
+<section><h4>Ce que je fais</h4><ul>${m.services.map((s) => `<li>${s}</li>`).join("")}</ul></section>
+${Object.keys(BLOCS).filter(a).map((b) => `<section data-b="${b}">${BLOCS[b](m)}</section>`).join("")}
+<section><div class="plan">Plan Google Maps<br>et horaires</div></section>
+${a("suivi") ? '<div class="alerte">Nouvelle demande reçue par votre site</div>' : ""}`;
+  // Seul le bloc ajouté s'anime, et l'aperçu se place dessus.
+  boite.querySelectorAll("section").forEach((s) => { if (!ajout || s.dataset.b !== ajout) s.style.animation = "none"; });
+  boite.scrollTo({ top: avant, behavior: "instant" });
+  const bloc = ajout && boite.querySelector(`[data-b=${ajout}]`);
+  if (bloc) boite.scrollTo({ top: bloc.offsetTop - 90 });
+}
+
+function demo() {
+  const page = `demos/${METIERS[exemple || c.metier].demo}.html`;
+  if (vitrine.getAttribute("src") !== page) vitrine.src = page;
+  else personnaliser();
+}
+function personnaliser() {
+  vitrine.contentWindow?.postMessage({ type: "client", nom: exemple ? "" : c.nom, commune: exemple ? "" : c.commune }, "*");
+}
+function taille() {
+  const l = cadre.clientWidth, plein = $("#demo").classList.contains("plein");
+  const voulue = vue === "ordi" ? Math.max(1280, l) : plein ? l : 390, k = l / voulue;
+  vitrine.style.cssText = `width:${voulue}px;height:${cadre.clientHeight / k}px;transform:scale(${k})`;
+}
+
+function afficher(ajout) {
+  const t = textes(), m = METIERS[c.metier], n = retenue(), o = OFFRES[n];
+  document.querySelectorAll("[data-t]").forEach((e) => (e.textContent = nb(t[e.dataset.t])));
+  $("#google").href = "https://www.google.com/search?q=" + encodeURIComponent((c.mot || m.mot) + " " + (c.commune || "La Réunion"));
+  resultats();
+  site(ajout);
+  // Les boutons sont redessinés : on rend le focus à celui qui vient d'être touché.
+  const actif = document.activeElement, groupe = actif?.parentElement?.id, cle = actif?.dataset && Object.entries(actif.dataset)[0];
+  $("#besoins").innerHTML = m.ordre.split(" ").map((b) => `<button data-b="${b}" aria-pressed="${c.besoins.includes(b)}"><span>${ic("ok")}</span><b>${BESOINS[b].nom}</b><small>${BESOINS[b].quoi}</small></button>`).join("");
+  $("#exemples").innerHTML = Object.entries(METIERS).map(([k, v]) => `<button data-m="${k}" aria-pressed="${k === (exemple || c.metier)}">${v.nom}</button>`).join("");
+  $("#offres").innerHTML = OFFRES.map((x, i) => `<button data-v="${i}" aria-pressed="${i === n}">${x.nom}</button>`).join("");
+  if (groupe && cle && !actif.isConnected) $(`#${groupe} [data-${cle[0]}="${cle[1]}"]`)?.focus({ preventScroll: true });
+  $("#cirque").src = o.img;
+  $("#inclus").innerHTML = [...o.inclus, ...TOUJOURS].map((x) => `<li>${ic("ok")}<span>${nb(x)}</span></li>`).join("");
+  $("#paye").innerHTML = versements().map(([q, s]) => `<div style="--p:${(s / o.prix) * 100}"><b>${euros(s)}</b>${q}</div>`).join("");
+  document.querySelectorAll("#fois button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.v === c.fois));
+  $("#gain").value = GAINS.indexOf(c.gain);
+  $("#gain").setAttribute("aria-valuetext", euros(c.gain));
+  $("#valeur").textContent = euros(c.gain);
+  const clients = OFFRES.map((x) => Math.ceil(x.prix / c.gain));
+  $("#barres").innerHTML = OFFRES.map((x, i) => `<div class="${i === n ? "oui" : ""}"><span>${x.nom}, ${euros(x.prix)}</span><b>${clients[i]} client${clients[i] > 1 ? "s" : ""}</b><i style="--p:${(clients[i] / clients[2]) * 100}"></i></div>`).join("");
+  $("#resume").innerHTML = [
+    ["Votre site vous apporte", ["Qu'on vous trouve, qu'on vous comprenne, qu'on vous appelle", ...c.besoins.map((b) => BESOINS[b].quoi.toLowerCase())].join(", ")],
+    ["L'offre", `${o.nom}, ${euros(o.prix)}`],
+    ["Le paiement", versements().map(([q, s]) => `${euros(s)} ${q}`).join(", ")],
+    ["En ligne en", `${o.semaines[0]} à ${o.semaines[1]} semaines`],
+  ].map(([k, v]) => `<div><dt>${k}</dt><dd>${nb(v)}</dd></div>`).join("");
+  lienWhatsapp();
+  demo();
+  try { localStorage.setItem(CLE, JSON.stringify(c)); } catch {}
+}
+
+const cadre = $("#cadre"), vitrine = $("#vitrine");
+const observeur = new ResizeObserver(taille);
+observeur.observe(cadre);
+addEventListener("message", (e) => { if (e.source === vitrine.contentWindow && e.data?.type === "demo-prete") personnaliser(); });
+
+function plein(oui) {
+  $("#demo").classList.toggle("plein", oui);
+  document.body.classList.toggle("fige", oui);
+  taille();
+  (oui ? $("#fermer") : $("#agrandir")).focus({ preventScroll: true });
+}
+
+const clic = (id, f) => $(id).addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) f(b.dataset, b); });
+const montrer = (e) => e.closest(".tel").scrollIntoView({ block: "nearest" });
+clic("#avant", (d) => { avecSite = !!d.v; resultats(); montrer($("#resultats")); });
+clic("#vue", (d) => {
+  vue = d.v;
+  $("#demo").dataset.vue = vue;
+  document.querySelectorAll("#vue button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === vue));
+  taille();
+  montrer(cadre);
+});
+clic("#exemples", (d) => { exemple = d.m === c.metier ? null : d.m; afficher(); montrer(cadre); });
+clic("#besoins", (d) => {
+  const retire = c.besoins.includes(d.b);
+  c.besoins = retire ? c.besoins.filter((b) => b !== d.b) : [...c.besoins, d.b];
+  c.offre = null;
+  afficher(retire ? undefined : d.b);
+});
+clic("#offres", (d) => { c.offre = +d.v === conseille() ? null : +d.v; afficher(); });
+clic("#fois", (d) => { c.fois = +d.v; afficher(); });
+$("#agrandir").onclick = () => plein(true);
+$("#fermer").onclick = () => plein(false);
+$("#gain").max = GAINS.length - 1;
+$("#gain").oninput = (e) => { c.gain = GAINS[e.target.value]; afficher(); };
+$("#mobile-client").oninput = lienWhatsapp;
+$("#copier").onclick = async () => {
+  const b = $("#copier");
+  try { await navigator.clipboard.writeText(resumeTexte()); b.textContent = "Résumé copié"; }
+  catch { b.textContent = "Copie impossible ici"; }
+  setTimeout(() => (b.textContent = "Copier le résumé"), 2500);
+};
+
+// Fiche client
+const fiche = $("#fiche");
+$("#communes").innerHTML = COMMUNES.map((v) => `<option value="${ech(v)}">`).join("");
+function remplirFiche() {
+  $("#nom").value = c.nom;
+  $("#commune").value = c.commune;
+  $("#mot").value = c.mot;
+  $("#metiers").innerHTML = Object.entries(METIERS).map(([k, v]) => `<button type="button" data-m="${k}" aria-pressed="${k === c.metier}">${v.nom}</button>`).join("");
+}
+$("#ouvrir").onclick = $("#regler").onclick = () => { remplirFiche(); fiche.showModal(); };
+$("#nom").oninput = (e) => { c.nom = e.target.value.trim(); afficher(); };
+$("#commune").oninput = (e) => {
+  const v = e.target.value.trim();
+  c.commune = COMMUNES.find((x) => x.toLowerCase() === v.toLowerCase()) || v;
+  afficher();
+};
+$("#mot").oninput = (e) => { c.mot = e.target.value.trim(); afficher(); };
+clic("#metiers", (d) => {
+  c.metier = d.m;
+  c.mot = METIERS[d.m].mot;
+  c.gain = METIERS[d.m].gain;
+  exemple = null;
+  remplirFiche();
+  $(`#metiers [data-m=${d.m}]`).focus();
+  afficher();
+});
+$("#vider").onclick = () => {
+  c = neuf();
+  avecSite = false;
+  exemple = null;
+  $("#mobile-client").value = "";
+  afficher();
+  remplirFiche();
+  $("#nom").focus();
+};
+
+// Défilement partie par partie : boutons, clavier ou télécommande de présentation.
+const parties = [...document.querySelectorAll("main>section")];
+function aller(sens) {
+  const i = Math.max(0, parties.filter((p) => p.offsetTop <= scrollY + 4).length - 1);
+  const entame = scrollY - parties[i].offsetTop > 40;
+  const cible = sens > 0 ? i + 1 : entame ? i : i - 1;
+  parties[Math.max(0, Math.min(parties.length - 1, cible))].scrollIntoView();
+}
+$("#monter").onclick = () => aller(-1);
+$("#descendre").onclick = () => aller(1);
+addEventListener("keydown", (e) => {
+  const enPlein = $("#demo").classList.contains("plein");
+  if (e.key === "Escape" && enPlein) return plein(false);
+  if (enPlein || fiche.open || e.ctrlKey || e.altKey || e.metaKey || e.target.closest?.("input")) return;
+  const sens = { PageDown: 1, ArrowRight: 1, PageUp: -1, ArrowLeft: -1 }[e.key];
+  if (sens) { e.preventDefault(); aller(sens); }
+});
+
+// L'écran ne s'éteint pas pendant le rendez-vous.
+const eveil = async () => { try { if (document.visibilityState === "visible") await navigator.wakeLock?.request("screen"); } catch {} };
+document.addEventListener("visibilitychange", eveil);
+addEventListener("pointerdown", eveil, { once: true });
+eveil();
+
+afficher();
+
+// Garde le présentoir sur l'appareil, pour les rendez-vous sans réseau.
+try { if (location.protocol.startsWith("http")) navigator.serviceWorker?.register("sw.js").catch(() => {}); } catch {}
+}
+</script>
+</body>
+</html>

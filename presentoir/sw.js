@@ -1,0 +1,100 @@
+// Fichier fabriqué par presentoir/construire.mjs. Garde le présentoir sur l'appareil.
+const CACHE = "presentoir-33e680e1a9";
+const FICHIERS = [
+ "../assets/css/style.css",
+ "../assets/fonts/source-sans-3-latin.woff2",
+ "../assets/fonts/space-grotesk-latin.woff2",
+ "../assets/img/apple-touch-icon.png",
+ "../assets/img/demos/coiffure-ambiance.webp",
+ "../assets/img/demos/coiffure-coloration.webp",
+ "../assets/img/demos/coiffure-coupe.webp",
+ "../assets/img/demos/coiffure-decoration.webp",
+ "../assets/img/demos/coiffure-detente.webp",
+ "../assets/img/demos/coiffure-equipe.webp",
+ "../assets/img/demos/coiffure-hero.webp",
+ "../assets/img/demos/coiffure-produits.webp",
+ "../assets/img/demos/conseil-avis-1.webp",
+ "../assets/img/demos/conseil-avis-2.webp",
+ "../assets/img/demos/conseil-methode.webp",
+ "../assets/img/demos/epicerie-bocaux.webp",
+ "../assets/img/demos/epicerie-confiture-letchi.webp",
+ "../assets/img/demos/epicerie-confiture-passion.webp",
+ "../assets/img/demos/epicerie-hero.webp",
+ "../assets/img/demos/epicerie-huile-coco.webp",
+ "../assets/img/demos/epicerie-interieur.webp",
+ "../assets/img/demos/epicerie-miel.webp",
+ "../assets/img/demos/epicerie-producteurs.webp",
+ "../assets/img/demos/plombier-hero.webp",
+ "../assets/img/demos/plombier-portrait.webp",
+ "../assets/img/demos/plombier-service-1.webp",
+ "../assets/img/demos/plombier-service-2.webp",
+ "../assets/img/demos/plombier-service-3.webp",
+ "../assets/img/demos/plombier-service-4.webp",
+ "../assets/img/demos/resto-ambiance.webp",
+ "../assets/img/demos/resto-hero.webp",
+ "../assets/img/demos/resto-plat-cari.webp",
+ "../assets/img/demos/resto-plat-poisson.webp",
+ "../assets/img/demos/resto-plat-rougail.webp",
+ "../assets/img/demos/traiteur-ambiance.webp",
+ "../assets/img/demos/traiteur-hero.webp",
+ "../assets/img/demos/traiteur-marche.webp",
+ "../assets/img/demos/traiteur-plat-cari.webp",
+ "../assets/img/demos/traiteur-plat-rougail.webp",
+ "../assets/img/demos/traiteur-plat-samoussas.webp",
+ "../assets/img/demos/villa-ambiance.webp",
+ "../assets/img/demos/villa-chambre-1.webp",
+ "../assets/img/demos/villa-chambre-2.webp",
+ "../assets/img/demos/villa-chambre-3.webp",
+ "../assets/img/demos/villa-exterieur.webp",
+ "../assets/img/demos/villa-hero.webp",
+ "../assets/img/demos/villa-quartier.webp",
+ "../assets/img/demos/villa-valeur-1.webp",
+ "../assets/img/demos/villa-valeur-2.webp",
+ "../assets/img/demos/villa-valeur-3.webp",
+ "../assets/img/favicon.svg",
+ "../assets/img/illustrations/contact-varangue.webp",
+ "../assets/img/illustrations/hero-riviere-soir-mobile.webp",
+ "../assets/img/illustrations/hero-riviere-soir.webp",
+ "../assets/img/illustrations/offre-cilaos.webp",
+ "../assets/img/illustrations/offre-mafate.webp",
+ "../assets/img/illustrations/offre-salazie.webp",
+ "../assets/img/logo/kreapro-symbole-fond-sombre.svg",
+ "./",
+ "demos/coiffure.html",
+ "demos/conseil.html",
+ "demos/epicerie.html",
+ "demos/plombier.html",
+ "demos/restaurant.html",
+ "demos/traiteur.html",
+ "demos/villa.html",
+ "manifest.webmanifest",
+ "polices/abril-fatface-f6c1b8.woff2",
+ "polices/cormorant-garamond-abcaa8.woff2",
+ "polices/cormorant-garamond-d25230.woff2",
+ "polices/fraunces-368013.woff2",
+ "polices/fraunces-7382a7.woff2",
+ "polices/inter-6327a8.woff2",
+ "polices/island-moments-7db142.woff2",
+ "polices/jost-b58a58.woff2",
+ "polices/lora-1ace0d.woff2",
+ "polices/lora-50c0af.woff2",
+ "polices/oswald-78c7a4.woff2",
+ "polices/playfair-display-61a963.woff2",
+ "polices/playfair-display-d14361.woff2"
+];
+self.addEventListener("install", (e) => {
+  self.skipWaiting();
+  // Un fichier manquant ne doit pas empêcher de garder les autres.
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(FICHIERS.map((f) => c.add(new Request(f, { cache: "reload" }))))));
+});
+self.addEventListener("activate", (e) =>
+  e.waitUntil(
+    caches.keys()
+      .then((noms) => Promise.all(noms.filter((n) => n.startsWith("presentoir-") && n !== CACHE).map((n) => caches.delete(n))))
+      .then(() => self.clients.claim()),
+  ),
+);
+self.addEventListener("fetch", (e) => {
+  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
+  e.respondWith(caches.open(CACHE).then((c) => c.match(e.request, { ignoreSearch: true })).then((r) => r || fetch(e.request)));
+});

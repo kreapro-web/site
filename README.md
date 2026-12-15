@@ -40,6 +40,19 @@ npm run serve  # serveur local (port 5500)
 Le CSS est généré à partir de `./*.html`, `projets/`, `demos/`, `_dev/` et `assets/js/` :
 relancer `npm run build` après avoir ajouté ou modifié des classes Tailwind.
 
+## Présentoir (rendez-vous clients)
+
+`presentoir/` est la page à montrer pendant un rendez-vous : https://kreapro.re/presentoir/ (en `noindex`,
+aucun lien depuis le site). Elle s'installe sur l'écran d'accueil et marche sans réseau après une première visite.
+
+Les prix, offres et métiers sont en haut du script de `presentoir/index.html` : les changer en même temps que
+`prix.html`. Après toute modification du présentoir ou des démos, relancer la fabrication, sinon les appareils
+gardent l'ancienne version :
+
+```sh
+node presentoir/construire.mjs
+```
+
 ## Mise en ligne
 
 Un `git push` sur `main` republie le site (GitHub Pages).
