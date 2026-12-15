@@ -44,8 +44,8 @@ svg.i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-
 .nuit .btn{background:var(--vert);color:var(--violet)}
 .btn.clair,.nuit .btn.clair{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .ligne{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.choix{display:inline-flex;padding:4px;border-radius:99px;background:#3d0b3718}
-.choix button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:none;color:var(--violet);font-weight:600}
+.choix{display:inline-flex;flex-wrap:wrap;max-width:100%;padding:4px;border-radius:28px;background:#3d0b3718}
+.choix button{display:inline-flex;flex:1 1 auto;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:none;color:var(--violet);font-weight:600}
 .choix [aria-pressed=true]{background:var(--violet);color:var(--creme)}
 
 /* Accueil */
@@ -134,7 +134,7 @@ body.fige{overflow:hidden}body.fige .pied{display:none}
 .prix strong{font:700 clamp(52px,5.6vw,76px)/1 var(--titre);letter-spacing:-.04em;white-space:nowrap}
 .prix b{font:700 30px/1 var(--titre)}
 .coches{display:grid;gap:5px 24px;font-size:18px;line-height:1.4;margin:0;padding:0;list-style:none}
-.coches li{display:flex;gap:10px}
+.coches li{display:flex;gap:10px;overflow-wrap:anywhere}
 .coches .i{margin-top:3px;color:#4f7320;stroke-width:3}
 .paye{display:flex;gap:6px}
 .paye div{flex:var(--p) 1 0;padding:12px 14px;border-radius:14px;background:var(--the);color:var(--violet);font-size:16px;line-height:1.25}
@@ -208,7 +208,7 @@ dialog fieldset{margin:0;padding:0;border:0}
 dialog legend{margin-bottom:8px;padding:0;font-weight:600}
 dialog .ligne{margin-top:8px;justify-content:space-between}
 
-@media(min-width:820px){
+@media(min-width:820px) and (min-height:521px){
  .deux{grid-template-columns:1.15fr .85fr}
  .coches{grid-template-columns:1fr 1fr}
  .offre{grid-template-columns:.8fr 1.2fr}.offre>img{max-height:none}
@@ -219,23 +219,34 @@ dialog .ligne{margin-top:8px;justify-content:space-between}
  .colonne{position:sticky;top:24px;align-self:start}
  .pied span{max-width:260px}
 }
-@media(min-width:1100px){
+@media(min-width:1100px) and (min-height:521px){
  #composer .deux{grid-template-columns:1.5fr .7fr}
  .besoins{grid-template-columns:1fr 1fr}
 }
-@media(max-width:819px){
+/* Sur un téléphone, debout ou couché : pas de téléphone dessiné, chaque contenu est un bloc de la page. */
+@media(max-width:819px),(max-height:520px){
  #accueil .mots{margin-top:7vh}#accueil .intro{max-width:16em}
  #recherche .deux,#demo .deux,#composer .deux{gap:20px}
- #recherche .deux>div:first-child,#demo .texte,#composer .deux>div:first-child{display:contents}
- #recherche .ligne{margin:0!important}#recherche .intro,#composer .intro{margin-top:0}
- #recherche .note,#demo .puces,#demo .note{order:1}
- #recherche .tel{aspect-ratio:auto}
- .besoins{order:1;margin:0}
- .colonne{position:sticky;top:0;z-index:3;gap:8px;margin-inline:-20px;padding:10px 20px 12px;background:var(--violet)}
- .colonne .tel{width:100%;height:42svh;aspect-ratio:auto;padding:7px;border-radius:26px}
- .colonne .ecran{border-radius:20px}
- #site header{padding-top:14px}#site .tete{min-height:150px}
- .besoins button{padding:12px 14px}.paye{flex-wrap:wrap}.paye div{flex-basis:45%}}
+ #recherche .deux>div:first-child,#demo .texte{display:contents}
+ #recherche .ligne{margin:0!important}#recherche .intro{margin-top:0}
+ #recherche .note,#demo .puces,#demo .ligne,#demo .note{order:1}
+ .tel{width:100%;aspect-ratio:auto;max-height:none;padding:0;border-radius:22px;background:none;box-shadow:0 18px 40px -24px #200a}
+ .ecran{height:auto;border-radius:22px}
+ .recherche{padding:14px}
+ #vue{display:none}#agrandir{width:100%}
+ #demo .tel{height:62vh;height:62svh;min-height:340px;border:2px solid var(--violet)}
+ #demo .ecran{height:100%;border-radius:19px}
+ #demo.plein .tel{height:auto;min-height:0;border:0}
+ .besoins{margin-top:20px}.besoins button{padding:12px 14px}
+ .besoins [aria-pressed=true] small::before{content:"Ajouté : "}
+ .colonne{justify-items:stretch;gap:12px;margin-top:16px}
+ #site header{position:static;padding-top:16px}#site .tete{min-height:170px}
+ #site .alerte{position:static}
+ .paye{flex-wrap:wrap}.paye div{flex-basis:45%}}
+/* Le texte de l'accueil reste lisible devant les plantes. */
+@media(max-width:819px),(max-height:520px){#accueil picture::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#3d0b37f2 24%,#3d0b3700 58%)}}
+@media(max-width:819px) and (orientation:portrait){#accueil picture::after{background:linear-gradient(var(--violet) 44%,#3d0b3700 70%)}}
+@media(min-width:820px) and (min-height:521px){.titre-bloc{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -273,7 +284,7 @@ dialog .ligne{margin-top:8px;justify-content:space-between}
         <div class="choix" id="avant"><button aria-pressed="true" data-v="">Sans site</button><button aria-pressed="false" data-v="1">Avec votre site</button></div>
         <a class="btn clair" id="google" target="_blank" rel="noopener"><svg class="i"><use href="#loupe"/></svg>Faire la vraie recherche</a>
       </div>
-      <p class="note">L'écran est une illustration. Personne ne peut garantir une place sur Google, moi non plus&nbsp;: je prépare votre site pour lui donner les meilleures chances.</p>
+      <p class="note">Cette liste est une illustration. Personne ne peut garantir une place sur Google, moi non plus&nbsp;: je prépare votre site pour lui donner les meilleures chances.</p>
     </div>
     <div class="tel"><div class="ecran recherche" id="resultats" aria-live="polite"></div></div>
   </div>
@@ -305,8 +316,9 @@ dialog .ligne{margin-top:8px;justify-content:space-between}
       <div class="besoins" id="besoins"></div>
     </div>
     <div class="colonne">
+      <h3 class="titre-bloc">Votre site, avec vos choix</h3>
       <div class="tel"><div class="ecran" id="site" tabindex="0" role="region" aria-label="Aperçu du site qui se compose"></div></div>
-      <p class="note" style="text-align:center" data-t="niveau"></p>
+      <p class="note" style="text-align:center;max-width:none" data-t="niveau"></p>
     </div>
   </div>
 </section>
@@ -586,9 +598,12 @@ function demo() {
 function personnaliser() {
   vitrine.contentWindow?.postMessage({ type: "client", nom: exemple ? "" : c.nom, commune: exemple ? "" : c.commune }, "*");
 }
+const PETIT = matchMedia("(max-width:819px),(max-height:520px)"); // même règle que dans les styles
+PETIT.addEventListener("change", taille);
 function taille() {
+  const v = ($("#demo").dataset.vue = PETIT.matches ? "tel" : vue);
   const l = cadre.clientWidth, plein = $("#demo").classList.contains("plein");
-  const voulue = vue === "ordi" ? Math.max(1280, l) : plein ? l : 390, k = l / voulue;
+  const voulue = v === "ordi" ? Math.max(1280, l) : plein || PETIT.matches ? Math.max(360, l) : 390, k = l / voulue;
   vitrine.style.cssText = `width:${voulue}px;height:${cadre.clientHeight / k}px;transform:scale(${k})`;
 }
 
@@ -641,7 +656,6 @@ const montrer = (e) => e.closest(".tel").scrollIntoView({ block: "nearest" });
 clic("#avant", (d) => { avecSite = !!d.v; resultats(); montrer($("#resultats")); });
 clic("#vue", (d) => {
   vue = d.v;
-  $("#demo").dataset.vue = vue;
   document.querySelectorAll("#vue button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === vue));
   taille();
   montrer(cadre);
