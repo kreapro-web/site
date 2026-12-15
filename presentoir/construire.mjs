@@ -182,7 +182,7 @@ for (const [fichier, modele] of Object.entries(DEMOS)) {
     .replace(/<meta (property="og|name="twitter)[^>]*>\s*/g, "")
     .replace(/<iframe[\s\S]*?<\/iframe>/g, PLAN)
     .replaceAll("../assets/", "../../assets/");
-  remplacer(/<head>/, `<head>\n<!-- Fichier fabriqué par presentoir/construire.mjs : modifier plutôt demos/${fichier}.html -->\n<style>${css}header a[href^="tel:"]{flex:none;white-space:nowrap}</style>`);
+  remplacer(/<head>/, `<head>\n<!-- Fichier fabriqué par presentoir/construire.mjs : modifier plutôt demos/${fichier}.html -->\n<style>${css}html{scrollbar-width:none}header a[href^="tel:"]{flex:none;white-space:nowrap}</style>`);
   remplacer(/<\/head>/, `${apres}\n</head>`);
   remplacer(/<\/body>/, `<script>(${dansLaDemo})(${JSON.stringify(modele)});</script>\n</body>`);
 
