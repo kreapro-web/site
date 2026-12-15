@@ -38,6 +38,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
   <meta name="theme-color" content="#3D0B37" />
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/style.css" />
 
   <script type="application/ld+json">
@@ -164,7 +166,7 @@
 
         <div class="order-1 mx-auto w-full max-w-sm lg:order-2 lg:max-w-none" data-reveal>
           <div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl2 bg-gradient-to-br from-willow-green/50 via-tea-green/40 to-cream shadow-soft ring-1 ring-midnight-violet/5 rotate-1 dark:from-willow-green/20 dark:via-blackberry-cream/30 dark:to-midnight-violet">
-            <img src="assets/img/illustrations/ile-reunion.webp" alt="L'île de La Réunion vue du ciel, avec ses trois cirques, ses rivières et son volcan." width="895" height="1120" class="h-full w-full object-cover" />
+            <img fetchpriority="high" src="assets/img/illustrations/ile-reunion.webp" alt="L'île de La Réunion vue du ciel, avec ses trois cirques, ses rivières et son volcan." width="895" height="1120" class="h-full w-full object-cover" />
           </div>
         </div>
       </div>

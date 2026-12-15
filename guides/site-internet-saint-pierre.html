@@ -38,6 +38,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png" />
   <link rel="manifest" href="../site.webmanifest" />
   <meta name="theme-color" content="#3D0B37" />
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../assets/css/style.css" />
 
   <script type="application/ld+json">
@@ -152,7 +154,7 @@
         <p class="mt-6 max-w-2xl text-lg text-ink/80">Deuxième ville de La Réunion, Saint-Pierre mélange commerces de centre-ville, artisans et clientèle touristique autour du front de mer. Une bonne raison d'y être trouvable sur Google, pas seulement visible depuis la rue.</p>
         </div>
         <div class="hero-duo-media">
-          <img src="../assets/img/illustrations/metier-commerce.webp" alt="Des letchis pesés sur le comptoir d'une boutique en case créole, avec des ananas Victoria et des combavas." width="900" height="675" class="scene-img" />
+          <img fetchpriority="high" src="../assets/img/illustrations/metier-commerce.webp" alt="Des letchis pesés sur le comptoir d'une boutique en case créole, avec des ananas Victoria et des combavas." width="900" height="675" class="scene-img" />
         </div>
       </div>
     </section>
@@ -200,7 +202,7 @@
           </a>
           <a href="../projets/case-creole-traiteur.html" class="card group flex flex-col !p-0 overflow-hidden" data-reveal>
             <div class="relative h-52 overflow-hidden">
-              <img src="../assets/img/projets/case-creole-traiteur/cover.webp" alt="Page d’accueil de la démo Case Créole" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" loading="lazy" width="640" height="416" />
+              <img src="../assets/img/projets/case-creole-traiteur/cover.webp" srcset="../assets/img/projets/case-creole-traiteur/cover-720.webp 720w, ../assets/img/projets/case-creole-traiteur/cover.webp 1280w" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 540px" alt="Page d’accueil de la démo Case Créole" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" loading="lazy" width="640" height="416" />
               <span class="badge absolute left-4 top-4">Démo — Traiteur</span>
             </div>
             <div class="p-6">

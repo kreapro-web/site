@@ -38,6 +38,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
   <meta name="theme-color" content="#3D0B37" />
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/style.css" />
   <script type="application/ld+json">
   {
@@ -143,7 +145,7 @@
         <p class="mx-auto mt-3 max-w-xl text-sm text-ink/50">KréaPro démarre : ce sont des exemples que j'ai imaginés pour vous montrer ce que je sais faire, pas de vrais clients.</p>
         </div>
         <div class="hero-duo-media">
-          <img src="assets/img/illustrations/telephone-salon.webp" alt="Un téléphone posé sur un établi affiche le site d'une démo de salon de coiffure, face à la rivière." width="1200" height="1070" class="scene-img" />
+          <img fetchpriority="high" src="assets/img/illustrations/telephone-salon.webp" alt="Un téléphone posé sur un établi affiche le site d'une démo de salon de coiffure, face à la rivière." width="1200" height="1070" class="scene-img" />
         </div>
       </div>
     </section>
@@ -168,7 +170,7 @@
 
         <a href="projets/reunion-island.html" data-category="site-vitrine ui-ux" class="card scroll-card group flex flex-col !p-0 overflow-hidden" style="--d:0.00s">
           <div class="relative h-52 overflow-hidden">
-            <img src="assets/img/projets/reunion-island-desktop.webp" alt="Page d'accueil du site La Réunion, portrait d'une île volcanique" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" loading="lazy" width="1280" height="800" />
+            <img src="assets/img/projets/reunion-island-desktop.webp" srcset="assets/img/projets/reunion-island-desktop-720.webp 720w, assets/img/projets/reunion-island-desktop.webp 1280w" sizes="(max-width: 767px) 95vw, (max-width: 1023px) 60vw, 480px" alt="Page d'accueil du site La Réunion, portrait d'une île volcanique" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" loading="lazy" width="1280" height="800" />
             <span class="badge absolute left-4 top-4">Projet personnel</span>
           </div>
           <div class="p-6">
@@ -180,7 +182,7 @@
 
         <a href="projets/villa-bleu-lagon.html" data-category="ecommerce ui-ux" class="card scroll-card group flex flex-col !p-0 overflow-hidden" style="--d:0.08s">
           <div class="relative h-52 overflow-hidden">
-            <img src="assets/img/projets/villa-bleu-lagon/cover.webp" alt="Page d'accueil de la démo Villa Bleu Lagon" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" loading="lazy" width="1280" height="720" />
+            <img src="assets/img/projets/villa-bleu-lagon/cover.webp" srcset="assets/img/projets/villa-bleu-lagon/cover-720.webp 720w, assets/img/projets/villa-bleu-lagon/cover.webp 1280w" sizes="(max-width: 767px) 95vw, (max-width: 1023px) 50vw, 380px" alt="Page d'accueil de la démo Villa Bleu Lagon" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" loading="lazy" width="1280" height="720" />
             <span class="badge absolute left-4 top-4">Démo — Hébergement touristique</span>
           </div>
           <div class="p-6">
@@ -192,7 +194,7 @@
 
         <a href="projets/case-creole-traiteur.html" data-category="identite-visuelle" class="card scroll-card group flex flex-col !p-0 overflow-hidden" style="--d:0.16s">
           <div class="relative h-52 overflow-hidden">
-            <img src="assets/img/projets/case-creole-traiteur/cover.webp" alt="Page d'accueil de la démo Case Créole" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" loading="lazy" width="1280" height="720" />
+            <img src="assets/img/projets/case-creole-traiteur/cover.webp" srcset="assets/img/projets/case-creole-traiteur/cover-720.webp 720w, assets/img/projets/case-creole-traiteur/cover.webp 1280w" sizes="(max-width: 767px) 95vw, (max-width: 1023px) 50vw, 380px" alt="Page d'accueil de la démo Case Créole" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" loading="lazy" width="1280" height="720" />
             <span class="badge absolute left-4 top-4">Démo — Traiteur</span>
           </div>
           <div class="p-6">
@@ -204,7 +206,7 @@
 
         <a href="projets/salon-tropical-coiffure.html" data-category="landing-page" class="card scroll-card group flex flex-col !p-0 overflow-hidden" style="--d:0.24s">
           <div class="relative h-52 overflow-hidden">
-            <img src="assets/img/projets/salon-tropical-coiffure/cover.webp" alt="Page d'accueil de la démo Salon du Soleil" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" loading="lazy" width="1280" height="720" />
+            <img src="assets/img/projets/salon-tropical-coiffure/cover.webp" srcset="assets/img/projets/salon-tropical-coiffure/cover-720.webp 720w, assets/img/projets/salon-tropical-coiffure/cover.webp 1280w" sizes="(max-width: 767px) 95vw, (max-width: 1023px) 50vw, 380px" alt="Page d'accueil de la démo Salon du Soleil" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" loading="lazy" width="1280" height="720" />
             <span class="badge absolute left-4 top-4">Démo — Salon de coiffure</span>
           </div>
           <div class="p-6">
@@ -216,7 +218,7 @@
 
         <a href="projets/epicerie-pei-bio.html" data-category="site-vitrine" class="card scroll-card group flex flex-col !p-0 overflow-hidden" style="--d:0.32s">
           <div class="relative h-52 overflow-hidden">
-            <img src="assets/img/projets/epicerie-pei-bio/cover.webp" alt="Page d'accueil de la démo Épicerie Peï Bio" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" loading="lazy" width="1280" height="720" />
+            <img src="assets/img/projets/epicerie-pei-bio/cover.webp" srcset="assets/img/projets/epicerie-pei-bio/cover-720.webp 720w, assets/img/projets/epicerie-pei-bio/cover.webp 1280w" sizes="(max-width: 767px) 95vw, (max-width: 1023px) 50vw, 380px" alt="Page d'accueil de la démo Épicerie Peï Bio" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" loading="lazy" width="1280" height="720" />
             <span class="badge absolute left-4 top-4">Démo — Commerce alimentaire</span>
           </div>
           <div class="p-6">
@@ -252,7 +254,7 @@
 
         <a href="projets/ti-kaz-gourmande.html" data-category="ecommerce" class="card scroll-card group flex flex-col !p-0 overflow-hidden" style="--d:0.56s">
           <div class="relative h-52 overflow-hidden">
-            <img src="assets/img/projets/ti-kaz-gourmande/cover.webp" alt="Page d'accueil de la démo Ti Kaz Gourmande" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" loading="lazy" width="1280" height="720" />
+            <img src="assets/img/projets/ti-kaz-gourmande/cover.webp" srcset="assets/img/projets/ti-kaz-gourmande/cover-720.webp 720w, assets/img/projets/ti-kaz-gourmande/cover.webp 1280w" sizes="(max-width: 767px) 95vw, (max-width: 1023px) 50vw, 380px" alt="Page d'accueil de la démo Ti Kaz Gourmande" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" loading="lazy" width="1280" height="720" />
             <span class="badge absolute left-4 top-4">Démo — Restaurant</span>
           </div>
           <div class="p-6">

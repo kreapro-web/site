@@ -29,6 +29,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png" />
   <link rel="manifest" href="../site.webmanifest" />
   <meta name="theme-color" content="#3D0B37" />
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../assets/css/style.css" />
 
   <script type="application/ld+json">
@@ -160,7 +162,7 @@
     <!-- ===== SCREENSHOT PRINCIPAL (capture réelle du site) ===== -->
     <section class="container-page pb-16">
       <a href="https://megarisse-yannick.github.io/reunionisland/" target="_blank" rel="noopener" class="group block overflow-hidden rounded-xl2 shadow-soft ring-1 ring-midnight-violet/5">
-        <img src="../assets/img/projets/reunion-island-desktop.webp" alt="Page d'accueil du site La Réunion, portrait d'une île volcanique — photographie aérienne du volcan avec le titre en typographie éditoriale" class="w-full transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy" width="1280" height="800" />
+        <img src="../assets/img/projets/reunion-island-desktop.webp" srcset="../assets/img/projets/reunion-island-desktop-720.webp 720w, ../assets/img/projets/reunion-island-desktop.webp 1280w" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 95vw, 1080px" alt="Page d'accueil du site La Réunion, portrait d'une île volcanique — photographie aérienne du volcan avec le titre en typographie éditoriale" class="w-full transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy" width="1280" height="800" />
       </a>
     </section>
 
@@ -209,7 +211,7 @@
       <h2 class="section-title">Sur ordinateur et sur téléphone.</h2>
       <div class="mt-10 grid gap-6 lg:grid-cols-[2fr,1fr]">
         <a href="https://megarisse-yannick.github.io/reunionisland/" target="_blank" rel="noopener" class="block overflow-hidden rounded-xl2 shadow-soft ring-1 ring-midnight-violet/5">
-          <img src="../assets/img/projets/reunion-island-desktop.webp" alt="Vue desktop du site La Réunion, portrait d'une île volcanique" class="h-64 w-full object-cover object-top" loading="lazy" width="1280" height="800" />
+          <img src="../assets/img/projets/reunion-island-desktop.webp" srcset="../assets/img/projets/reunion-island-desktop-720.webp 720w, ../assets/img/projets/reunion-island-desktop.webp 1280w" sizes="(max-width: 767px) 110vw, (max-width: 1023px) 95vw, 700px" alt="Vue desktop du site La Réunion, portrait d'une île volcanique" class="h-64 w-full object-cover object-top" loading="lazy" width="1280" height="800" />
         </a>
         <a href="https://megarisse-yannick.github.io/reunionisland/" target="_blank" rel="noopener" class="mx-auto block h-64 w-40 overflow-hidden rounded-xl2 shadow-soft ring-1 ring-midnight-violet/5">
           <img src="../assets/img/projets/reunion-island-mobile.webp" alt="Vue mobile du site La Réunion, portrait d'une île volcanique" class="h-full w-full object-cover object-top" loading="lazy" width="780" height="1690" />

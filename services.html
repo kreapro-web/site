@@ -38,6 +38,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
   <meta name="theme-color" content="#3D0B37" />
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/style.css" />
   <script type="application/ld+json">
   {
@@ -157,7 +159,7 @@
         </p>
         </div>
         <div class="hero-duo-media">
-          <img src="assets/img/illustrations/telephone-restaurant.webp" alt="Un téléphone posé sur un établi affiche le site de la démo Ti Kaz Gourmande, face à la rivière." width="1200" height="1070" class="scene-img" />
+          <img fetchpriority="high" src="assets/img/illustrations/telephone-restaurant.webp" alt="Un téléphone posé sur un établi affiche le site de la démo Ti Kaz Gourmande, face à la rivière." width="1200" height="1070" class="scene-img" />
         </div>
       </div>
     </section>
@@ -170,22 +172,22 @@
       </div>
       <div class="service-audiences mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         <div class="card scroll-card" style="--d:0s">
-          <img src="assets/img/illustrations/metier-artisan.webp" alt="Un menuisier rabote une planche dans son atelier." width="900" height="675" class="card-media card-media--inset" loading="lazy" />
+          <img src="assets/img/illustrations/metier-artisan.webp" srcset="assets/img/illustrations/metier-artisan-720.webp 720w, assets/img/illustrations/metier-artisan.webp 900w" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 260px" alt="Un menuisier rabote une planche dans son atelier." width="900" height="675" class="card-media card-media--inset" loading="lazy" />
           <h3 class="mt-4 font-heading font-bold text-midnight-violet">Artisans &amp; prestataires</h3>
           <p class="mt-2 text-sm text-ink/70">On cherche votre métier, on voit votre zone, on vous appelle.</p>
         </div>
         <div class="card scroll-card" style="--d:0.1s">
-          <img src="assets/img/illustrations/metier-commerce.webp" alt="Des letchis pesés sur le comptoir d'une boutique en case créole, avec des ananas Victoria et des combavas." width="900" height="675" class="card-media card-media--inset" loading="lazy" />
+          <img src="assets/img/illustrations/metier-commerce.webp" srcset="assets/img/illustrations/metier-commerce-720.webp 720w, assets/img/illustrations/metier-commerce.webp 900w" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 260px" alt="Des letchis pesés sur le comptoir d'une boutique en case créole, avec des ananas Victoria et des combavas." width="900" height="675" class="card-media card-media--inset" loading="lazy" />
           <h3 class="mt-4 font-heading font-bold text-midnight-violet">Commerces &amp; boutiques</h3>
           <p class="mt-2 text-sm text-ink/70">Vos horaires, vos produits et votre adresse, faciles à trouver.</p>
         </div>
         <div class="card scroll-card" style="--d:0.2s">
-          <img src="assets/img/illustrations/metier-camion-bar.webp" alt="Une barquette de cari passe par le comptoir d'un camion-bar." width="900" height="675" class="card-media card-media--inset" loading="lazy" />
+          <img src="assets/img/illustrations/metier-camion-bar.webp" srcset="assets/img/illustrations/metier-camion-bar-720.webp 720w, assets/img/illustrations/metier-camion-bar.webp 900w" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 260px" alt="Une barquette de cari passe par le comptoir d'un camion-bar." width="900" height="675" class="card-media card-media--inset" loading="lazy" />
           <h3 class="mt-4 font-heading font-bold text-midnight-violet">Restaurants, salons &amp; hébergements</h3>
           <p class="mt-2 text-sm text-ink/70">Vos clients réservent ou vous écrivent depuis leur téléphone.</p>
         </div>
         <div class="card scroll-card" style="--d:0.3s">
-          <img src="assets/img/illustrations/metier-association.webp" alt="Des mains tiennent un kayamb pendant une répétition." width="900" height="675" class="card-media card-media--inset" loading="lazy" />
+          <img src="assets/img/illustrations/metier-association.webp" srcset="assets/img/illustrations/metier-association-720.webp 720w, assets/img/illustrations/metier-association.webp 900w" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 260px" alt="Des mains tiennent un kayamb pendant une répétition." width="900" height="675" class="card-media card-media--inset" loading="lazy" />
           <h3 class="mt-4 font-heading font-bold text-midnight-violet">Associations &amp; structures</h3>
           <p class="mt-2 text-sm text-ink/70">Vos activités, vos dates, et comment vous rejoindre.</p>
         </div>
@@ -230,7 +232,7 @@
           </ul>
           <p class="mt-5 rounded-xl bg-willow-green/15 px-4 py-3 text-sm text-ink/75"><span class="font-semibold text-midnight-violet">Pour qui ?</span> Vous lancez votre activité, ou votre logo a vieilli.</p>
         </div>
-        <a href="projets/case-creole-traiteur.html" class="service-media"><img src="assets/img/projets/case-creole-traiteur/cover.webp" alt="Démo Case Créole Traiteur : identité visuelle" width="1280" height="720" loading="lazy" /></a>
+        <a href="projets/case-creole-traiteur.html" class="service-media"><img src="assets/img/projets/case-creole-traiteur/cover.webp" srcset="assets/img/projets/case-creole-traiteur/cover-720.webp 720w, assets/img/projets/case-creole-traiteur/cover.webp 1280w" sizes="(max-width: 767px) 120vw, (max-width: 1023px) 120vw, 440px" alt="Démo Case Créole Traiteur : identité visuelle" width="1280" height="720" loading="lazy" /></a>
       </div>
 
       <!-- Service 3 -->
@@ -249,7 +251,7 @@
           </ul>
           <p class="mt-5 rounded-xl bg-willow-green/15 px-4 py-3 text-sm text-ink/75"><span class="font-semibold text-midnight-violet">Pour qui ?</span> Vous lancez une offre, vous testez une idée, ou vous payez déjà de la publicité.</p>
         </div>
-        <a href="projets/salon-tropical-coiffure.html" class="service-media"><img src="assets/img/projets/salon-tropical-coiffure/cover.webp" alt="Démo Salon du Soleil : landing page" width="1280" height="720" loading="lazy" /></a>
+        <a href="projets/salon-tropical-coiffure.html" class="service-media"><img src="assets/img/projets/salon-tropical-coiffure/cover.webp" srcset="assets/img/projets/salon-tropical-coiffure/cover-720.webp 720w, assets/img/projets/salon-tropical-coiffure/cover.webp 1280w" sizes="(max-width: 767px) 120vw, (max-width: 1023px) 120vw, 440px" alt="Démo Salon du Soleil : landing page" width="1280" height="720" loading="lazy" /></a>
       </div>
 
       <!-- Service 4 -->
@@ -268,7 +270,7 @@
           </ul>
           <p class="mt-5 rounded-xl bg-willow-green/15 px-4 py-3 text-sm text-ink/75"><span class="font-semibold text-midnight-violet">Pour qui ?</span> Les restaurants, les salons, les gîtes, et tous ceux qui passent trop de temps au téléphone à caler des rendez-vous.</p>
         </div>
-        <a href="projets/villa-bleu-lagon.html" class="service-media"><img src="assets/img/projets/villa-bleu-lagon/cover.webp" alt="Démo Villa Bleu Lagon : réservation en ligne" width="1280" height="720" loading="lazy" /></a>
+        <a href="projets/villa-bleu-lagon.html" class="service-media"><img src="assets/img/projets/villa-bleu-lagon/cover.webp" srcset="assets/img/projets/villa-bleu-lagon/cover-720.webp 720w, assets/img/projets/villa-bleu-lagon/cover.webp 1280w" sizes="(max-width: 767px) 120vw, (max-width: 1023px) 120vw, 440px" alt="Démo Villa Bleu Lagon : réservation en ligne" width="1280" height="720" loading="lazy" /></a>
       </div>
 
       <!-- Service 5 -->
@@ -287,7 +289,7 @@
           </ul>
           <p class="mt-5 rounded-xl bg-willow-green/15 px-4 py-3 text-sm text-ink/75"><span class="font-semibold text-midnight-violet">Pour qui ?</span> Vous préférez ne pas vous en occuper. C'est au choix, jamais obligatoire.</p>
         </div>
-        <div class="service-media"><img src="assets/img/illustrations/abo-langevin.webp" alt="Les cascades et le bassin de la rivière Langevin." width="960" height="640" class="" loading="lazy" /></div>
+        <div class="service-media"><img src="assets/img/illustrations/abo-langevin.webp" srcset="assets/img/illustrations/abo-langevin-720.webp 720w, assets/img/illustrations/abo-langevin.webp 960w" sizes="(max-width: 767px) 100vw, (max-width: 1023px) 105vw, 360px" alt="Les cascades et le bassin de la rivière Langevin." width="960" height="640" class="" loading="lazy" /></div>
       </div>
     </section>
 

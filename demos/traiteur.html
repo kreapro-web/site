@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://kreapro.re/demos/traiteur.html" />
   <meta property="og:title" content="Case Créole — Traiteur créole à Saint-Pierre | Devis événementiel" />
   <meta property="og:description" content="Traiteur créole familial à Saint-Pierre, La Réunion. Cuisine authentique depuis 1985, formules événementielles, devis en ligne. Site démo — toutes les informations sur cette page sont fictives." />
-  <meta property="og:image" content="https://kreapro.re/assets/img/og/demo-traiteur.jpg" />
+  <meta property="og:image" content="https://kreapro.re/assets/img/og/case-creole-traiteur.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="fr_FR" />
@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Case Créole — Traiteur créole à Saint-Pierre | Devis événementiel" />
   <meta name="twitter:description" content="Traiteur créole familial à Saint-Pierre, La Réunion. Cuisine authentique depuis 1985, formules événementielles, devis en ligne. Site démo — toutes les informations sur cette page sont fictives." />
-  <meta name="twitter:image" content="https://kreapro.re/assets/img/og/demo-traiteur.jpg" />
+  <meta name="twitter:image" content="https://kreapro.re/assets/img/og/case-creole-traiteur.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png" />
@@ -33,49 +33,14 @@
 
   <!-- ===== POLICES GOOGLE IMPACTANTES ===== -->
   <!-- Island Moments (titre principal, logo) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Island+Moments&family=Abril+Fatface&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            coral: '#E87A6B',
-            red: '#D95D39',
-            green: '#2E5A3D',
-            blue: '#1A3A4A',
-            creole: '#FFF8F0',
-          },
-          fontFamily: {
-            sans: ['Lora', 'serif'],
-            script: ['Island Moments', 'cursive'],
-            display: ['Abril Fatface', 'serif'],
-          },
-          animation: {
-            'float': 'float 6s ease-in-out infinite',
-            'zoom-slow': 'zoom 20s ease-in-out infinite alternate',
-          },
-          keyframes: {
-            float: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-15px)' },
-            },
-            zoom: {
-              '0%': { transform: 'scale(1)' },
-              '100%': { transform: 'scale(1.08)' },
-            },
-          }
-        },
-      },
-    };
-  </script>
 
   <style>
+    @font-face { font-family: "Abril Fatface"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/demos/abril-fatface-400.woff2") format("woff2"); }
+    @font-face { font-family: "Island Moments"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/demos/island-moments-400.woff2") format("woff2"); }
+    @font-face { font-family: "Lora"; font-style: italic; font-weight: 400; font-display: swap; src: url("../assets/fonts/demos/lora-italic-400.woff2") format("woff2"); }
+    @font-face { font-family: "Lora"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/demos/lora.woff2") format("woff2"); }
+    @font-face { font-family: "Lora"; font-style: normal; font-weight: 600; font-display: swap; src: url("../assets/fonts/demos/lora.woff2") format("woff2"); }
     html { scroll-behavior: smooth; }
     body { background-color: #FFF8F0; }
 
@@ -247,6 +212,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="../assets/css/demos/traiteur.css" />
 </head>
 
 <body id="top" class="text-blue antialiased font-sans overflow-x-hidden">
@@ -304,7 +270,7 @@
   <!-- ==================== HERO ==================== -->
   <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
     <div class="absolute inset-0 -z-10">
-      <img src="../assets/img/demos/traiteur-hero.webp" alt="Case Créole Traiteur" class="w-full h-full object-cover animate-zoom-slow" width="1024" height="572" />
+      <img fetchpriority="high" src="../assets/img/demos/traiteur-hero.webp" alt="Case Créole Traiteur" class="w-full h-full object-cover animate-zoom-slow" width="1024" height="572" />
       <div class="absolute inset-0 bg-gradient-to-t from-blue/80 via-blue/30 to-transparent"></div>
       <div class="absolute inset-0 bg-gradient-to-r from-creole/20 to-transparent"></div>
     </div>
@@ -353,7 +319,7 @@
         </div>
         <div class="lg:w-1/2 reveal" style="transition-delay: 0.2s;">
           <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/50">
-            <img src="../assets/img/demos/traiteur-ambiance.webp" alt="Préparation des plats Case Créole" class="w-full h-[450px] object-cover transition-transform duration-700 hover:scale-105" width="1024" height="766" loading="lazy" decoding="async" />
+            <img src="../assets/img/demos/traiteur-ambiance.webp" srcset="../assets/img/demos/traiteur-ambiance-720.webp 720w, ../assets/img/demos/traiteur-ambiance.webp 1024w" sizes="(max-width: 767px) 155vw, (max-width: 1023px) 75vw, 620px" alt="Préparation des plats Case Créole" class="w-full h-[450px] object-cover transition-transform duration-700 hover:scale-105" width="1024" height="766" loading="lazy" decoding="async" />
             <div class="absolute bottom-4 left-4 bg-blue/60 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium">
               ❤️ Recette de grand‑mère
             </div>
@@ -377,7 +343,7 @@
         <!-- Plat 1 -->
         <div class="dish-card bg-white rounded-3xl overflow-hidden shadow-lg border border-white/50">
           <div class="overflow-hidden h-64">
-            <img src="../assets/img/demos/traiteur-plat-cari.webp" alt="Cari poulet" class="w-full h-full object-cover" width="1024" height="572" loading="lazy" decoding="async" />
+            <img src="../assets/img/demos/traiteur-plat-cari.webp" srcset="../assets/img/demos/traiteur-plat-cari-720.webp 720w, ../assets/img/demos/traiteur-plat-cari.webp 1024w" sizes="(max-width: 767px) 120vw, (max-width: 1023px) 60vw, 460px" alt="Cari poulet" class="w-full h-full object-cover" width="1024" height="572" loading="lazy" decoding="async" />
           </div>
           <div class="p-6">
             <h3 class="font-script text-2xl font-bold text-blue">Cari poulet</h3>
@@ -396,7 +362,7 @@
         <!-- Plat 2 -->
         <div class="dish-card bg-white rounded-3xl overflow-hidden shadow-lg border border-white/50">
           <div class="overflow-hidden h-64">
-            <img src="../assets/img/demos/traiteur-plat-rougail.webp" alt="Rougail saucisse" class="w-full h-full object-cover" width="1024" height="572" loading="lazy" decoding="async" />
+            <img src="../assets/img/demos/traiteur-plat-rougail.webp" srcset="../assets/img/demos/traiteur-plat-rougail-720.webp 720w, ../assets/img/demos/traiteur-plat-rougail.webp 1024w" sizes="(max-width: 767px) 120vw, (max-width: 1023px) 60vw, 460px" alt="Rougail saucisse" class="w-full h-full object-cover" width="1024" height="572" loading="lazy" decoding="async" />
           </div>
           <div class="p-6">
             <h3 class="font-script text-2xl font-bold text-blue">Rougail saucisse</h3>
@@ -415,7 +381,7 @@
         <!-- Plat 3 -->
         <div class="dish-card bg-white rounded-3xl overflow-hidden shadow-lg border border-white/50">
           <div class="overflow-hidden h-64">
-            <img src="../assets/img/demos/traiteur-plat-samoussas.webp" alt="Samoussas" class="w-full h-full object-cover" width="1024" height="572" loading="lazy" decoding="async" />
+            <img src="../assets/img/demos/traiteur-plat-samoussas.webp" srcset="../assets/img/demos/traiteur-plat-samoussas-720.webp 720w, ../assets/img/demos/traiteur-plat-samoussas.webp 1024w" sizes="(max-width: 767px) 120vw, (max-width: 1023px) 60vw, 460px" alt="Samoussas" class="w-full h-full object-cover" width="1024" height="572" loading="lazy" decoding="async" />
           </div>
           <div class="p-6">
             <h3 class="font-script text-2xl font-bold text-blue">Assortiment samoussas</h3>
@@ -556,7 +522,7 @@
             <span class="hover:text-coral transition cursor-pointer">🐦</span>
           </div>
           <div class="rounded-xl overflow-hidden shadow-lg border-2 border-white">
-            <img src="../assets/img/demos/traiteur-marche.webp" alt="Marché de Saint-Pierre" class="w-full h-48 object-cover" width="1024" height="572" loading="lazy" decoding="async" />
+            <img src="../assets/img/demos/traiteur-marche.webp" srcset="../assets/img/demos/traiteur-marche-720.webp 720w, ../assets/img/demos/traiteur-marche.webp 1024w" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 480px" alt="Marché de Saint-Pierre" class="w-full h-48 object-cover" width="1024" height="572" loading="lazy" decoding="async" />
           </div>
         </div>
 

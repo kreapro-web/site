@@ -30,11 +30,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png" />
   <link rel="manifest" href="../site.webmanifest" />
   <meta name="theme-color" content="#3D0B37" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/style.css" />
   <style>
+    @font-face { font-family: "Inter"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../assets/fonts/demos/inter.woff2") format("woff2"); }
+    @font-face { font-family: "Oswald"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("../assets/fonts/demos/oswald.woff2") format("woff2"); }
     body { font-family: "Inter", system-ui, sans-serif; }
     .font-display { font-family: "Oswald", "Inter", system-ui, sans-serif; }
   </style>
@@ -99,7 +98,7 @@
 
   <main>
     <section class="relative overflow-hidden bg-[#004385] text-white">
-      <img src="../assets/img/demos/plombier-hero.webp" alt="Plombier en intervention sous un évier à Saint-Pierre" class="absolute inset-0 h-full w-full object-cover" loading="eager" width="1600" height="892" />
+      <img fetchpriority="high" src="../assets/img/demos/plombier-hero.webp" alt="Plombier en intervention sous un évier à Saint-Pierre" class="absolute inset-0 h-full w-full object-cover" loading="eager" width="1600" height="892" />
       <div class="absolute inset-0 bg-gradient-to-r from-[#004385] via-[#004385]/95 to-[#004385]/60"></div>
       <div class="relative max-w-6xl mx-auto px-6 py-20 lg:py-28 grid gap-10 lg:grid-cols-[3fr_2fr] items-center">
         <div>

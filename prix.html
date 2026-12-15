@@ -36,6 +36,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
   <meta name="theme-color" content="#3D0B37" />
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/style.css" />
 
   <script type="application/ld+json">
@@ -196,7 +198,7 @@
         <p class="mx-auto mt-5 max-w-xl text-sm text-ink/60">L'aide Kap Numérik de la Région Réunion est en pause pour le moment. Je mettrai cette page à jour dès qu'elle rouvrira.</p>
         </div>
         <div class="hero-duo-media">
-          <img src="assets/img/illustrations/ile-reunion-fanjans.webp" alt="L'île de La Réunion vue du ciel, entre deux fanjans." width="895" height="1120" class="scene-img scene-img--ile" />
+          <img fetchpriority="high" src="assets/img/illustrations/ile-reunion-fanjans.webp" alt="L'île de La Réunion vue du ciel, entre deux fanjans." width="895" height="1120" class="scene-img scene-img--ile" />
         </div>
       </div>
     </section>
@@ -207,7 +209,7 @@
       <div class="pricing-plan-grid mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 
         <div class="card scroll-card" style="--d:0s">
-          <img src="assets/img/illustrations/offre-salazie.webp" alt="Une case créole au pied des cascades de Salazie, entourée de fanjans." width="960" height="720" class="card-media" loading="lazy" />
+          <img src="assets/img/illustrations/offre-salazie.webp" srcset="assets/img/illustrations/offre-salazie-720.webp 720w, assets/img/illustrations/offre-salazie.webp 960w" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 340px" alt="Une case créole au pied des cascades de Salazie, entourée de fanjans." width="960" height="720" class="card-media" loading="lazy" />
           <h3 class="font-heading text-lg font-bold text-midnight-violet">Salazie</h3>
           <div class="mt-3 font-heading text-3xl font-bold text-blackberry-cream">790 €</div>
           <p class="mt-1 text-sm text-ink/70">237 € pour commencer, 553 € à la livraison</p>
@@ -224,7 +226,7 @@
         </div>
 
         <div class="card scroll-card" style="--d:0.1s">
-          <img src="assets/img/illustrations/offre-cilaos.webp" alt="Un village de cinq cases sur un plateau du cirque de Cilaos." width="960" height="720" class="card-media" loading="lazy" />
+          <img src="assets/img/illustrations/offre-cilaos.webp" srcset="assets/img/illustrations/offre-cilaos-720.webp 720w, assets/img/illustrations/offre-cilaos.webp 960w" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 340px" alt="Un village de cinq cases sur un plateau du cirque de Cilaos." width="960" height="720" class="card-media" loading="lazy" />
           <span class="card-media-badge inline-flex items-center rounded-full bg-willow-green px-3 py-1 text-xs font-semibold uppercase tracking-wide text-midnight-violet">Recommandée</span>
           <h3 class="font-heading text-lg font-bold text-midnight-violet">Cilaos</h3>
           <div class="mt-3 font-heading text-3xl font-bold text-blackberry-cream">1 490 €</div>
@@ -243,7 +245,7 @@
         </div>
 
         <div class="card scroll-card" style="--d:0.2s">
-          <img src="assets/img/illustrations/offre-mafate.webp" alt="Des cases réparties sur trois îlets de Mafate, reliées par un sentier." width="960" height="720" class="card-media" loading="lazy" />
+          <img src="assets/img/illustrations/offre-mafate.webp" srcset="assets/img/illustrations/offre-mafate-720.webp 720w, assets/img/illustrations/offre-mafate.webp 960w" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 340px" alt="Des cases réparties sur trois îlets de Mafate, reliées par un sentier." width="960" height="720" class="card-media" loading="lazy" />
           <h3 class="font-heading text-lg font-bold text-midnight-violet">Mafate</h3>
           <div class="mt-3 font-heading text-3xl font-bold text-blackberry-cream">2 690 €</div>
           <p class="mt-1 text-sm text-ink/70">807 € pour commencer, 1 883 € à la livraison</p>
@@ -271,21 +273,21 @@
         <p class="mt-3 text-ink/70">Ces abonnements se prennent ensemble ou séparément. Aucun n'est obligatoire.</p>
         <div class="subscription-grid mt-8 grid gap-6 sm:grid-cols-3" data-reveal-group>
           <div class="card text-center" data-reveal>
-            <img src="assets/img/illustrations/abo-takamaka.webp" alt="Les cascades de la gorge de Takamaka, dans une forêt de fanjans." width="960" height="640" class="card-media card-media--inset" loading="lazy" />
+            <img src="assets/img/illustrations/abo-takamaka.webp" srcset="assets/img/illustrations/abo-takamaka-720.webp 720w, assets/img/illustrations/abo-takamaka.webp 960w" sizes="(max-width: 767px) 100vw, (max-width: 1023px) 35vw, 400px" alt="Les cascades de la gorge de Takamaka, dans une forêt de fanjans." width="960" height="640" class="card-media card-media--inset" loading="lazy" />
             <h3 class="font-heading font-bold text-midnight-violet">Takamaka</h3>
             <div class="mt-2 font-heading text-2xl font-bold text-blackberry-cream">120 € / an</div>
             <p class="mt-1 text-sm italic text-ink/70">Hébergement et nom de domaine</p>
             <p class="mt-2 text-sm text-ink/70">La première année est comprise dans votre site. Ensuite, je m'occupe du renouvellement.</p>
           </div>
           <div class="card text-center" data-reveal>
-            <img src="assets/img/illustrations/abo-langevin.webp" alt="Les cascades et le bassin de la rivière Langevin." width="960" height="640" class="card-media card-media--inset" loading="lazy" />
+            <img src="assets/img/illustrations/abo-langevin.webp" srcset="assets/img/illustrations/abo-langevin-720.webp 720w, assets/img/illustrations/abo-langevin.webp 960w" sizes="(max-width: 767px) 100vw, (max-width: 1023px) 35vw, 400px" alt="Les cascades et le bassin de la rivière Langevin." width="960" height="640" class="card-media card-media--inset" loading="lazy" />
             <h3 class="font-heading font-bold text-midnight-violet">Langevin</h3>
             <div class="mt-2 font-heading text-2xl font-bold text-blackberry-cream">29 € / mois</div>
             <p class="mt-1 text-sm italic text-ink/70">Entretien du site</p>
             <p class="mt-2 text-sm text-ink/70">Sécurité, sauvegardes, mises à jour et corrections : je m'en occupe.</p>
           </div>
           <div class="card text-center" data-reveal>
-            <img src="assets/img/illustrations/abo-grand-etang.webp" alt="Le Grand Étang au pied des remparts, entouré de fanjans." width="960" height="640" class="card-media card-media--inset" loading="lazy" />
+            <img src="assets/img/illustrations/abo-grand-etang.webp" srcset="assets/img/illustrations/abo-grand-etang-720.webp 720w, assets/img/illustrations/abo-grand-etang.webp 960w" sizes="(max-width: 767px) 100vw, (max-width: 1023px) 35vw, 400px" alt="Le Grand Étang au pied des remparts, entouré de fanjans." width="960" height="640" class="card-media card-media--inset" loading="lazy" />
             <h3 class="font-heading font-bold text-midnight-violet">Grand Étang</h3>
             <div class="mt-2 font-heading text-2xl font-bold text-blackberry-cream">99 € / mois</div>
             <p class="mt-1 text-sm italic text-ink/70">Suivi et visibilité sur Google</p>

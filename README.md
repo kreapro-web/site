@@ -20,7 +20,10 @@ La **racine du dépôt est le site publié**.
 - `projets/` — études de cas
 - `demos/` — démos de sites (entreprises fictives, en `noindex`)
 - `assets/` — CSS compilé, JS, images, logo (`assets/img/logo/`), fichiers d'impression
-- `src/input.css` + `tailwind.config.js` — source du CSS (Tailwind)
+- `src/input.css` + `tailwind.config.js` — source du CSS du site (Tailwind)
+- `src/demos/` — thème Tailwind des démos coiffure, épicerie, traiteur et villa (une config par démo)
+- `assets/fonts/demos/` — polices des démos, hébergées sur le site (licences libres OFL, aucun appel à Google)
+- `assets/img/**/*-720.webp` — versions 720 px pour les téléphones, citées dans `srcset`
 - `robots.txt` · `sitemap.xml` · `site.webmanifest` · `CNAME` · `.nojekyll`
 
 Dossiers **locaux, non versionnés** (voir `.gitignore`) :
@@ -33,11 +36,11 @@ Dossiers **locaux, non versionnés** (voir `.gitignore`) :
 ```sh
 npm ci
 npm run dev    # Tailwind en mode watch
-npm run build  # CSS minifié (à relancer après toute modif de classes)
+npm run build  # CSS minifié du site et des démos (à relancer après toute modif de classes)
 npm run serve  # serveur local (port 5500)
 ```
 
-Le CSS est généré à partir de `./*.html`, `projets/`, `demos/`, `_dev/` et `assets/js/` :
+Le CSS du site est généré à partir de `./*.html`, `projets/`, `guides/`, `demos/` et `assets/js/` :
 relancer `npm run build` après avoir ajouté ou modifié des classes Tailwind.
 
 ## Mise en ligne
@@ -56,3 +59,6 @@ Zone DNS chez LWS pour `kreapro.re` :
 ## Reste à faire avant démarchage
 
 Voir `_dev/checklist-lancement.md` (dossier local).
+
+Ne pas supprimer les logos de `assets/img/logo/` qui semblent inutilisés : les générateurs locaux de devis,
+fiches et plans s'en servent.

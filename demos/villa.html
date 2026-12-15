@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://kreapro.re/demos/villa.html" />
   <meta property="og:title" content="Villa Bleu Lagon — Villa d'hôtes à Saint-Leu | Réservation" />
   <meta property="og:description" content="Villa d'hôtes de luxe à Saint-Leu, La Réunion. Piscine à débordement, chambres tout confort, réservation en ligne. Site démo — toutes les informations sur cette page sont fictives." />
-  <meta property="og:image" content="https://kreapro.re/assets/img/og/demo-villa.jpg" />
+  <meta property="og:image" content="https://kreapro.re/assets/img/og/villa-bleu-lagon.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="fr_FR" />
@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Villa Bleu Lagon — Villa d'hôtes à Saint-Leu | Réservation" />
   <meta name="twitter:description" content="Villa d'hôtes de luxe à Saint-Leu, La Réunion. Piscine à débordement, chambres tout confort, réservation en ligne. Site démo — toutes les informations sur cette page sont fictives." />
-  <meta name="twitter:image" content="https://kreapro.re/assets/img/og/demo-villa.jpg" />
+  <meta name="twitter:image" content="https://kreapro.re/assets/img/og/villa-bleu-lagon.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png" />
@@ -32,49 +32,15 @@
   <meta name="theme-color" content="#0E1428" />
 
   <!-- Polices -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            gold: '#F0A202',
-            orange: '#F18805',
-            red: '#D95D39',
-            dark: '#0E1428',
-            green: '#7B9E89',
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
-          },
-          animation: {
-            'float': 'float 6s ease-in-out infinite',
-            'float-delay': 'float 7s ease-in-out infinite 1s',
-            'zoom-slow': 'zoom 20s ease-in-out infinite alternate',
-          },
-          keyframes: {
-            float: {
-              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
-              '50%': { transform: 'translateY(-20px) rotate(2deg)' },
-            },
-            zoom: {
-              '0%': { transform: 'scale(1)' },
-              '100%': { transform: 'scale(1.12)' },
-            },
-          }
-        },
-      },
-    };
-  </script>
 
   <style>
+    @font-face { font-family: "Inter"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("../assets/fonts/demos/inter.woff2") format("woff2"); }
+    @font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 400; font-display: swap; src: url("../assets/fonts/demos/playfair-display-italic.woff2") format("woff2"); }
+    @font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 700; font-display: swap; src: url("../assets/fonts/demos/playfair-display-italic.woff2") format("woff2"); }
+    @font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/demos/playfair-display.woff2") format("woff2"); }
+    @font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 600; font-display: swap; src: url("../assets/fonts/demos/playfair-display.woff2") format("woff2"); }
+    @font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/demos/playfair-display.woff2") format("woff2"); }
     html { scroll-behavior: smooth; }
     body { background-color: #fcf8f3; }
 
@@ -335,6 +301,7 @@
       grid-column: 1 / -1;
     }
   </style>
+  <link rel="stylesheet" href="../assets/css/demos/villa.css" />
 </head>
 
 <body id="top" class="text-dark antialiased font-sans overflow-x-hidden">
@@ -383,7 +350,7 @@
   <!-- ==================== HERO ==================== -->
   <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
     <div class="absolute inset-0 -z-10">
-      <img src="../assets/img/demos/villa-hero.webp" alt="Villa Bleu Lagon" class="w-full h-full object-cover animate-zoom-slow" width="1376" height="768" />
+      <img fetchpriority="high" src="../assets/img/demos/villa-hero.webp" alt="Villa Bleu Lagon" class="w-full h-full object-cover animate-zoom-slow" width="1376" height="768" />
       <div class="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/30 to-transparent"></div>
       <div class="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent"></div>
     </div>
@@ -438,21 +405,21 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
         <div class="glass-card rounded-3xl p-8 text-center transition-all duration-500 hover:shadow-2xl hover:border-gold/50 reveal" style="transition-delay: 0.1s;">
           <div class="w-28 h-28 mx-auto mb-6 rounded-full shadow-xl overflow-hidden border-4 border-white/80 animate-float">
-            <img src="../assets/img/demos/villa-valeur-1.webp" alt="Piscine" class="w-full h-full object-cover" width="1024" height="1024" loading="lazy" decoding="async" />
+            <img src="../assets/img/demos/villa-valeur-1.webp" srcset="../assets/img/demos/villa-valeur-1-720.webp 720w, ../assets/img/demos/villa-valeur-1.webp 1024w" sizes="(max-width: 767px) 30vw, (max-width: 1023px) 15vw, 120px" alt="Piscine" class="w-full h-full object-cover" width="1024" height="1024" loading="lazy" decoding="async" />
           </div>
           <h3 class="font-serif text-2xl font-semibold text-dark">Piscine & Vue</h3>
           <p class="mt-2 text-dark/60 text-sm leading-relaxed">Piscine à débordement face au lagon, pour des moments d'éternité.</p>
         </div>
         <div class="glass-card rounded-3xl p-8 text-center transition-all duration-500 hover:shadow-2xl hover:border-gold/50 reveal" style="transition-delay: 0.2s;">
           <div class="w-28 h-28 mx-auto mb-6 rounded-full shadow-xl overflow-hidden border-4 border-white/80 animate-float-delay">
-            <img src="../assets/img/demos/villa-valeur-2.webp" alt="Proximité" class="w-full h-full object-cover" width="1024" height="1024" loading="lazy" decoding="async" />
+            <img src="../assets/img/demos/villa-valeur-2.webp" srcset="../assets/img/demos/villa-valeur-2-720.webp 720w, ../assets/img/demos/villa-valeur-2.webp 1024w" sizes="(max-width: 767px) 30vw, (max-width: 1023px) 15vw, 120px" alt="Proximité" class="w-full h-full object-cover" width="1024" height="1024" loading="lazy" decoding="async" />
           </div>
           <h3 class="font-serif text-2xl font-semibold text-dark">Proximité Immédiate</h3>
           <p class="mt-2 text-dark/60 text-sm leading-relaxed">À 2 minutes du lagon et du centre, pieds nus dans le sable.</p>
         </div>
         <div class="glass-card rounded-3xl p-8 text-center transition-all duration-500 hover:shadow-2xl hover:border-gold/50 reveal" style="transition-delay: 0.3s;">
           <div class="w-28 h-28 mx-auto mb-6 rounded-full shadow-xl overflow-hidden border-4 border-white/80 animate-float" style="animation-delay: 0.5s;">
-            <img src="../assets/img/demos/villa-valeur-3.webp" alt="Confort" class="w-full h-full object-cover" width="1024" height="1024" loading="lazy" decoding="async" />
+            <img src="../assets/img/demos/villa-valeur-3.webp" srcset="../assets/img/demos/villa-valeur-3-720.webp 720w, ../assets/img/demos/villa-valeur-3.webp 1024w" sizes="(max-width: 767px) 30vw, (max-width: 1023px) 15vw, 120px" alt="Confort" class="w-full h-full object-cover" width="1024" height="1024" loading="lazy" decoding="async" />
           </div>
           <h3 class="font-serif text-2xl font-semibold text-dark">Confort & Intimité</h3>
           <p class="mt-2 text-dark/60 text-sm leading-relaxed">Chambres spacieuses, literie d'exception et écrin de sérénité.</p>
@@ -555,7 +522,7 @@
         </div>
         <div class="lg:w-1/2 reveal" style="transition-delay: 0.2s;">
           <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/50">
-            <img src="../assets/img/demos/villa-quartier.webp" alt="Saint-Leu Lagon" class="w-full h-[400px] object-cover transition-transform duration-700 hover:scale-105" width="1376" height="768" loading="lazy" decoding="async" />
+            <img src="../assets/img/demos/villa-quartier.webp" srcset="../assets/img/demos/villa-quartier-720.webp 720w, ../assets/img/demos/villa-quartier.webp 1376w" sizes="(max-width: 767px) 185vw, (max-width: 1023px) 90vw, 720px" alt="Saint-Leu Lagon" class="w-full h-[400px] object-cover transition-transform duration-700 hover:scale-105" width="1376" height="768" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>

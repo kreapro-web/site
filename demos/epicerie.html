@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://kreapro.re/demos/epicerie.html" />
   <meta property="og:title" content="Épicerie Peï Bio — Épicerie bio &amp; locale à Saint-André | La Réunion" />
   <meta property="og:description" content="Épicerie bio et locale à Saint-André, La Réunion. Fruits, épices et produits artisanaux de producteurs réunionnais. Site démo — toutes les informations sur cette page sont fictives." />
-  <meta property="og:image" content="https://kreapro.re/assets/img/og/demo-epicerie.jpg" />
+  <meta property="og:image" content="https://kreapro.re/assets/img/og/epicerie-pei-bio.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="fr_FR" />
@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Épicerie Peï Bio — Épicerie bio &amp; locale à Saint-André | La Réunion" />
   <meta name="twitter:description" content="Épicerie bio et locale à Saint-André, La Réunion. Fruits, épices et produits artisanaux de producteurs réunionnais. Site démo — toutes les informations sur cette page sont fictives." />
-  <meta name="twitter:image" content="https://kreapro.re/assets/img/og/demo-epicerie.jpg" />
+  <meta name="twitter:image" content="https://kreapro.re/assets/img/og/epicerie-pei-bio.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png" />
@@ -32,42 +32,13 @@
   <meta name="theme-color" content="#3B413C" />
 
   <!-- POLICES -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            charcoal: '#3B413C',
-            ash: '#9DB5B2',
-            cyan: '#DAF0EE',
-            aqua: '#94D1BE',
-          },
-          fontFamily: {
-            title: ['Abril Fatface', 'serif'],
-            body: ['Cormorant Garamond', 'serif'],
-          },
-          animation: {
-            'zoom-slow': 'zoom 20s ease-in-out infinite alternate',
-          },
-          keyframes: {
-            zoom: {
-              '0%': { transform: 'scale(1)' },
-              '100%': { transform: 'scale(1.05)' },
-            },
-          }
-        },
-      },
-    };
-  </script>
 
   <style>
+    @font-face { font-family: "Abril Fatface"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/demos/abril-fatface-400.woff2") format("woff2"); }
+    @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("../assets/fonts/demos/cormorant-garamond-italic-400.woff2") format("woff2"); }
+    @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/demos/cormorant-garamond.woff2") format("woff2"); }
+    @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("../assets/fonts/demos/cormorant-garamond.woff2") format("woff2"); }
     html { scroll-behavior: smooth; }
     body { background-color: #FFFFFF; color: #3B413C; }
 
@@ -204,6 +175,7 @@
       border: 0;
     }
   </style>
+  <link rel="stylesheet" href="../assets/css/demos/epicerie.css" />
 </head>
 
 <body id="top" class="font-body antialiased">
@@ -250,7 +222,7 @@
   <!-- ==================== HERO ==================== -->
   <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
     <div class="absolute inset-0 -z-10">
-      <img src="../assets/img/demos/epicerie-hero.webp" alt="Épicerie Peï Bio" class="w-full h-full object-cover animate-zoom-slow" width="1024" height="572" />
+      <img fetchpriority="high" src="../assets/img/demos/epicerie-hero.webp" alt="Épicerie Peï Bio" class="w-full h-full object-cover animate-zoom-slow" width="1024" height="572" />
       <div class="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-charcoal/10 to-transparent"></div>
     </div>
     <div class="relative max-w-5xl mx-auto px-4 sm:px-6 text-center text-white py-20 z-10 reveal">
@@ -287,7 +259,7 @@
         <!-- Produit 1 : Miel -->
         <div class="product-card rounded-2xl overflow-hidden shadow-sm">
           <div class="overflow-hidden h-52">
-            <img src="../assets/img/demos/epicerie-miel.webp" alt="Miel bio" class="w-full h-full object-cover" width="1024" height="1024" loading="lazy" decoding="async" />
+            <img src="../assets/img/demos/epicerie-miel.webp" srcset="../assets/img/demos/epicerie-miel-720.webp 720w, ../assets/img/demos/epicerie-miel.webp 1024w" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 300px" alt="Miel bio" class="w-full h-full object-cover" width="1024" height="1024" loading="lazy" decoding="async" />
           </div>
           <div class="p-5">
             <div class="flex items-center gap-2">
@@ -306,7 +278,7 @@
         <!-- Produit 2 : Confiture letchi -->
         <div class="product-card rounded-2xl overflow-hidden shadow-sm">
           <div class="overflow-hidden h-52">
-            <img src="../assets/img/demos/epicerie-confiture-letchi.webp" alt="Confiture letchi" class="w-full h-full object-cover" width="1024" height="1024" loading="lazy" decoding="async" />
+            <img src="../assets/img/demos/epicerie-confiture-letchi.webp" srcset="../assets/img/demos/epicerie-confiture-letchi-720.webp 720w, ../assets/img/demos/epicerie-confiture-letchi.webp 1024w" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 300px" alt="Confiture letchi" class="w-full h-full object-cover" width="1024" height="1024" loading="lazy" decoding="async" />
           </div>
           <div class="p-5">
             <div class="flex items-center gap-2">
@@ -325,7 +297,7 @@
         <!-- Produit 3 : Huile de coco -->
         <div class="product-card rounded-2xl overflow-hidden shadow-sm">
           <div class="overflow-hidden h-52">
-            <img src="../assets/img/demos/epicerie-huile-coco.webp" alt="Huile de coco" class="w-full h-full object-cover" width="1024" height="1024" loading="lazy" decoding="async" />
+            <img src="../assets/img/demos/epicerie-huile-coco.webp" srcset="../assets/img/demos/epicerie-huile-coco-720.webp 720w, ../assets/img/demos/epicerie-huile-coco.webp 1024w" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 300px" alt="Huile de coco" class="w-full h-full object-cover" width="1024" height="1024" loading="lazy" decoding="async" />
           </div>
           <div class="p-5">
             <div class="flex items-center gap-2">
@@ -344,7 +316,7 @@
         <!-- Produit 4 : Confiture passion -->
         <div class="product-card rounded-2xl overflow-hidden shadow-sm">
           <div class="overflow-hidden h-52">
-            <img src="../assets/img/demos/epicerie-confiture-passion.webp" alt="Confiture passion" class="w-full h-full object-cover" width="1024" height="1024" loading="lazy" decoding="async" />
+            <img src="../assets/img/demos/epicerie-confiture-passion.webp" srcset="../assets/img/demos/epicerie-confiture-passion-720.webp 720w, ../assets/img/demos/epicerie-confiture-passion.webp 1024w" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 300px" alt="Confiture passion" class="w-full h-full object-cover" width="1024" height="1024" loading="lazy" decoding="async" />
           </div>
           <div class="p-5">
             <div class="flex items-center gap-2">
@@ -391,7 +363,7 @@
         </div>
         <div class="lg:w-1/2 reveal" style="transition-delay: 0.2s;">
           <div class="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white/50">
-            <img src="../assets/img/demos/epicerie-producteurs.webp" alt="Producteurs locaux" class="w-full h-[420px] object-cover transition-transform duration-700 hover:scale-105" width="1024" height="766" loading="lazy" decoding="async" />
+            <img src="../assets/img/demos/epicerie-producteurs.webp" srcset="../assets/img/demos/epicerie-producteurs-720.webp 720w, ../assets/img/demos/epicerie-producteurs.webp 1024w" sizes="(max-width: 767px) 145vw, (max-width: 1023px) 70vw, 600px" alt="Producteurs locaux" class="w-full h-[420px] object-cover transition-transform duration-700 hover:scale-105" width="1024" height="766" loading="lazy" decoding="async" />
             <div class="absolute bottom-4 left-4 bg-white/80 backdrop-blur-sm text-charcoal px-4 py-2 rounded-full text-sm font-medium shadow-lg">
               🌱 Producteurs réunionnais
             </div>
@@ -413,10 +385,10 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div class="rounded-3xl overflow-hidden shadow-lg border-4 border-white/60 reveal">
-          <img src="../assets/img/demos/epicerie-interieur.webp" alt="Intérieur boutique" class="w-full h-[340px] object-cover transition-transform duration-700 hover:scale-105" width="1024" height="572" loading="lazy" decoding="async" />
+          <img src="../assets/img/demos/epicerie-interieur.webp" srcset="../assets/img/demos/epicerie-interieur-720.webp 720w, ../assets/img/demos/epicerie-interieur.webp 1024w" sizes="(max-width: 767px) 160vw, (max-width: 1023px) 75vw, 620px" alt="Intérieur boutique" class="w-full h-[340px] object-cover transition-transform duration-700 hover:scale-105" width="1024" height="572" loading="lazy" decoding="async" />
         </div>
         <div class="rounded-3xl overflow-hidden shadow-lg border-4 border-white/60 reveal" style="transition-delay: 0.2s;">
-          <img src="../assets/img/demos/epicerie-bocaux.webp" alt="Bocaux d'épices" class="w-full h-[340px] object-cover transition-transform duration-700 hover:scale-105" width="1024" height="1024" loading="lazy" decoding="async" />
+          <img src="../assets/img/demos/epicerie-bocaux.webp" srcset="../assets/img/demos/epicerie-bocaux-720.webp 720w, ../assets/img/demos/epicerie-bocaux.webp 1024w" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 600px" alt="Bocaux d'épices" class="w-full h-[340px] object-cover transition-transform duration-700 hover:scale-105" width="1024" height="1024" loading="lazy" decoding="async" />
         </div>
       </div>
 

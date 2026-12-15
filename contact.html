@@ -38,6 +38,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
   <meta name="theme-color" content="#3D0B37" />
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/style.css" />
   <script type="application/ld+json">
   {
@@ -142,7 +144,7 @@
         <p class="mx-auto mt-6 max-w-xl text-lg text-ink/80">Appelez, écrivez sur WhatsApp ou remplissez le formulaire. Je vous réponds sous 24 h, et ça ne vous engage à rien.</p>
         </div>
         <div class="hero-duo-media">
-          <img src="assets/img/illustrations/contact-varangue.webp" alt="Deux chaises, deux cafés et un téléphone sous une varangue, face à la rivière." width="960" height="720" class="scene-img" />
+          <img fetchpriority="high" src="assets/img/illustrations/contact-varangue.webp" alt="Deux chaises, deux cafés et un téléphone sous une varangue, face à la rivière." width="960" height="720" class="scene-img" />
         </div>
       </div>
     </section>

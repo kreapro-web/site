@@ -29,6 +29,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png" />
   <link rel="manifest" href="../site.webmanifest" />
   <meta name="theme-color" content="#3D0B37" />
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../assets/css/style.css" />
 
   <script type="application/ld+json">
@@ -162,7 +164,7 @@
     <!-- ===== SCREENSHOT PRINCIPAL ===== -->
     <section class="container-page pb-16">
       <a href="../demos/traiteur.html" target="_blank" rel="noopener" class="group block overflow-hidden rounded-xl2 shadow-soft ring-1 ring-midnight-violet/5">
-        <img src="../assets/img/projets/case-creole-traiteur/cover.webp" alt="Page d'accueil de la démo Case Créole : hero avec accroche et cuisine créole" class="w-full transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy" width="1280" height="720" />
+        <img src="../assets/img/projets/case-creole-traiteur/cover.webp" srcset="../assets/img/projets/case-creole-traiteur/cover-720.webp 720w, ../assets/img/projets/case-creole-traiteur/cover.webp 1280w" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 95vw, 1080px" alt="Page d'accueil de la démo Case Créole : hero avec accroche et cuisine créole" class="w-full transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy" width="1280" height="720" />
       </a>
     </section>
 
@@ -204,7 +206,7 @@
       <h2 class="section-title">Sur ordinateur et sur téléphone.</h2>
       <div class="mt-10 grid gap-6 lg:grid-cols-[2fr,1fr]">
         <a href="../demos/traiteur.html" target="_blank" rel="noopener" class="block overflow-hidden rounded-xl2 shadow-soft ring-1 ring-midnight-violet/5">
-          <img src="../assets/img/projets/case-creole-traiteur/detail.webp" alt="Carte des plats de la démo Case Créole Traiteur" class="h-64 w-full object-cover object-top" loading="lazy" width="1000" height="600" />
+          <img src="../assets/img/projets/case-creole-traiteur/detail.webp" srcset="../assets/img/projets/case-creole-traiteur/detail-720.webp 720w, ../assets/img/projets/case-creole-traiteur/detail.webp 1000w" sizes="(max-width: 767px) 110vw, (max-width: 1023px) 95vw, 700px" alt="Carte des plats de la démo Case Créole Traiteur" class="h-64 w-full object-cover object-top" loading="lazy" width="1000" height="600" />
         </a>
         <a href="../demos/traiteur.html" target="_blank" rel="noopener" class="mx-auto block h-64 w-40 overflow-hidden rounded-xl2 shadow-soft ring-1 ring-midnight-violet/5">
           <img src="../assets/img/projets/case-creole-traiteur/mobile.webp" alt="Vue mobile de la démo Case Créole Traiteur" class="h-full w-full object-cover object-top" loading="lazy" width="640" height="1200" />

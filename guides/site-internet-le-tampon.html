@@ -38,6 +38,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png" />
   <link rel="manifest" href="../site.webmanifest" />
   <meta name="theme-color" content="#3D0B37" />
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../assets/css/style.css" />
 
   <script type="application/ld+json">
@@ -152,7 +154,7 @@
         <p class="mt-6 max-w-2xl text-lg text-ink/80">Ville la plus étendue de La Réunion, portée d'altitude et réputée « ville la plus fleurie » de l'île, Le Tampon a une clientèle fidèle et attachée à ses commerces de proximité — à condition qu'elle les trouve d'abord en ligne.</p>
         </div>
         <div class="hero-duo-media">
-          <img src="../assets/img/illustrations/ile-reunion-fanjans.webp" alt="L'île de La Réunion vue du ciel, entre deux fanjans." width="895" height="1120" class="scene-img scene-img--ile" />
+          <img fetchpriority="high" src="../assets/img/illustrations/ile-reunion-fanjans.webp" alt="L'île de La Réunion vue du ciel, entre deux fanjans." width="895" height="1120" class="scene-img scene-img--ile" />
         </div>
       </div>
     </section>
@@ -201,7 +203,7 @@
           </a>
           <a href="../projets/salon-tropical-coiffure.html" class="card group flex flex-col !p-0 overflow-hidden" data-reveal>
             <div class="relative h-52 overflow-hidden">
-              <img src="../assets/img/projets/salon-tropical-coiffure/cover.webp" alt="Page d’accueil de la démo Salon du Soleil" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" loading="lazy" width="640" height="416" />
+              <img src="../assets/img/projets/salon-tropical-coiffure/cover.webp" srcset="../assets/img/projets/salon-tropical-coiffure/cover-720.webp 720w, ../assets/img/projets/salon-tropical-coiffure/cover.webp 1280w" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 540px" alt="Page d’accueil de la démo Salon du Soleil" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" loading="lazy" width="640" height="416" />
               <span class="badge absolute left-4 top-4">Démo — Salon de coiffure</span>
             </div>
             <div class="p-6">
