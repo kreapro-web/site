@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Où nous trouver — Le Bouchon Volant, Saint-Paul</title>
+  <meta name="description" content="Où est le Bouchon Volant cette semaine : le planning du lundi au samedi, le plan de Saint-Paul, le téléphone, WhatsApp et la demande de commande de groupe. Site démo — toutes les informations sur cette page sont fictives." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://kreapro.re/demos/bouchon-volant/contact.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kreapro.re/demos/bouchon-volant/contact.html" />
+  <meta property="og:title" content="Où nous trouver — Le Bouchon Volant" />
+  <meta property="og:description" content="Le planning de la semaine, le plan des arrêts et la commande de groupe. Site démo, informations fictives." />
+  <meta property="og:image" content="https://kreapro.re/assets/img/og/bouchon-volant.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+  <meta name="theme-color" content="#F2C230" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/demo-base.css" />
+  <style>
+    :root {
+      --c-fond: #FFF6E3; --c-encre: #1B1B1B; --c-principal: #F2C230; --c-accent: #D7372B;
+      --c-papier: #FFFBF2; --c-creme-fonce: #F6E7C4; --c-gris: #4A4338;
+      --f-titre: "Bowlby One", Impact, "Arial Black", sans-serif; --f-texte: "Work Sans", system-ui, sans-serif;
+    }
+    .in { max-width: 1180px; margin: 0 auto; padding: 0 max(16px, 4vw); }
+    .band { padding-block: clamp(48px, 7vw, 88px); }
+    h1 { font-size: clamp(30px, 4.6vw, 50px); letter-spacing: .005em; }
+    h2 { font-size: clamp(28px, 4vw, 42px); }
+    h3 { font-size: 24px; }
+    .lead { font-size: 19px; max-width: 34em; }
+    .muted { color: var(--c-gris); }
+    .petit { font-size: 15px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 10px 24px; border-radius: 14px;
+      border: 3px solid var(--c-encre); font-weight: 700; font-size: 19px; line-height: 1.1; text-decoration: none; cursor: pointer; white-space: nowrap;
+      box-shadow: 4px 4px 0 var(--c-encre); transition: transform .12s, box-shadow .12s; }
+    .btn svg { width: 22px; height: 22px; flex: none; }
+    .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--c-encre); }
+    .btn-rouge { background: var(--c-accent); color: #fff; }
+    .btn-jaune { background: var(--c-principal); color: var(--c-encre); }
+    .btn-creme { background: var(--c-fond); color: var(--c-encre); }
+    .btn-noir { background: var(--c-encre); color: var(--c-principal); border-color: var(--c-encre); box-shadow: 4px 4px 0 var(--c-accent); }
+    .btn-gros { min-height: 64px; padding: 12px 32px; font-size: 23px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    /* En-tête */
+    .tete { position: sticky; top: var(--barre); z-index: 50; background: var(--c-principal); border-bottom: 4px solid var(--c-encre); }
+    .tete .in { min-height: 76px; display: flex; align-items: center; gap: 14px; padding-block: 8px; }
+    .marque { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font: 22px/1 var(--f-titre); text-decoration: none; color: var(--c-encre); margin-right: auto; }
+    .marque svg { width: 36px; height: 36px; flex: none; }
+    #menu { display: flex; gap: 2px; position: relative; z-index: 2; }
+    #menu a { padding: 10px 14px; text-decoration: none; font-weight: 700; border-radius: 10px; display: inline-flex; align-items: center; min-height: 44px; }
+    #menu a:hover { background: rgb(27 27 27 / .12); }
+    #menu a[aria-current="page"] { background: var(--c-encre); color: var(--c-principal); }
+    .burger { display: none; width: 48px; height: 48px; border: 3px solid var(--c-encre); border-radius: 12px; background: var(--c-fond); cursor: pointer; padding: 0; }
+    .burger svg { width: 24px; height: 24px; }
+    .tel-court { display: none; }
+
+    /* Accueil */
+    .hero { position: relative; min-height: clamp(560px, 82vh, 720px); display: flex; align-items: flex-end; background: var(--c-encre); border-bottom: 4px solid var(--c-encre); }
+    .hero .ph { position: absolute; inset: 0; }
+    .hero .ph::after { left: auto; right: 14px; }
+    .hero .in { position: relative; z-index: 3; width: 100%; padding-block: 40px; }
+    .hero-carte { max-width: 560px; background: var(--c-principal); border: 4px solid var(--c-encre); border-radius: 20px; box-shadow: 8px 8px 0 var(--c-encre);
+      padding: clamp(22px, 3vw, 32px); display: grid; gap: 18px; }
+    .etiquette { display: inline-block; justify-self: start; background: var(--c-accent); color: #fff; font: 700 18px/1.2 var(--f-texte); padding: 6px 14px;
+      border: 3px solid var(--c-encre); border-radius: 10px; transform: rotate(-3deg); }
+
+    .auj { background: var(--c-encre); color: var(--c-fond); border-bottom: 4px solid var(--c-accent); }
+    .auj .in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 40px; align-items: center; padding-block: 34px; }
+    .auj-q { font-weight: 700; font-size: 18px; letter-spacing: .02em; }
+    .auj-lieu { font: clamp(30px, 5.4vw, 56px)/1.05 var(--f-titre); color: var(--c-principal); margin-top: 6px; }
+    .auj-h { font-size: 20px; font-weight: 600; margin-top: 8px; }
+    .auj-suite { font-size: 16px; margin-top: 12px; }
+    .auj-suite a { color: var(--c-principal); font-weight: 700; text-underline-offset: 4px; }
+
+    .titre-bloc { display: grid; gap: 12px; margin-bottom: 36px; }
+    .trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+    .vignette { position: relative; background: var(--c-papier); border: 4px solid var(--c-encre); border-radius: 20px; overflow: hidden; box-shadow: 6px 6px 0 var(--c-encre); display: grid; align-content: start; }
+    .vignette .ph { aspect-ratio: 4 / 3; border-bottom: 4px solid var(--c-encre); }
+    .vignette .corps { padding: 20px 22px 24px; display: grid; gap: 8px; }
+    .vignette h3 { font-size: 24px; }
+    .pastille { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; background: var(--c-principal); color: var(--c-encre);
+      border: 4px solid var(--c-encre); border-radius: 16px; padding: 6px 16px 8px; font: 34px/1.05 var(--f-titre); white-space: nowrap; transform: rotate(-3deg); box-shadow: 3px 3px 0 var(--c-encre); }
+    .pastille small { font: 700 15px/1.2 var(--f-texte); text-transform: uppercase; letter-spacing: .05em; }
+    .vignette .pastille { position: absolute; right: 12px; top: 12px; z-index: 2; transform: rotate(4deg); }
+    .lien { font-weight: 700; color: var(--c-encre); text-underline-offset: 5px; text-decoration-thickness: 3px; text-decoration-color: var(--c-accent); display: inline-flex; align-items: center; min-height: 44px; }
+
+    .groupes { background: var(--c-principal); border-block: 4px solid var(--c-encre); }
+    .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+    .txt { display: grid; gap: 18px; align-content: start; }
+    .points { list-style: none; padding: 0; display: grid; gap: 12px; }
+    .points li { display: flex; gap: 12px; font-weight: 600; }
+    .points li::before { content: ""; flex: none; width: 14px; height: 14px; margin-top: 7px; border-radius: 50%; background: var(--c-accent); border: 3px solid var(--c-encre); }
+    .ticket { background: var(--c-fond); border: 4px solid var(--c-encre); border-radius: 18px; padding: clamp(22px, 3vw, 32px); display: grid; gap: 16px; box-shadow: 6px 6px 0 var(--c-encre); }
+
+    .appel-final { background: var(--c-encre); color: var(--c-fond); text-align: center; }
+    .appel-final .txt { justify-items: center; }
+    .appel-final h2 { color: var(--c-principal); }
+    .numero { font: clamp(34px, 8vw, 58px)/1 var(--f-titre); color: var(--c-fond); text-decoration: none; }
+
+    /* La carte */
+    .entete-page { background: var(--c-principal); border-bottom: 4px solid var(--c-encre); }
+    .entete-page .in { padding-block: clamp(36px, 5vw, 60px); display: grid; gap: 14px; justify-items: start; }
+    .bloc-menu { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: center; }
+    .bloc-menu + .bloc-menu { margin-top: clamp(40px, 6vw, 72px); }
+    .bloc-menu.inverse > :first-child { order: 2; }
+    .menu { background: var(--c-papier); border: 4px solid var(--c-encre); border-radius: 20px; box-shadow: 6px 6px 0 var(--c-encre); overflow: hidden; }
+    .menu > h2 { background: var(--c-encre); color: var(--c-principal); padding: 14px 24px; font-size: 30px; }
+    .menu .lignes { list-style: none; padding: 0; }
+    .menu .lignes li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; border-top: 3px dashed rgb(27 27 27 / .35); }
+    .menu .lignes li:first-child { border-top: 0; }
+    .menu .nom { font-weight: 700; font-size: 20px; line-height: 1.25; }
+    .menu .nom small { display: block; font-weight: 400; font-size: 16px; color: var(--c-gris); margin-top: 2px; }
+    .menu .pied { padding: 0 24px 20px; font-weight: 600; }
+    .saveurs { display: flex; flex-wrap: wrap; gap: 8px; padding: 18px 24px 4px; list-style: none; }
+    .saveurs li { background: var(--c-fond); border: 3px solid var(--c-encre); border-radius: 999px; padding: 4px 16px; font-weight: 700; }
+    .menu .un-prix { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 18px 24px 22px; }
+    .bloc-menu .ph { aspect-ratio: 4 / 3; border: 4px solid var(--c-encre); border-radius: 20px; box-shadow: 6px 6px 0 var(--c-encre); }
+    .boissons { margin-top: clamp(40px, 6vw, 72px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; }
+    .piment { display: inline-block; background: var(--c-accent); color: #fff; border: 4px solid var(--c-encre); border-radius: 16px; padding: 12px 22px;
+      font: 700 24px/1.15 var(--f-texte); transform: rotate(-3deg); box-shadow: 4px 4px 0 var(--c-encre); }
+
+    /* Où nous trouver */
+    .semaine { list-style: none; padding: 0; background: var(--c-papier); border: 4px solid var(--c-encre); border-radius: 20px; box-shadow: 6px 6px 0 var(--c-encre); overflow: hidden; }
+    .semaine li { display: grid; grid-template-columns: 128px minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 14px 22px; border-top: 3px solid var(--c-encre); }
+    .semaine li:first-child { border-top: 0; }
+    .semaine .jour { font: 22px/1.1 var(--f-titre); }
+    .semaine .lieu { font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 12px; }
+    .semaine .heures { font-weight: 600; font-size: 18px; white-space: nowrap; }
+    .semaine li.repos { background: var(--c-creme-fonce); color: var(--c-gris); }
+    .semaine li[aria-current="date"] { background: var(--c-principal); }
+    .semaine li[aria-current="date"] .jour::after { content: "Aujourd\2019 hui"; display: inline-block; margin-left: 10px; vertical-align: 3px; background: var(--c-encre); color: var(--c-principal); font: 700 13px/1 var(--f-texte); padding: 5px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: .04em; }
+    .num { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--c-accent); color: #fff; border: 3px solid var(--c-encre); font: 700 18px/1 var(--f-texte); }
+    .plan-zone { display: grid; gap: 14px; }
+    .plan { width: 100%; height: auto; border: 4px solid var(--c-encre); border-radius: 20px; background: var(--c-principal); box-shadow: 6px 6px 0 var(--c-encre); }
+    .semaine-duo { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+    .legende { list-style: none; padding: 0; display: grid; gap: 8px; }
+    .legende li { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+    .contact-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+    form { background: var(--c-papier); border: 4px solid var(--c-encre); border-radius: 20px; box-shadow: 6px 6px 0 var(--c-encre); padding: clamp(20px, 3vw, 30px); display: grid; gap: 14px; }
+    .champs { display: grid; gap: 14px; }
+    .deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    label.champ { display: grid; gap: 6px; font-weight: 700; font-size: 16px; }
+    input[type=text], input[type=tel], input[type=date], input[type=number], textarea { width: 100%; padding: 10px 14px; border-radius: 12px; border: 3px solid var(--c-encre); background: #fff; font-size: 17px; }
+    textarea { min-height: 120px; resize: vertical; }
+
+    footer { background: var(--c-encre); color: rgb(255 246 227 / .85); font-size: 15px; border-top: 4px solid var(--c-principal); }
+    footer .in { padding-block: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+    @media (max-width: 900px) {
+      .burger { display: inline-grid; place-items: center; }
+      #menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; padding: 8px max(16px, 4vw) 16px; background: var(--c-principal); border-bottom: 4px solid var(--c-encre); }
+      #menu[data-ouvert] { display: flex; }
+      .duo, .trois, .bloc-menu, .contact-duo, .semaine-duo { grid-template-columns: minmax(0, 1fr); }
+      .bloc-menu.inverse > :first-child { order: 0; }
+      .boissons { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .tel-long { display: none; }
+      .tel-court { display: inline; }
+      .tete .btn { padding: 8px 14px; font-size: 18px; box-shadow: 3px 3px 0 var(--c-encre); }
+      .tete .in { gap: 8px; }
+      .marque { font-size: 17px; }
+      .marque svg { display: none; }
+      .hero { display: block; min-height: 0; }
+      .hero .ph { position: relative; aspect-ratio: 605 / 756; max-height: 440px; }
+      .hero .ph::after { left: 14px; right: auto; }
+      .hero .in { margin-top: -40px; padding-block: 0 40px; }
+      .hero-carte { box-shadow: 5px 5px 0 var(--c-encre); }
+      .auj .in { grid-template-columns: minmax(0, 1fr); }
+      .semaine li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 14px 18px; }
+      .menu .lignes li { flex-wrap: wrap; padding: 16px 18px; }
+      .menu .lignes li .nom { flex-basis: 100%; }
+      .menu > h2 { padding: 12px 18px; }
+      .deux { grid-template-columns: minmax(0, 1fr); }
+      .btn-gros { font-size: 20px; padding: 12px 22px; }
+    }
+    @media (max-width: 420px) { .marque { font-size: 15px; } .marque .art { display: none; } .tete .btn svg { display: none; } .tete .in { gap: 6px; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" data-demo-bar>
+    <div>
+      <a href="../../portfolio.html">&larr; Retour au portfolio</a>
+      <a href="../../projets/bouchon-volant.html">Voir l&rsquo;étude de cas&nbsp;&rarr;</a>
+    </div>
+  </div>
+
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="i-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-camion" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 24V9a2 2 0 0 1 2-2h18v17"/><path d="M23 13h8l6 6v5"/><path d="M3 24h5M16 24h8M32 24h5"/><circle cx="12" cy="25" r="3.4" fill="#F2C230"/><circle cx="31" cy="25" r="3.4" fill="#F2C230"/><path d="M8 11h11v6H8z"/></symbol>
+  </svg>
+
+  <header class="tete">
+    <div class="in">
+      <a class="marque" href="../bouchon-volant.html"><svg aria-hidden="true"><use href="#i-camion" /></svg><span><span class="art">Le </span>Bouchon Volant</span></a>
+      <nav id="menu" aria-label="Navigation principale">
+        <a href="../bouchon-volant.html">Accueil</a>
+        <a href="carte.html">La carte</a>
+        <a href="contact.html" aria-current="page">Où nous trouver</a>
+      </nav>
+      <a class="btn btn-rouge" href="tel:+262692000004" data-cta data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg><span class="tel-long">Appeler 0692 00 00 04</span><span class="tel-court">Appeler</span></a>
+      <button class="burger" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><svg aria-hidden="true"><use href="#i-menu" /></svg></button>
+    </div>
+  </header>
+
+  <main id="haut">
+    <section class="entete-page">
+      <div class="in">
+        <h1>Où nous trouver</h1>
+        <p class="lead">Le camion change de place chaque jour. Voici la semaine, du lundi au samedi, et le plan des arrêts.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="in contact-duo semaine-duo">
+        <div class="txt">
+          <h2>La semaine du camion</h2>
+          <ul class="semaine" data-capture-semaine>
+            <li data-jour="1"><span class="jour">Lundi</span><span class="lieu"><span class="num" aria-label="Arrêt 2">2</span>Front de mer de Saint-Paul</span><span class="heures">11&nbsp;h&nbsp;30 – 14&nbsp;h&nbsp;30</span></li>
+            <li data-jour="2"><span class="jour">Mardi</span><span class="lieu"><span class="num" aria-label="Arrêt 4">4</span>Plateau Caillou, place du quartier</span><span class="heures">11&nbsp;h&nbsp;30 – 14&nbsp;h</span></li>
+            <li data-jour="3"><span class="jour">Mercredi</span><span class="lieu"><span class="num" aria-label="Arrêt 5">5</span>La Saline-les-Hauts, centre du village</span><span class="heures">11&nbsp;h&nbsp;30 – 15&nbsp;h</span></li>
+            <li data-jour="4"><span class="jour">Jeudi</span><span class="lieu"><span class="num" aria-label="Arrêt 1">1</span>Cambaie, zone d&rsquo;activités</span><span class="heures">11&nbsp;h&nbsp;30 – 14&nbsp;h</span></li>
+            <li data-jour="5"><span class="jour">Vendredi</span><span class="lieu"><span class="num" aria-label="Arrêt 3">3</span>Parking du marché de Saint-Paul</span><span class="heures">6&nbsp;h&nbsp;30 – 13&nbsp;h</span></li>
+            <li data-jour="6"><span class="jour">Samedi</span><span class="lieu"><span class="num" aria-label="Arrêt 2">2</span>Front de mer de Saint-Paul</span><span class="heures">10&nbsp;h – 19&nbsp;h&nbsp;30</span></li>
+            <li class="repos" data-jour="0"><span class="jour">Dimanche</span><span class="lieu">Repos</span><span class="heures">Le camion revient lundi</span></li>
+          </ul>
+          <p class="petit muted">Les horaires peuvent bouger un peu : en cas de doute, un appel et Teddy vous répond.</p>
+        </div>
+        <div class="plan-zone">
+          <h2>Le plan</h2>
+          <svg class="plan" viewBox="0 0 600 460" role="img" aria-labelledby="plan-titre plan-desc">
+            <title id="plan-titre">Plan simplifié de Saint-Paul avec les cinq arrêts du camion</title>
+            <desc id="plan-desc">La mer est à gauche. Le front de mer et le parking du marché sont sur la côte, Cambaie au nord, Plateau Caillou à l&rsquo;est dans les terres et La Saline-les-Hauts au sud.</desc>
+            <rect width="600" height="460" fill="#F2C230"/>
+            <path d="M0 0H176C158 52 196 96 182 150C166 190 140 214 150 250C158 282 188 312 176 360C168 396 150 430 158 460H0Z" fill="#1B1B1B"/>
+            <path d="M176 0C158 52 196 96 182 150C166 190 140 214 150 250C158 282 188 312 176 360C168 396 150 430 158 460" fill="none" stroke="#FFF6E3" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+            <g fill="none" stroke="#FFF6E3" stroke-width="3" stroke-linecap="round" opacity=".85">
+              <path d="M26 70q10-9 20 0t20 0"/><path d="M60 150q10-9 20 0t20 0"/><path d="M22 250q10-9 20 0t20 0"/><path d="M58 330q10-9 20 0t20 0"/><path d="M28 410q10-9 20 0t20 0"/>
+            </g>
+            <text x="30" y="205" fill="#FFF6E3" font-family="Work Sans, sans-serif" font-weight="700" font-size="22">Océan</text>
+            <text x="30" y="230" fill="#FFF6E3" font-family="Work Sans, sans-serif" font-weight="700" font-size="22">Indien</text>
+            <!-- routes -->
+            <g fill="none" stroke="#1B1B1B" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M222 0C214 100 236 190 220 250C206 320 240 380 230 460" stroke-width="16"/>
+              <path d="M222 252C310 262 380 290 432 330" stroke-width="12"/>
+              <path d="M226 380C260 392 290 404 304 420" stroke-width="10"/>
+              <path d="M150 250H222" stroke-width="10"/>
+            </g>
+            <g fill="none" stroke="#FFF6E3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M222 0C214 100 236 190 220 250C206 320 240 380 230 460" stroke-width="9"/>
+              <path d="M222 252C310 262 380 290 432 330" stroke-width="6"/>
+              <path d="M226 380C260 392 290 404 304 420" stroke-width="5"/>
+              <path d="M150 250H222" stroke-width="4"/>
+            </g>
+            <text x="392" y="70" fill="#1B1B1B" font-family="Work Sans, sans-serif" font-weight="700" font-size="20">Saint-Paul</text>
+                        <g font-family="Work Sans, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#FFFFFF">
+              <circle cx="212" cy="104" r="20" fill="#D7372B" stroke="#1B1B1B" stroke-width="4"/><text x="212" y="113">1</text>
+              <circle cx="166" cy="228" r="20" fill="#D7372B" stroke="#1B1B1B" stroke-width="4"/><text x="166" y="237">2</text>
+              <circle cx="262" cy="232" r="20" fill="#D7372B" stroke="#1B1B1B" stroke-width="4"/><text x="262" y="241">3</text>
+              <circle cx="432" cy="330" r="20" fill="#D7372B" stroke="#1B1B1B" stroke-width="4"/><text x="432" y="339">4</text>
+              <circle cx="304" cy="420" r="20" fill="#D7372B" stroke="#1B1B1B" stroke-width="4"/><text x="304" y="429">5</text>
+            </g>
+            <g transform="translate(540 52)" fill="#1B1B1B" font-family="Work Sans, sans-serif" font-weight="700" text-anchor="middle">
+              <path d="M0-30L12 8L0 0L-12 8Z"/><text y="32" font-size="20">N</text>
+            </g>
+          </svg>
+          <ul class="legende">
+            <li><span class="num">1</span><span>Cambaie, zone d&rsquo;activités, <span class="muted">jeudi</span></span></li>
+            <li><span class="num">2</span><span>Front de mer de Saint-Paul, <span class="muted">lundi et samedi</span></span></li>
+            <li><span class="num">3</span><span>Parking du marché, <span class="muted">vendredi</span></span></li>
+            <li><span class="num">4</span><span>Plateau Caillou, <span class="muted">mardi</span></span></li>
+            <li><span class="num">5</span><span>La Saline-les-Hauts, <span class="muted">mercredi</span></span></li>
+            
+          </ul>
+          <p class="petit muted">Plan simplifié, pas à l&rsquo;échelle.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band groupes" id="groupe">
+      <div class="in contact-duo">
+        <div class="txt">
+          <h2>Une commande pour un groupe&nbsp;?</h2>
+          <p class="lead">Anniversaire, pique-nique, repas entre collègues : remplissez la demande, Teddy vous rappelle. Vous pouvez aussi l&rsquo;appeler ou lui écrire sur WhatsApp.</p>
+          <div class="actions">
+            <a class="btn btn-rouge btn-gros" href="tel:+262692000004" data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg>Appeler</a>
+            <a class="btn btn-creme" href="#" data-demo-whatsapp><svg aria-hidden="true"><use href="#i-wa" /></svg>WhatsApp</a>
+          </div>
+          <p class="petit">0692 00 00 04, tous les jours sauf le dimanche.</p>
+        </div>
+        <form>
+          <h3>Ma demande de groupe</h3>
+          <div class="champs">
+            <label class="champ">Votre nom<input id="b-nom" name="nom" type="text" autocomplete="name" required /></label>
+            <label class="champ">Votre téléphone<input id="b-tel" name="telephone" type="tel" autocomplete="tel" required /></label>
+            <div class="deux">
+              <label class="champ">Date souhaitée<input id="b-date" name="date" type="date" required /></label>
+              <label class="champ">Nombre de personnes<input id="b-nb" name="personnes" type="number" min="1" max="200" inputmode="numeric" required /></label>
+            </div>
+            <label class="champ">Votre message<textarea id="b-msg" name="message" placeholder="Lieu, heure, ce que vous aimeriez commander…" required></textarea></label>
+          </div>
+          <button class="btn btn-rouge btn-gros" type="submit">Envoyer ma demande</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="in">
+      <span>Le Bouchon Volant · Saint-Paul · 0692 00 00 04</span>
+      <span>© 2026 Le Bouchon Volant — Site démo, informations fictives</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var li = document.querySelector('.semaine [data-jour="' + new Date().getDay() + '"]');
+      if (li) li.setAttribute('aria-current', 'date');
+    })();
+  </script>
+  <script src="../../assets/js/demo-base.js" defer></script>
+</body>
+</html>
