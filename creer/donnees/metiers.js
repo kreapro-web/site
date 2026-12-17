@@ -11,9 +11,9 @@
     restaurant: {
       nom: "Restaurant", presentoir: "resto", libelleServices: "La carte",
       exemple: {
-        nom: "Ti Kaz Lontan",
+        nom: "Ti Kaz Banian",
         accroche: "Cuisine créole de saison, faite maison, sur la route de la mer",
-        intro: "Chez nous, on cuisine comme à la maison : cari du jour, rougail et poisson du marché. Les produits viennent des producteurs de l'Ouest, et la carte change avec les saisons. Venez en famille ou entre amis, la varangue vous attend.",
+        intro: "Je cuisine comme à la maison : cari du jour, rougail et poisson du marché. Les produits viennent des producteurs de l'Ouest, et la carte change avec les saisons. Venez en famille ou entre amis, la varangue vous attend.",
         prenom: "Nadia", commune: "Saint-Paul", telephone: "0262 00 00 21",
         horaires: [h("Mardi - Samedi", "11 h 30 - 14 h et 18 h 30 - 21 h 30"), h("Dimanche", "11 h 30 - 15 h"), h("Lundi", "Fermé")],
         prestations: [
@@ -34,7 +34,7 @@
           q("Peut-on emporter les plats ?", "Oui, tous les plats se prennent à emporter, à commander par téléphone."),
           q("Acceptez-vous les cartes ?", "Oui, cartes bancaires et espèces.")
         ],
-        apropos: "Je m'appelle Nadia. J'ai ouvert Ti Kaz Lontan après des années passées dans les cuisines de l'île. Je cuisine ce que ma grand-mère m'a appris, avec des produits que je vais chercher moi-même chaque matin. Ici, on prend le temps."
+        apropos: "Je m'appelle Nadia. J'ai ouvert Ti Kaz Banian après des années passées dans les cuisines de l'île. Je cuisine ce que ma grand-mère m'a appris, avec des produits que je vais chercher moi-même chaque matin. Ici, on prend le temps."
       },
       photos: { accueil: "resto-hero", autres: ["resto-ambiance", "resto-plat-cari", "resto-plat-poisson", "resto-plat-rougail"] }
     },
@@ -106,7 +106,7 @@
       exemple: {
         nom: "Case Lontan Traiteur",
         accroche: "Cari, rougail et samoussas pour vos repas de famille et vos fêtes",
-        intro: "Je prépare chaque jour des plats créoles à emporter ou à livrer : caris, rougails, bouchons, samoussas. Pour un anniversaire, un mariage ou un repas d'entreprise, je compose avec vous un menu à votre goût, de dix à deux cents personnes.",
+        intro: "Je prépare chaque jour des plats créoles à emporter ou à livrer : caris, rougails, bouchons, samoussas. Pour un anniversaire, un mariage ou un repas d'entreprise, je compose avec vous un menu à votre goût, à partir de dix personnes.",
         prenom: "Marie-Line", commune: "Saint-Pierre", telephone: "0692 00 00 54",
         horaires: [h("Lundi - Samedi", "7 h - 18 h"), h("Dimanche", "Sur commande")],
         prestations: [
@@ -114,21 +114,21 @@
           p("Rougail saucisses (la part)", "Riz et brèdes", "8 €"),
           p("Samoussas (la douzaine)", "Poulet, fromage ou légumes", "10 €"),
           p("Bouchons (les 12)", "Vapeur, avec sauce soja et piment", "9 €"),
-          p("Menu fête (par personne)", "Entrée, plat, dessert : à partir de 18 personnes", "à partir de 22 €")
+          p("Menu fête (par personne)", "Entrée, plat, dessert : à partir de 10 personnes", "dès 22 €")
         ],
         actus: [
           a("Menus de fin d'année", "Décembre", "Les commandes sont ouvertes pour Noël et le nouvel an : réservez avant le 15."),
           a("Le camion sur le marché", "Novembre", "Je vous retrouve le samedi matin sur le marché, de 7 h à 12 h.")
         ],
         faq: [
-          q("Livrez-vous à domicile ?", "Oui, dans un rayon de 20 km, à partir de dix parts."),
+          q("Livrez-vous à domicile ?", "Oui, dans un rayon de 20 km, à partir de dix personnes."),
           q("Combien de temps à l'avance commander ?", "48 heures pour un repas, une semaine pour une fête."),
           q("Faites-vous des plats sans porc ?", "Oui, dites-le-moi à la commande, je prépare autrement."),
           q("Peut-on goûter avant de choisir ?", "Oui, passez au laboratoire, je vous fais goûter les plats.")
         ],
         apropos: "Je m'appelle Marie-Line. Depuis dix ans, je cuisine pour les fêtes et les repas de famille. Mon camion sillonne le Sud, et mon laboratoire est à Saint-Pierre. Chaque plat est fait le jour même."
       },
-      photos: { accueil: "traiteur-hero", autres: ["traiteur-plat-cari", "traiteur-plat-rougail", "traiteur-plat-samoussas", "traiteur-ambiance", "traiteur-marche", "bouchon-volant-samoussas"] }
+      photos: { accueil: "traiteur-hero", autres: ["traiteur-plat-cari", "traiteur-ambiance", "traiteur-marche", "bouchon-volant-samoussas", "bouchon-volant-bouchons"] }
     },
 
     gite: {
@@ -188,13 +188,13 @@
         ],
         apropos: "Je suis Éric. Je loue mes logements moi-même, sans intermédiaire, pour que vous ayez un contact direct. Je connais bien le coin : plages, restaurants et bons plans, je vous les partage avec plaisir."
       },
-      photos: { accueil: "quatre-benitiers-accueil", autres: ["quatre-benitiers-residence", "quatre-benitiers-studio-corail", "quatre-benitiers-terrasse", "villa-hero", "villa-chambre-1", "villa-exterieur"] }
+      photos: { accueil: "quatre-benitiers-accueil", autres: ["quatre-benitiers-residence", "quatre-benitiers-studio-corail", "quatre-benitiers-terrasse", "villa-hero", "villa-chambre-1", "villa-chambre-2"] }
     },
 
     commerce: {
       nom: "Commerce", presentoir: "commerce", libelleServices: "Les produits",
       exemple: {
-        nom: "Épicerie Pei Bio",
+        nom: "Épicerie Péi Bio",
         accroche: "Les produits des producteurs de l'île, en direct et sans détour",
         intro: "Une petite épicerie où je rassemble ce que cultivent et fabriquent les producteurs réunionnais : confitures, miel, épices, huiles et fruits de saison. Je connais chacun d'eux, et je vous dis d'où vient ce que vous achetez.",
         prenom: "Corinne", commune: "Saint-Denis", telephone: "0262 00 00 87",
@@ -219,7 +219,7 @@
         ],
         apropos: "Je m'appelle Corinne. J'ai ouvert cette épicerie pour faire connaître ceux qui travaillent la terre ici. Je goûte tout avant de le mettre en rayon, et j'aime raconter l'histoire des produits."
       },
-      photos: { accueil: "epicerie-hero", autres: ["epicerie-interieur", "epicerie-bocaux", "epicerie-miel", "epicerie-confiture-letchi", "epicerie-producteurs"] }
+      photos: { accueil: "epicerie-hero", autres: ["epicerie-interieur", "epicerie-bocaux", "epicerie-miel", "epicerie-confiture-letchi"] }
     },
 
     coiffure: {
@@ -250,7 +250,7 @@
         ],
         apropos: "Je suis Laetitia, coiffeuse depuis dix-sept ans. J'ai ouvert mon salon pour travailler à mon rythme, avec des produits que j'aime et des clientes que je suis depuis des années. On se sent bien ici, je veille à cela."
       },
-      photos: { accueil: "coiffure-hero", autres: ["coiffure-ambiance", "coiffure-coupe", "coiffure-coloration", "coiffure-produits", "coiffure-decoration"] }
+      photos: { accueil: "coiffure-hero", autres: ["coiffure-ambiance", "coiffure-coupe", "coiffure-coloration"] }
     },
 
     artisan: {
@@ -269,7 +269,7 @@
           p("Débouchage", "Canalisations, siphons et colonnes", "dès 80 €")
         ],
         actus: [
-          a("Remplacer son chauffe-eau avant l'été", "Décembre", "Je propose un contrôle gratuit pour savoir s'il tiendra la saison chaude."),
+          a("Remplacer son chauffe-eau avant les grosses chaleurs", "Décembre", "Je propose un contrôle gratuit pour savoir s'il tiendra les grosses chaleurs."),
           a("Un chantier de salle de bain terminé", "Novembre", "Vasque, douche et robinetterie neuves en trois jours, à Saint-Pierre.")
         ],
         faq: [

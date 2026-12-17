@@ -1,6 +1,7 @@
 /* Bibliothèque de photos du créateur : les images de assets/img/demos/, sans aucun visage.
-   Exclues : conseil-avis-1 et conseil-avis-2 (portraits), plombier-portrait, plombier-service-3,
-   coiffure-equipe et coiffure-detente (personnes reconnaissables). */
+   Exclues (visages reconnaissables) : conseil-avis-1, conseil-avis-2, plombier-portrait, plombier-service-3,
+   coiffure-equipe, coiffure-detente, coiffure-produits, coiffure-decoration, epicerie-producteurs,
+   traiteur-plat-rougail, traiteur-plat-samoussas. */
 (function () {
   'use strict';
 
@@ -12,9 +13,7 @@
     "coiffure-ambiance": { fichier: 'assets/img/demos/coiffure-ambiance.webp', mobile: false, alt: "L'intérieur lumineux d'un salon de coiffure, avec ses fauteuils et ses plantes", metiers: ["coiffure"] },
     "coiffure-coloration": { fichier: 'assets/img/demos/coiffure-coloration.webp', mobile: false, alt: "Des pots de soins et de colorations sur une étagère de salon, avec des fleurs", metiers: ["coiffure"] },
     "coiffure-coupe": { fichier: 'assets/img/demos/coiffure-coupe.webp', mobile: false, alt: "Le salon de coiffure vu depuis l'entrée, miroirs arrondis et fauteuils en rotin", metiers: ["coiffure"] },
-    "coiffure-decoration": { fichier: 'assets/img/demos/coiffure-decoration.webp', mobile: false, alt: "Un détail de la décoration du salon : plantes, objets en bois et lumière chaude", metiers: ["coiffure"] },
     "coiffure-hero": { fichier: 'assets/img/demos/coiffure-hero.webp', mobile: false, alt: "La façade d'un salon de coiffure, vue de la rue", metiers: ["coiffure"] },
-    "coiffure-produits": { fichier: 'assets/img/demos/coiffure-produits.webp', mobile: false, alt: "Des produits capillaires alignés sur une étagère en bois", metiers: ["coiffure"] },
     "conseil-methode": { fichier: 'assets/img/demos/conseil-methode.webp', mobile: false, alt: "Un tableau blanc couvert de notes et de schémas lors d'une séance de travail", metiers: ["conseil"] },
     "epicerie-bocaux": { fichier: 'assets/img/demos/epicerie-bocaux.webp', mobile: false, alt: "Des bocaux d'épices alignés sur une étagère", metiers: ["commerce"] },
     "epicerie-confiture-letchi": { fichier: 'assets/img/demos/epicerie-confiture-letchi.webp', mobile: false, alt: "Un pot de confiture de letchi", metiers: ["commerce"] },
@@ -23,7 +22,6 @@
     "epicerie-huile-coco": { fichier: 'assets/img/demos/epicerie-huile-coco.webp', mobile: false, alt: "Un flacon d'huile de coco", metiers: ["commerce"] },
     "epicerie-interieur": { fichier: 'assets/img/demos/epicerie-interieur.webp', mobile: false, alt: "L'intérieur d'une boutique d'épicerie, rayons de produits locaux", metiers: ["commerce"] },
     "epicerie-miel": { fichier: 'assets/img/demos/epicerie-miel.webp', mobile: false, alt: "Des pots de miel bio", metiers: ["commerce"] },
-    "epicerie-producteurs": { fichier: 'assets/img/demos/epicerie-producteurs.webp', mobile: false, alt: "Des produits de producteurs locaux disposés sur une table", metiers: ["commerce"] },
     "four-des-hauts-accueil": { fichier: 'assets/img/demos/four-des-hauts-accueil.webp', mobile: true, alt: "La bouche d'un four à bois en pierres de basalte, avec une pizza qui cuit dans les flammes", metiers: ["pizzeria"] },
     "four-des-hauts-pate": { fichier: 'assets/img/demos/four-des-hauts-pate.webp', mobile: false, alt: "Des pâtons de pâte à pizza qui lèvent dans un bac en bois fariné", metiers: ["pizzeria"] },
     "four-des-hauts-pizza": { fichier: 'assets/img/demos/four-des-hauts-pizza.webp', mobile: false, alt: "Une pizza tomate, mozzarella et basilic sur une pelle en bois, devant le four", metiers: ["pizzeria"] },
@@ -84,8 +82,6 @@
     "traiteur-hero": { fichier: 'assets/img/demos/traiteur-hero.webp', mobile: false, alt: "Des samoussas dorés et leur sauce, sur une feuille de bananier", metiers: ["traiteur"] },
     "traiteur-marche": { fichier: 'assets/img/demos/traiteur-marche.webp', mobile: false, alt: "Un gâteau, des fruits tropicaux et des fleurs sur une table de cuisine créole", metiers: ["traiteur"] },
     "traiteur-plat-cari": { fichier: 'assets/img/demos/traiteur-plat-cari.webp', mobile: false, alt: "Un cari de poulet servi dans un plat", metiers: ["traiteur"] },
-    "traiteur-plat-rougail": { fichier: 'assets/img/demos/traiteur-plat-rougail.webp', mobile: false, alt: "Un rougail saucisse servi dans un plat", metiers: ["traiteur"] },
-    "traiteur-plat-samoussas": { fichier: 'assets/img/demos/traiteur-plat-samoussas.webp', mobile: false, alt: "Des samoussas dorés et leur sauce, sur une feuille de bananier", metiers: ["traiteur"] },
     "villa-ambiance": { fichier: 'assets/img/demos/villa-ambiance.webp', mobile: false, alt: "Une grande villa entourée de jardins, vue du ciel au coucher du soleil", metiers: ["location"] },
     "villa-chambre-1": { fichier: 'assets/img/demos/villa-chambre-1.webp', mobile: false, alt: "Une chambre avec un lit à baldaquin ouvert sur une terrasse et la piscine", metiers: ["location"] },
     "villa-chambre-2": { fichier: 'assets/img/demos/villa-chambre-2.webp', mobile: false, alt: "Une chambre à baldaquin avec une baignoire ronde face au jardin tropical", metiers: ["location"] },
