@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Four des Hauts — Pizzeria au feu de bois, Le Tampon</title>
+  <meta name="description" content="Pizzeria au feu de bois dans les Hauts du Tampon, sur la route de la Plaine des Cafres. Pizzas sur place ou à emporter. Site démo, toutes les informations sur cette page sont fictives." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://kreapro.re/demos/four-des-hauts.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kreapro.re/demos/four-des-hauts.html" />
+  <meta property="og:title" content="Le Four des Hauts — Pizzas au feu de bois, Le Tampon" />
+  <meta property="og:description" content="Des pizzas au feu de bois dans les Hauts du Tampon, sur place ou à emporter. Site démo, informations fictives." />
+  <meta property="og:image" content="https://kreapro.re/assets/img/og/four-des-hauts.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+  <meta name="theme-color" content="#B5532F" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/demo-base.css" />
+  <style>
+    :root {
+      --c-fond: #F6EEDD; --c-encre: #2E2B29; --c-principal: #B5532F; --c-accent: #3F6B3A;
+      --c-papier2: #EDE0C6; --c-braise: #E8A27F;
+      --f-titre: "DM Serif Display", Georgia, serif; --f-texte: "Karla", system-ui, sans-serif;
+    }
+    body { background-image: radial-gradient(rgb(46 43 41 / .045) 1px, transparent 1.3px), radial-gradient(rgb(181 83 47 / .04) 1px, transparent 1.3px); background-size: 17px 17px, 29px 29px; background-position: 0 0, 9px 11px; }
+    .in { max-width: 1180px; margin: 0 auto; padding: 0 max(16px, 4vw); }
+    .band { padding-block: clamp(56px, 8vw, 104px); }
+    h2 { font-size: clamp(32px, 4vw, 46px); }
+    h3 { font-size: 24px; }
+    .lead { font-size: 19px; max-width: 34em; }
+    .muted { opacity: .8; }
+    .txt { display: grid; gap: 18px; align-content: start; }
+
+    /* Boutons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 24px; border-radius: 999px; border: 0;
+      font-weight: 700; font-size: 18px; text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+    .btn-terre { background: var(--c-principal); color: var(--c-fond); }
+    .btn-basilic { background: var(--c-accent); color: var(--c-fond); }
+    .btn-creme { background: var(--c-fond); color: var(--c-encre); }
+    .btn-ligne { background: transparent; color: var(--c-fond); box-shadow: inset 0 0 0 2px rgb(246 238 221 / .7); }
+    .btn-ligne-sombre { background: transparent; color: var(--c-encre); box-shadow: inset 0 0 0 2px var(--c-encre); }
+    .btn:hover { filter: brightness(1.08); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* En-tête */
+    .tete { position: sticky; top: var(--barre); z-index: 50; background: rgb(246 238 221 / .95); backdrop-filter: blur(8px); border-bottom: 1px solid rgb(46 43 41 / .12); }
+    .tete .in { height: 72px; display: flex; align-items: center; gap: 16px; }
+    .marque { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font: 24px/1 var(--f-titre); text-decoration: none; color: var(--c-principal); margin-right: auto; }
+    .marque svg { width: 32px; height: 32px; }
+    #menu { display: flex; gap: 4px; }
+    #menu a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; text-decoration: none; font-weight: 700; border-radius: 8px; }
+    #menu a:hover { background: var(--c-papier2); }
+    #menu a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--c-principal); border-radius: 8px 8px 0 0; }
+    .burger { display: none; flex: none; width: 44px; border: 0; border-radius: 10px; background: var(--c-papier2); cursor: pointer; }
+    .burger svg { width: 22px; height: 22px; }
+    .tel-court { display: none; }
+
+    /* Séparateurs en tuiles */
+    .tuiles { height: 22px; background-repeat: repeat-x; background-size: 40px 22px; }
+    .tuiles-terre { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='22' viewBox='0 0 40 22'%3E%3Cpath d='M0 0h40v6c0 10-9 16-20 16S0 16 0 6z' fill='%23B5532F'/%3E%3C/svg%3E"); }
+    .tuiles-basalte { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='22' viewBox='0 0 40 22'%3E%3Cpath d='M0 0h40v6c0 10-9 16-20 16S0 16 0 6z' fill='%232E2B29'/%3E%3C/svg%3E"); }
+    .arche { display: block; width: 74px; height: 40px; color: var(--c-principal); }
+
+    /* Titre de page */
+    .entete-page { padding-block: clamp(44px, 6vw, 80px) 12px; }
+    .entete-page h1 { font-size: clamp(38px, 5.4vw, 60px); }
+
+    /* Accueil */
+    .hero { position: relative; min-height: clamp(540px, 82vh, 780px); display: flex; align-items: center; color: var(--c-fond); background: var(--c-encre); }
+    .hero .ph { position: absolute; inset: 0; }
+    .hero .ph::after { left: auto; right: 14px; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(90deg, rgb(46 43 41 / .9) 0%, rgb(46 43 41 / .64) 40%, rgb(46 43 41 / 0) 74%); }
+    .hero .in { position: relative; z-index: 3; width: 100%; }
+    .hero-txt { max-width: 580px; display: grid; gap: 22px; padding-block: 64px; }
+    .lieu { font-weight: 700; font-size: 16px; color: var(--c-braise); letter-spacing: .02em; }
+    .hero h1 { font-size: clamp(38px, 5.4vw, 62px); }
+    .hero .lead { color: rgb(246 238 221 / .92); }
+
+    /* Horaires du jour */
+    .ce-soir { background: var(--c-encre); color: var(--c-fond); }
+    .ce-soir .in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 28px; align-items: center; padding-block: 26px; }
+    .etat { display: inline-flex; align-items: center; gap: 12px; font: 28px/1.1 var(--f-titre); }
+    .etat::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: #9A938B; flex: none; }
+    .etat[data-etat="ouvert"]::before { background: #8CCB7E; box-shadow: 0 0 0 5px rgb(140 203 126 / .25); }
+    .etat[data-etat="ferme"]::before { background: var(--c-braise); }
+    .ce-soir p { font-size: 18px; }
+    .ce-soir a.lien { color: var(--c-braise); font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; }
+
+    /* Pizzas phares */
+    .titre-centre { display: grid; gap: 14px; justify-items: center; text-align: center; margin-bottom: 40px; }
+    .phares-bloc { max-width: 900px; margin: 0 auto; padding: 24px 0; }
+    .phares { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .phare { background: #FBF6EA; border: 2px solid var(--c-encre); border-radius: 120px 120px 18px 18px; padding: 56px 26px 28px; display: grid; gap: 10px; align-content: start; text-align: center; }
+    .phare h3 { color: var(--c-principal); font-size: 28px; }
+    .phare .prix { margin-top: 6px; }
+    .prix { font: 30px/1.1 var(--f-titre); color: var(--c-encre); white-space: nowrap; }
+    .phares-pied { margin-top: 36px; display: flex; justify-content: center; }
+
+    /* Sections texte + photo */
+    .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+    .duo .ph { aspect-ratio: 4 / 3; border-radius: 160px 160px 18px 18px; border: 3px solid var(--c-encre); }
+    .duo.inverse .ph { order: 2; }
+    .points { list-style: none; padding: 0; display: grid; gap: 10px; }
+    .points li { display: flex; gap: 12px; }
+    .points li::before { content: ""; flex: none; width: 12px; height: 8px; margin-top: 11px; border-radius: 0 0 8px 8px; background: var(--c-principal); }
+    .pate { background: var(--c-papier2); }
+    .chiffre-48 { display: inline-flex; align-items: baseline; gap: 10px; font: 22px/1 var(--f-titre); color: var(--c-accent); }
+    .chiffre-48 b { font: 72px/1 var(--f-titre); font-weight: 400; color: var(--c-principal); }
+
+    /* Bandeau final */
+    .final { background: var(--c-encre); color: var(--c-fond); text-align: center; }
+    .final .in { display: grid; gap: 22px; justify-items: center; }
+    .final .actions { justify-content: center; }
+    .final .lead { color: rgb(246 238 221 / .9); }
+    .numero { font: clamp(36px, 7vw, 56px)/1 var(--f-titre); color: var(--c-braise); text-decoration: none; white-space: nowrap; }
+
+    /* Carte, façon menu de bistrot */
+    .menu { background: #FBF6EA; border: 2px solid var(--c-encre); border-radius: 18px; padding: clamp(22px, 4vw, 44px); box-shadow: 8px 8px 0 var(--c-principal); }
+    .menu-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); }
+    .rubrique { display: grid; gap: 4px; align-content: start; }
+    .rubrique + .rubrique { margin-top: 30px; }
+    .rubrique h2 { font-size: clamp(28px, 3.4vw, 36px); color: var(--c-principal); display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+    .rubrique h2::after { content: ""; flex: 1; height: 2px; background: var(--c-encre); opacity: .25; }
+    .rubrique .sous { font-size: 16px; opacity: .8; margin-bottom: 6px; }
+    .liste { list-style: none; padding: 0; }
+    .ligne { display: flex; align-items: baseline; gap: 12px; padding-block: 9px; }
+    .ligne .nom { display: grid; gap: 2px; }
+    .ligne .nom b { font: 22px/1.2 var(--f-titre); font-weight: 400; }
+    .ligne .nom span { font-size: 16px; opacity: .85; }
+    .ligne .points-fil { flex: 1; min-width: 20px; border-bottom: 2px dotted rgb(46 43 41 / .35); transform: translateY(-5px); }
+    .ligne .prix { font-size: 26px; }
+    .mention-enfant { margin-top: 32px; display: flex; align-items: center; gap: 14px; padding: 16px 22px; border-radius: 14px; background: var(--c-accent); color: var(--c-fond); font-weight: 700; font-size: 18px; }
+    .mention-enfant svg { width: 30px; height: 30px; flex: none; }
+    .carte-photo { margin-top: 40px; aspect-ratio: 16 / 9; border-radius: 18px; border: 3px solid var(--c-encre); }
+    .carte-photo img { object-position: center 55%; }
+
+    /* Contact */
+    .horaires { list-style: none; display: grid; gap: 0; background: #FBF6EA; border: 2px solid var(--c-encre); border-radius: 18px; padding: 10px 24px; }
+    .horaires li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px dotted rgb(46 43 41 / .35); }
+    .horaires li:last-child { border-bottom: 0; }
+    .horaires b { font: 21px/1.3 var(--f-titre); font-weight: 400; }
+    .horaires span { text-align: right; }
+    .horaires .ferme { opacity: .75; }
+    .horaires li[data-aujourdhui] { background: var(--c-papier2); margin-inline: -24px; padding-inline: 24px; }
+    .plan { width: 100%; height: auto; border-radius: 18px; border: 3px solid var(--c-encre); background: #EFE4CB; }
+    .sombre { background: var(--c-encre); color: var(--c-fond); }
+    .sombre .lead { color: rgb(246 238 221 / .9); }
+    .sombre .duo { align-items: start; }
+    form { background: var(--c-fond); color: var(--c-encre); border-radius: 18px; padding: clamp(20px, 3vw, 30px); display: grid; gap: 14px; }
+    .champs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    label { display: grid; gap: 6px; font-weight: 700; font-size: 15px; }
+    input, textarea { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid rgb(46 43 41 / .3); background: #fff; font-size: 16px; }
+    textarea { min-height: 110px; resize: vertical; }
+    .complet { grid-column: 1 / -1; }
+
+    footer { background: #1E1C1B; color: rgb(246 238 221 / .78); font-size: 15px; }
+    footer .in { padding-block: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+    @media (max-width: 900px) {
+      .burger { display: inline-grid; place-items: center; }
+      #menu { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; padding: 8px max(16px, 4vw) 16px; background: var(--c-fond); border-bottom: 1px solid rgb(46 43 41 / .12); }
+      #menu[data-ouvert] { display: flex; }
+      .duo, .menu-grille { grid-template-columns: minmax(0, 1fr); }
+      .duo.inverse .ph { order: 0; }
+      .phares { grid-template-columns: minmax(0, 1fr); max-width: 460px; margin-inline: auto; }
+      .ce-soir .in { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .tel-long { display: none; }
+      .tel-court { display: inline; }
+      .tete .btn { padding: 10px 16px; }
+      .hero { display: block; min-height: 0; }
+      .hero::before { display: none; }
+      .hero .ph { position: relative; aspect-ratio: 4 / 3; }
+      .hero .ph::after { left: 14px; right: auto; }
+      .hero-txt { padding-block: 32px 44px; }
+      .champs { grid-template-columns: minmax(0, 1fr); }
+      .marque { font-size: 21px; }
+      .tete .in { gap: 10px; }
+      .menu { box-shadow: 5px 5px 0 var(--c-principal); }
+      .ligne { display: grid; gap: 2px; }
+      .ligne .points-fil { display: none; }
+      .ligne .prix { font-size: 22px; }
+      .carte-photo { aspect-ratio: 4 / 3; }
+      .duo .ph { border-radius: 110px 110px 14px 14px; }
+      .horaires { padding-inline: 16px; }
+      .horaires li { display: grid; gap: 2px; }
+      .horaires span { text-align: left; }
+      .horaires li[data-aujourdhui] { margin-inline: -16px; padding-inline: 16px; }
+    }
+    @media (max-width: 420px) { .marque svg { display: none; } .marque { font-size: 18px; } .tete .btn { padding: 10px 14px; font-size: 17px; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" data-demo-bar>
+    <div>
+      <a href="../portfolio.html">&larr; Retour au portfolio</a>
+      <a href="../projets/four-des-hauts.html">Voir l&rsquo;étude de cas&nbsp;&rarr;</a>
+    </div>
+  </div>
+
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="i-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-four" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 28V17C3 9 8.5 4 16 4s13 5 13 13v11"/><path d="M2 28h28"/><path d="M10 28v-7c0-3.5 2.6-6 6-6s6 2.5 6 6v7"/><path d="M16 26c-1.6-1-1.6-3 0-4.6 1.6 1.6 1.6 3.6 0 4.6z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></symbol>
+    <symbol id="i-enfant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></symbol>
+  </svg>
+
+  <header class="tete">
+    <div class="in">
+      <a class="marque" href="four-des-hauts.html"><svg aria-hidden="true"><use href="#i-four" /></svg>Le Four des Hauts</a>
+      <nav id="menu" aria-label="Navigation principale">
+        <a href="four-des-hauts.html" aria-current="page">Accueil</a>
+        <a href="four-des-hauts/carte.html">La carte</a>
+        <a href="four-des-hauts/contact.html">Contact</a>
+      </nav>
+      <a class="btn btn-terre" href="tel:+262262000005" data-cta data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg><span class="tel-long">Appeler pour commander</span><span class="tel-court">Appeler</span></a>
+      <button class="burger" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><svg aria-hidden="true"><use href="#i-menu" /></svg></button>
+    </div>
+  </header>
+
+  <main id="haut">
+    <section class="hero">
+      <div class="ph" data-fichier="four-des-hauts-accueil.webp">
+        <picture>
+          <source media="(max-width: 700px)" srcset="../assets/img/demos/four-des-hauts-accueil-mobile.webp" />
+          <img src="../assets/img/demos/four-des-hauts-accueil.webp" alt="La bouche du four à bois, bâti en pierres de basalte et en briques, avec une pizza qui cuit dans les flammes et des bûches empilées à côté" width="1344" height="756" fetchpriority="high" />
+        </picture>
+      </div>
+      <div class="in">
+        <div class="hero-txt">
+          <p class="lieu">Les Hauts du Tampon · route de la Plaine des Cafres</p>
+          <h1>Des pizzas au feu de bois, dans la fraîcheur des Hauts.</h1>
+          <p class="lead">Fabrice étale ses pâtes à la main et les enfourne dans un four de basalte. Sur place près du poêle, ou à emporter.</p>
+          <div class="actions">
+            <a class="btn btn-terre" href="tel:+262262000005" data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg>Appeler pour commander</a>
+            <a class="btn btn-ligne" href="four-des-hauts/carte.html">Voir la carte</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ce-soir" aria-label="Horaires du jour" data-horaires-jour>
+      <div class="in">
+        <p class="etat" data-etat role="status">Horaires du jour</p>
+        <p data-detail>Du mercredi au dimanche, de 18&nbsp;h à 21&nbsp;h&nbsp;30. Le vendredi, le samedi et le dimanche, aussi le midi, de 11&nbsp;h&nbsp;30 à 13&nbsp;h&nbsp;30.</p>
+        <a class="lien" href="four-des-hauts/contact.html">Tous les horaires</a>
+      </div>
+    </section>
+
+    <div class="tuiles tuiles-basalte" aria-hidden="true"></div>
+
+    <section class="band" id="phares">
+      <div class="in">
+       <div class="phares-bloc" data-capture="detail">
+        <div class="titre-centre">
+          <svg class="arche" viewBox="0 0 74 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 38V22C5 10 19 3 37 3s32 7 32 19v16"/><path d="M17 38V24c0-7 8-12 20-12s20 5 20 12v14"/><path d="M29 38V27c0-4 3-7 8-7s8 3 8 7v11"/></svg>
+          <h2>Trois pizzas pour commencer</h2>
+          <p class="lead">Celles que Fabrice enfourne le plus souvent, avec leur prix.</p>
+        </div>
+        <div class="phares">
+          <article class="phare"><h3>La Plaine des Cafres</h3><p>Tomate, mozzarella, saucisse fumée, oignon, piment doux</p><p class="prix">14&nbsp;€</p></article>
+          <article class="phare"><h3>La Piton</h3><p>Crème, lardons fumés, pomme de terre, fromage</p><p class="prix">13&nbsp;€</p></article>
+          <article class="phare"><h3>La Grand Bassin</h3><p>Tomate, chouchou, ail, fromage, herbes</p><p class="prix">12&nbsp;€</p></article>
+        </div>
+        <div class="phares-pied"><a class="btn btn-basilic" href="four-des-hauts/carte.html">Voir toute la carte</a></div>
+       </div>
+      </div>
+    </section>
+
+    <section class="band pate" id="pate">
+      <div class="in duo">
+        <div class="ph" data-fichier="four-des-hauts-pate.webp">
+          <img src="../assets/img/demos/four-des-hauts-pate.webp" alt="Des pâtons de pâte à pizza qui lèvent dans un bac en bois fariné, à côté d’un sac de farine et d’une raclette" width="1152" height="864" loading="lazy" />
+        </div>
+        <div class="txt">
+          <p class="chiffre-48"><b>48&nbsp;h</b> de repos</p>
+          <h2>Une pâte qui prend son temps</h2>
+          <p class="lead">Farine, eau, sel et un peu de levain. Fabrice pétrit le lundi et le mardi, quand le four est éteint, puis la pâte repose deux jours au frais avant d&rsquo;être étalée.</p>
+          <ul class="points">
+            <li>Une pâte légère, qui gonfle et se tache de noir dans le four</li>
+            <li>Des pizzas faites à la commande, jamais réchauffées</li>
+            <li>Du bois sec, coupé dans les Hauts</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="salle">
+      <div class="in duo inverse">
+        <div class="ph" data-fichier="four-des-hauts-salle.webp">
+          <img src="../assets/img/demos/four-des-hauts-salle.webp" alt="La salle : des tables en bois, un sol en carreaux de terre cuite, un poêle noir et de grandes fenêtres sur les prairies dans la brume" width="1152" height="864" loading="lazy" />
+        </div>
+        <div class="txt">
+          <h2>La salle, ses murs de pierre et son poêle</h2>
+          <p class="lead">Dans les Hauts, le soir est frais. On s&rsquo;installe dans une salle aux murs de basalte, avec un poêle qui ronfle et la brume derrière les vitres.</p>
+          <ul class="points">
+            <li>Une trentaine de places, des tables en bois</li>
+            <li>Les pizzas sortent du four à quelques pas de votre table</li>
+            <li>À emporter : appelez, elle est prête en 20&nbsp;minutes</li>
+          </ul>
+          <div class="actions"><a class="btn btn-ligne-sombre" href="four-des-hauts/contact.html">Venir nous voir</a></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tuiles tuiles-terre" aria-hidden="true"></div>
+    <section class="band final">
+      <div class="in">
+        <h2>Une pizza pour ce soir ?</h2>
+        <p class="lead">Appelez, Fabrice prend votre commande et lance le four.</p>
+        <a class="numero" href="tel:+262262000005" data-demo-call>0262 00 00 05</a>
+        <div class="actions"><a class="btn btn-terre" href="tel:+262262000005" data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg>Appeler pour commander</a><a class="btn btn-ligne" href="four-des-hauts/carte.html">Voir la carte</a></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+      var MIDI = [11 * 60 + 30, 13 * 60 + 30], SOIR = [18 * 60, 21 * 60 + 30];
+      var PLAGES = { 0: [MIDI, SOIR], 1: [], 2: [], 3: [SOIR], 4: [SOIR], 5: [MIDI, SOIR], 6: [MIDI, SOIR] };
+      function h(m) { var hh = Math.floor(m / 60), mm = m % 60; return hh + '\u00a0h' + (mm ? '\u00a0' + (mm < 10 ? '0' : '') + mm : ''); }
+      function liste(pl) { return pl.map(function (p) { return 'de ' + h(p[0]) + ' à ' + h(p[1]); }).join(' et '); }
+      var el = document.querySelector('[data-horaires-jour]');
+      if (!el) return;
+      var maintenant = new Date(), jour = maintenant.getDay(), min = maintenant.getHours() * 60 + maintenant.getMinutes();
+      var plages = PLAGES[jour], etat = el.querySelector('[data-etat]'), detail = el.querySelector('[data-detail]');
+      var ouvert = null, prochain = null, i;
+      for (i = 0; i < plages.length; i++) {
+        if (min >= plages[i][0] && min < plages[i][1]) { ouvert = plages[i]; break; }
+        if (min < plages[i][0] && !prochain) prochain = plages[i];
+      }
+      var ajd = 'Aujourd’hui, ' + JOURS[jour] + ' : ' + liste(plages) + '.';
+      if (ouvert) {
+        etat.textContent = 'Ouvert maintenant'; etat.setAttribute('data-etat', 'ouvert');
+        detail.textContent = 'Le four tourne jusqu’à ' + h(ouvert[1]) + '. ' + ajd;
+      } else if (prochain) {
+        etat.textContent = 'Fermé pour le moment'; etat.setAttribute('data-etat', 'ferme');
+        detail.textContent = 'On rouvre aujourd’hui à ' + h(prochain[0]) + '. ' + ajd;
+      } else {
+        etat.textContent = plages.length ? 'Fermé pour ce soir' : 'Fermé aujourd’hui'; etat.setAttribute('data-etat', 'ferme');
+        var j, d, suivant = '';
+        for (j = 1; j <= 7; j++) {
+          d = (jour + j) % 7;
+          if (PLAGES[d].length) { suivant = (j === 1 ? 'demain' : 'le ' + JOURS[d]) + ' à ' + h(PLAGES[d][0][0]); break; }
+        }
+        detail.textContent = (plages.length ? ajd + ' ' : 'Le four se repose le ' + JOURS[jour] + '. ') + 'Prochaine ouverture ' + suivant + '.';
+      }
+    })();
+  </script>
+
+  <footer>
+    <div class="in">
+      <span>Le Four des Hauts · Les Hauts du Tampon · 0262 00 00 05</span>
+      <span>© 2026 Le Four des Hauts · Site démo, informations fictives</span>
+    </div>
+  </footer>
+  <script src="../assets/js/demo-base.js" defer></script>
+</body>
+</html>

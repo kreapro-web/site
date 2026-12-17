@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La carte — Le Four des Hauts, Le Tampon</title>
+  <meta name="description" content="La carte du Four des Hauts : pizzas base tomate de 11 à 14 €, pizzas base crème, desserts et boissons. Site démo, toutes les informations sur cette page sont fictives." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://kreapro.re/demos/four-des-hauts/carte.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kreapro.re/demos/four-des-hauts/carte.html" />
+  <meta property="og:title" content="La carte — Le Four des Hauts" />
+  <meta property="og:description" content="Pizzas base tomate de 11 à 14 €, base crème, desserts et boissons. Site démo, informations fictives." />
+  <meta property="og:image" content="https://kreapro.re/assets/img/og/four-des-hauts.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+  <meta name="theme-color" content="#B5532F" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/demo-base.css" />
+  <style>
+    :root {
+      --c-fond: #F6EEDD; --c-encre: #2E2B29; --c-principal: #B5532F; --c-accent: #3F6B3A;
+      --c-papier2: #EDE0C6; --c-braise: #E8A27F;
+      --f-titre: "DM Serif Display", Georgia, serif; --f-texte: "Karla", system-ui, sans-serif;
+    }
+    body { background-image: radial-gradient(rgb(46 43 41 / .045) 1px, transparent 1.3px), radial-gradient(rgb(181 83 47 / .04) 1px, transparent 1.3px); background-size: 17px 17px, 29px 29px; background-position: 0 0, 9px 11px; }
+    .in { max-width: 1180px; margin: 0 auto; padding: 0 max(16px, 4vw); }
+    .band { padding-block: clamp(56px, 8vw, 104px); }
+    h2 { font-size: clamp(32px, 4vw, 46px); }
+    h3 { font-size: 24px; }
+    .lead { font-size: 19px; max-width: 34em; }
+    .muted { opacity: .8; }
+    .txt { display: grid; gap: 18px; align-content: start; }
+
+    /* Boutons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 24px; border-radius: 999px; border: 0;
+      font-weight: 700; font-size: 18px; text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+    .btn-terre { background: var(--c-principal); color: var(--c-fond); }
+    .btn-basilic { background: var(--c-accent); color: var(--c-fond); }
+    .btn-creme { background: var(--c-fond); color: var(--c-encre); }
+    .btn-ligne { background: transparent; color: var(--c-fond); box-shadow: inset 0 0 0 2px rgb(246 238 221 / .7); }
+    .btn-ligne-sombre { background: transparent; color: var(--c-encre); box-shadow: inset 0 0 0 2px var(--c-encre); }
+    .btn:hover { filter: brightness(1.08); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* En-tête */
+    .tete { position: sticky; top: var(--barre); z-index: 50; background: rgb(246 238 221 / .95); backdrop-filter: blur(8px); border-bottom: 1px solid rgb(46 43 41 / .12); }
+    .tete .in { height: 72px; display: flex; align-items: center; gap: 16px; }
+    .marque { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font: 24px/1 var(--f-titre); text-decoration: none; color: var(--c-principal); margin-right: auto; }
+    .marque svg { width: 32px; height: 32px; }
+    #menu { display: flex; gap: 4px; }
+    #menu a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; text-decoration: none; font-weight: 700; border-radius: 8px; }
+    #menu a:hover { background: var(--c-papier2); }
+    #menu a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--c-principal); border-radius: 8px 8px 0 0; }
+    .burger { display: none; flex: none; width: 44px; border: 0; border-radius: 10px; background: var(--c-papier2); cursor: pointer; }
+    .burger svg { width: 22px; height: 22px; }
+    .tel-court { display: none; }
+
+    /* Séparateurs en tuiles */
+    .tuiles { height: 22px; background-repeat: repeat-x; background-size: 40px 22px; }
+    .tuiles-terre { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='22' viewBox='0 0 40 22'%3E%3Cpath d='M0 0h40v6c0 10-9 16-20 16S0 16 0 6z' fill='%23B5532F'/%3E%3C/svg%3E"); }
+    .tuiles-basalte { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='22' viewBox='0 0 40 22'%3E%3Cpath d='M0 0h40v6c0 10-9 16-20 16S0 16 0 6z' fill='%232E2B29'/%3E%3C/svg%3E"); }
+    .arche { display: block; width: 74px; height: 40px; color: var(--c-principal); }
+
+    /* Titre de page */
+    .entete-page { padding-block: clamp(44px, 6vw, 80px) 12px; }
+    .entete-page h1 { font-size: clamp(38px, 5.4vw, 60px); }
+
+    /* Accueil */
+    .hero { position: relative; min-height: clamp(540px, 82vh, 780px); display: flex; align-items: center; color: var(--c-fond); background: var(--c-encre); }
+    .hero .ph { position: absolute; inset: 0; }
+    .hero .ph::after { left: auto; right: 14px; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(90deg, rgb(46 43 41 / .9) 0%, rgb(46 43 41 / .64) 40%, rgb(46 43 41 / 0) 74%); }
+    .hero .in { position: relative; z-index: 3; width: 100%; }
+    .hero-txt { max-width: 580px; display: grid; gap: 22px; padding-block: 64px; }
+    .lieu { font-weight: 700; font-size: 16px; color: var(--c-braise); letter-spacing: .02em; }
+    .hero h1 { font-size: clamp(38px, 5.4vw, 62px); }
+    .hero .lead { color: rgb(246 238 221 / .92); }
+
+    /* Horaires du jour */
+    .ce-soir { background: var(--c-encre); color: var(--c-fond); }
+    .ce-soir .in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 28px; align-items: center; padding-block: 26px; }
+    .etat { display: inline-flex; align-items: center; gap: 12px; font: 28px/1.1 var(--f-titre); }
+    .etat::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: #9A938B; flex: none; }
+    .etat[data-etat="ouvert"]::before { background: #8CCB7E; box-shadow: 0 0 0 5px rgb(140 203 126 / .25); }
+    .etat[data-etat="ferme"]::before { background: var(--c-braise); }
+    .ce-soir p { font-size: 18px; }
+    .ce-soir a.lien { color: var(--c-braise); font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; }
+
+    /* Pizzas phares */
+    .titre-centre { display: grid; gap: 14px; justify-items: center; text-align: center; margin-bottom: 40px; }
+    .phares-bloc { max-width: 900px; margin: 0 auto; padding: 24px 0; }
+    .phares { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .phare { background: #FBF6EA; border: 2px solid var(--c-encre); border-radius: 120px 120px 18px 18px; padding: 56px 26px 28px; display: grid; gap: 10px; align-content: start; text-align: center; }
+    .phare h3 { color: var(--c-principal); font-size: 28px; }
+    .phare .prix { margin-top: 6px; }
+    .prix { font: 30px/1.1 var(--f-titre); color: var(--c-encre); white-space: nowrap; }
+    .phares-pied { margin-top: 36px; display: flex; justify-content: center; }
+
+    /* Sections texte + photo */
+    .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+    .duo .ph { aspect-ratio: 4 / 3; border-radius: 160px 160px 18px 18px; border: 3px solid var(--c-encre); }
+    .duo.inverse .ph { order: 2; }
+    .points { list-style: none; padding: 0; display: grid; gap: 10px; }
+    .points li { display: flex; gap: 12px; }
+    .points li::before { content: ""; flex: none; width: 12px; height: 8px; margin-top: 11px; border-radius: 0 0 8px 8px; background: var(--c-principal); }
+    .pate { background: var(--c-papier2); }
+    .chiffre-48 { display: inline-flex; align-items: baseline; gap: 10px; font: 22px/1 var(--f-titre); color: var(--c-accent); }
+    .chiffre-48 b { font: 72px/1 var(--f-titre); font-weight: 400; color: var(--c-principal); }
+
+    /* Bandeau final */
+    .final { background: var(--c-encre); color: var(--c-fond); text-align: center; }
+    .final .in { display: grid; gap: 22px; justify-items: center; }
+    .final .actions { justify-content: center; }
+    .final .lead { color: rgb(246 238 221 / .9); }
+    .numero { font: clamp(36px, 7vw, 56px)/1 var(--f-titre); color: var(--c-braise); text-decoration: none; white-space: nowrap; }
+
+    /* Carte, façon menu de bistrot */
+    .menu { background: #FBF6EA; border: 2px solid var(--c-encre); border-radius: 18px; padding: clamp(22px, 4vw, 44px); box-shadow: 8px 8px 0 var(--c-principal); }
+    .menu-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); }
+    .rubrique { display: grid; gap: 4px; align-content: start; }
+    .rubrique + .rubrique { margin-top: 30px; }
+    .rubrique h2 { font-size: clamp(28px, 3.4vw, 36px); color: var(--c-principal); display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+    .rubrique h2::after { content: ""; flex: 1; height: 2px; background: var(--c-encre); opacity: .25; }
+    .rubrique .sous { font-size: 16px; opacity: .8; margin-bottom: 6px; }
+    .liste { list-style: none; padding: 0; }
+    .ligne { display: flex; align-items: baseline; gap: 12px; padding-block: 9px; }
+    .ligne .nom { display: grid; gap: 2px; }
+    .ligne .nom b { font: 22px/1.2 var(--f-titre); font-weight: 400; }
+    .ligne .nom span { font-size: 16px; opacity: .85; }
+    .ligne .points-fil { flex: 1; min-width: 20px; border-bottom: 2px dotted rgb(46 43 41 / .35); transform: translateY(-5px); }
+    .ligne .prix { font-size: 26px; }
+    .mention-enfant { margin-top: 32px; display: flex; align-items: center; gap: 14px; padding: 16px 22px; border-radius: 14px; background: var(--c-accent); color: var(--c-fond); font-weight: 700; font-size: 18px; }
+    .mention-enfant svg { width: 30px; height: 30px; flex: none; }
+    .carte-photo { margin-top: 40px; aspect-ratio: 16 / 9; border-radius: 18px; border: 3px solid var(--c-encre); }
+    .carte-photo img { object-position: center 55%; }
+
+    /* Contact */
+    .horaires { list-style: none; display: grid; gap: 0; background: #FBF6EA; border: 2px solid var(--c-encre); border-radius: 18px; padding: 10px 24px; }
+    .horaires li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px dotted rgb(46 43 41 / .35); }
+    .horaires li:last-child { border-bottom: 0; }
+    .horaires b { font: 21px/1.3 var(--f-titre); font-weight: 400; }
+    .horaires span { text-align: right; }
+    .horaires .ferme { opacity: .75; }
+    .horaires li[data-aujourdhui] { background: var(--c-papier2); margin-inline: -24px; padding-inline: 24px; }
+    .plan { width: 100%; height: auto; border-radius: 18px; border: 3px solid var(--c-encre); background: #EFE4CB; }
+    .sombre { background: var(--c-encre); color: var(--c-fond); }
+    .sombre .lead { color: rgb(246 238 221 / .9); }
+    .sombre .duo { align-items: start; }
+    form { background: var(--c-fond); color: var(--c-encre); border-radius: 18px; padding: clamp(20px, 3vw, 30px); display: grid; gap: 14px; }
+    .champs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    label { display: grid; gap: 6px; font-weight: 700; font-size: 15px; }
+    input, textarea { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid rgb(46 43 41 / .3); background: #fff; font-size: 16px; }
+    textarea { min-height: 110px; resize: vertical; }
+    .complet { grid-column: 1 / -1; }
+
+    footer { background: #1E1C1B; color: rgb(246 238 221 / .78); font-size: 15px; }
+    footer .in { padding-block: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+    @media (max-width: 900px) {
+      .burger { display: inline-grid; place-items: center; }
+      #menu { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; padding: 8px max(16px, 4vw) 16px; background: var(--c-fond); border-bottom: 1px solid rgb(46 43 41 / .12); }
+      #menu[data-ouvert] { display: flex; }
+      .duo, .menu-grille { grid-template-columns: minmax(0, 1fr); }
+      .duo.inverse .ph { order: 0; }
+      .phares { grid-template-columns: minmax(0, 1fr); max-width: 460px; margin-inline: auto; }
+      .ce-soir .in { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .tel-long { display: none; }
+      .tel-court { display: inline; }
+      .tete .btn { padding: 10px 16px; }
+      .hero { display: block; min-height: 0; }
+      .hero::before { display: none; }
+      .hero .ph { position: relative; aspect-ratio: 4 / 3; }
+      .hero .ph::after { left: 14px; right: auto; }
+      .hero-txt { padding-block: 32px 44px; }
+      .champs { grid-template-columns: minmax(0, 1fr); }
+      .marque { font-size: 21px; }
+      .tete .in { gap: 10px; }
+      .menu { box-shadow: 5px 5px 0 var(--c-principal); }
+      .ligne { display: grid; gap: 2px; }
+      .ligne .points-fil { display: none; }
+      .ligne .prix { font-size: 22px; }
+      .carte-photo { aspect-ratio: 4 / 3; }
+      .duo .ph { border-radius: 110px 110px 14px 14px; }
+      .horaires { padding-inline: 16px; }
+      .horaires li { display: grid; gap: 2px; }
+      .horaires span { text-align: left; }
+      .horaires li[data-aujourdhui] { margin-inline: -16px; padding-inline: 16px; }
+    }
+    @media (max-width: 420px) { .marque svg { display: none; } .marque { font-size: 18px; } .tete .btn { padding: 10px 14px; font-size: 17px; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" data-demo-bar>
+    <div>
+      <a href="../../portfolio.html">&larr; Retour au portfolio</a>
+      <a href="../../projets/four-des-hauts.html">Voir l&rsquo;étude de cas&nbsp;&rarr;</a>
+    </div>
+  </div>
+
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="i-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-four" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 28V17C3 9 8.5 4 16 4s13 5 13 13v11"/><path d="M2 28h28"/><path d="M10 28v-7c0-3.5 2.6-6 6-6s6 2.5 6 6v7"/><path d="M16 26c-1.6-1-1.6-3 0-4.6 1.6 1.6 1.6 3.6 0 4.6z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></symbol>
+    <symbol id="i-enfant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></symbol>
+  </svg>
+
+  <header class="tete">
+    <div class="in">
+      <a class="marque" href="../four-des-hauts.html"><svg aria-hidden="true"><use href="#i-four" /></svg>Le Four des Hauts</a>
+      <nav id="menu" aria-label="Navigation principale">
+        <a href="../four-des-hauts.html">Accueil</a>
+        <a href="carte.html" aria-current="page">La carte</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="btn btn-terre" href="tel:+262262000005" data-cta data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg><span class="tel-long">Appeler pour commander</span><span class="tel-court">Appeler</span></a>
+      <button class="burger" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><svg aria-hidden="true"><use href="#i-menu" /></svg></button>
+    </div>
+  </header>
+
+  <main id="haut">
+    <section class="entete-page">
+      <div class="in txt">
+        <svg class="arche" viewBox="0 0 74 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 38V22C5 10 19 3 37 3s32 7 32 19v16"/><path d="M17 38V24c0-7 8-12 20-12s20 5 20 12v14"/><path d="M29 38V27c0-4 3-7 8-7s8 3 8 7v11"/></svg>
+        <h1>La carte</h1>
+        <p class="lead">Des pizzas aux noms des Hauts, cuites au feu de bois. Sur place ou à emporter, c&rsquo;est le même prix.</p>
+      </div>
+    </section>
+
+    <section class="band" style="padding-top:28px">
+      <div class="in">
+        <div class="menu" data-capture="detail">
+          <div class="menu-grille">
+            <div>
+              <div class="rubrique">
+                <h2>Base tomate</h2>
+                <p class="sous">Sauce tomate maison, de 11 à 14&nbsp;€</p>
+          <ul class="liste">
+            <li class="ligne"><div class="nom"><b>La Margherita</b><span>Tomate, mozzarella, basilic, huile d&rsquo;olive</span></div><span class="points-fil" aria-hidden="true"></span><span class="prix">11&nbsp;€</span></li>
+            <li class="ligne"><div class="nom"><b>La Grand Bassin</b><span>Tomate, chouchou, ail, fromage, herbes</span></div><span class="points-fil" aria-hidden="true"></span><span class="prix">12&nbsp;€</span></li>
+            <li class="ligne"><div class="nom"><b>La Bérive</b><span>Tomate, mozzarella, champignons, jambon</span></div><span class="points-fil" aria-hidden="true"></span><span class="prix">13&nbsp;€</span></li>
+            <li class="ligne"><div class="nom"><b>La Trois-Mares</b><span>Tomate, mozzarella, poulet, poivron, oignon rouge</span></div><span class="points-fil" aria-hidden="true"></span><span class="prix">13&nbsp;€</span></li>
+            <li class="ligne"><div class="nom"><b>La Plaine des Cafres</b><span>Tomate, mozzarella, saucisse fumée, oignon, piment doux</span></div><span class="points-fil" aria-hidden="true"></span><span class="prix">14&nbsp;€</span></li>
+            <li class="ligne"><div class="nom"><b>La Ravine Blanche</b><span>Tomate, mozzarella, chèvre, miel, noix</span></div><span class="points-fil" aria-hidden="true"></span><span class="prix">14&nbsp;€</span></li>
+          </ul>
+              </div>
+              <div class="rubrique">
+                <h2>Base crème</h2>
+                <p class="sous">Crème fraîche et fromage</p>
+          <ul class="liste">
+            <li class="ligne"><div class="nom"><b>La Bois Court</b><span>Crème, champignons, ail, persil, fromage</span></div><span class="points-fil" aria-hidden="true"></span><span class="prix">12&nbsp;€</span></li>
+            <li class="ligne"><div class="nom"><b>La Piton</b><span>Crème, lardons fumés, pomme de terre, fromage</span></div><span class="points-fil" aria-hidden="true"></span><span class="prix">13&nbsp;€</span></li>
+            <li class="ligne"><div class="nom"><b>La Montvert</b><span>Crème, saumon fumé, ciboulette, citron</span></div><span class="points-fil" aria-hidden="true"></span><span class="prix">14&nbsp;€</span></li>
+          </ul>
+              </div>
+            </div>
+            <div>
+              <div class="rubrique">
+                <h2>Desserts</h2>
+          <ul class="liste">
+            <li class="ligne"><div class="nom"><b>Pizza banane-chocolat</b><span>Banane, chocolat fondu, sucre vanillé</span></div><span class="points-fil" aria-hidden="true"></span><span class="prix">8&nbsp;€</span></li>
+            <li class="ligne"><div class="nom"><b>Tiramisu maison</b><span>Café, mascarpone, cacao</span></div><span class="points-fil" aria-hidden="true"></span><span class="prix">5&nbsp;€</span></li>
+          </ul>
+              </div>
+              <div class="rubrique">
+                <h2>Boissons</h2>
+          <ul class="liste">
+            <li class="ligne"><div class="nom"><b>Eau plate ou gazeuse</b><span>50&nbsp;cl</span></div><span class="points-fil" aria-hidden="true"></span><span class="prix">2&nbsp;€</span></li>
+            <li class="ligne"><div class="nom"><b>Jus de fruit</b><span>Orange, ananas ou goyave</span></div><span class="points-fil" aria-hidden="true"></span><span class="prix">4&nbsp;€</span></li>
+            <li class="ligne"><div class="nom"><b>Thé glacé maison</b><span>Au citron vert</span></div><span class="points-fil" aria-hidden="true"></span><span class="prix">3&nbsp;€</span></li>
+            <li class="ligne"><div class="nom"><b>Bière locale</b><span>33&nbsp;cl</span></div><span class="points-fil" aria-hidden="true"></span><span class="prix">4&nbsp;€</span></li>
+            <li class="ligne"><div class="nom"><b>Café</b><span>Express</span></div><span class="points-fil" aria-hidden="true"></span><span class="prix">2&nbsp;€</span></li>
+          </ul>
+              </div>
+            </div>
+          </div>
+          <p class="mention-enfant"><svg aria-hidden="true"><use href="#i-enfant" /></svg>Toutes nos pizzas existent en format enfant, 8&nbsp;€.</p>
+        </div>
+        <div class="ph carte-photo" data-fichier="four-des-hauts-pizza.webp">
+          <img src="../../assets/img/demos/four-des-hauts-pizza.webp" alt="Une pizza tomate, mozzarella et basilic à la croûte gonflée et tachée de noir, posée sur une pelle en bois dans la farine, devant le four" width="1037" height="778" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <div class="tuiles tuiles-terre" aria-hidden="true"></div>
+    <section class="band final">
+      <div class="in">
+        <h2>On vous la prépare ?</h2>
+        <p class="lead">Commandez par téléphone : votre pizza sera prête en 20&nbsp;minutes.</p>
+        <div class="actions"><a class="btn btn-terre" href="tel:+262262000005" data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg>Appeler pour commander</a><a class="btn btn-ligne" href="contact.html">Horaires et accès</a></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="in">
+      <span>Le Four des Hauts · Les Hauts du Tampon · 0262 00 00 05</span>
+      <span>© 2026 Le Four des Hauts · Site démo, informations fictives</span>
+    </div>
+  </footer>
+  <script src="../../assets/js/demo-base.js" defer></script>
+</body>
+</html>
