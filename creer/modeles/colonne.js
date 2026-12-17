@@ -146,7 +146,8 @@
     'h2{margin:0 0 16px;font-size:15px;font-family:var(--police-texte);font-weight:700;letter-spacing:.14em;text-transform:uppercase}' +
     'h2::after{content:"";display:block;width:36px;height:4px;margin-top:8px;background:var(--accent)}' +
     'p{margin:0 0 14px}a{color:inherit}' +
-    ':focus-visible{outline:3px solid var(--principale);outline-offset:3px}' +
+    ':focus-visible{outline:3px solid var(--texte);outline-offset:3px}' +
+    '.lat :focus-visible{outline-color:var(--sur-principale)}' +
     '.lat{position:fixed;inset:0 auto 0 0;z-index:5;display:flex;flex-direction:column;gap:28px;width:min(280px,30vw);padding:32px 24px;overflow:auto;background:var(--principale);color:var(--sur-principale)}' +
     '.logo{margin:0;font:400 30px/1.1 var(--police-titres)}' +
     '.burger{display:none}' +

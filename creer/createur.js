@@ -101,7 +101,8 @@
     });
     var pa = brut.palette, hex = /^#[0-9a-f]{6}$/i;
     e.palette = typeof pa === 'string' && /^p[1-6]$/.test(pa) ? pa
-      : pa && typeof pa === 'object' && hex.test(pa.principale) && hex.test(pa.accent) ? { principale: pa.principale, accent: pa.accent } : 'p1';
+      : pa && typeof pa === 'object' && hex.test(pa.principale) && hex.test(pa.accent)
+        ? { base: /^p[1-6]$/.test(pa.base) ? pa.base : 'p1', principale: pa.principale, accent: pa.accent } : 'p1';
     e.police = brut.police === 'modele' || C.POLICES.some(function (f) { return f.id === brut.police; }) ? brut.police : 'modele';
     return e;
   };
@@ -194,7 +195,8 @@
   }
 
   // `groupe` : des modifications de suite portant la même étiquette (saisie des communes) ne font qu'un pas d'historique.
-  C.modifier = function (fn, groupe) {
+  C.modifier = function (fn, groupe) { viderCouleur(); faire(fn, groupe); };
+  function faire(fn, groupe) {
     var suivant = copie(etat);
     fn(suivant);
     if (JSON.stringify(suivant) === JSON.stringify(etat)) return;
@@ -207,7 +209,7 @@
     etat = suivant;
     sauver();
     maj();
-  };
+  }
   function deplacer(de, vers) {
     if (!de.length) return;
     fusion = null;
@@ -216,8 +218,8 @@
     sauver();
     maj();
   }
-  C.annuler = function () { deplacer(passe, futur); };
-  C.refaire = function () { deplacer(futur, passe); };
+  C.annuler = function () { viderCouleur(); deplacer(passe, futur); };
+  C.refaire = function () { viderCouleur(); deplacer(futur, passe); };
 
   function changerMetier(id) {
     C.modifier(function (e) {
@@ -239,10 +241,17 @@
     return p || def.police;
   }
 
+  // Les couleurs en variables CSS : une seule fonction pour le rendu complet et pour la mise à jour sur place.
+  function variables(c) {
+    return { '--fond': c.fond, '--surface': c.surface, '--texte': c.texte, '--principale': c.principale,
+      '--sur-principale': c.surPrincipale, '--accent': c.accent, '--accent-texte': c.accentTexte };
+  }
+
   function documentApercu(site, def, page) {
     var c = site.couleurs, p = policeDe(def);
-    var vars = ':root{--fond:' + c.fond + ';--surface:' + c.surface + ';--texte:' + c.texte + ';--principale:' + c.principale +
-      ';--sur-principale:' + c.surPrincipale + ';--accent:' + c.accent + ';--police-titres:' + p.titres + ';--police-texte:' + p.texte + '}';
+    var v = variables(c);
+    var vars = ':root{' + Object.keys(v).map(function (k) { return k + ':' + v[k]; }).join(';') +
+      ';--police-titres:' + p.titres + ';--police-texte:' + p.texte + '}';
     return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<base href="' + esc(new URL('./', location.href).href) + '">' +
       '<link href="https://fonts.googleapis.com/css2?' + p.google + '" rel="stylesheet" media="print" onload="this.media=\'all\'">' +
@@ -507,7 +516,7 @@
 
   /* ---------- Couleurs et polices ---------- */
 
-  var modelePalettes = '', gesteCouleur = 0, minuteurCouleur = 0;
+  var modelePalettes = '', gesteCouleur = 0, minuteurCouleur = 0, attente = null;
   var PERSO = ['perso-principale', 'perso-accent'];
 
   // Les pastilles ne sont refaites que si le modèle change : le focus clavier reste sur la pastille choisie.
@@ -537,21 +546,27 @@
     });
   }
 
-  // Pendant un glissé de couleur, l'aperçu change sur place (variables CSS) sans être redessiné ; l'état et l'historique suivent 250 ms après.
+  // Pendant un glissé de couleur, l'aperçu change sur place (toutes les variables CSS, comme au rendu complet) sans être redessiné ;
+  // l'état et l'historique suivent 250 ms après. Tout autre changement (annuler, modifier, recommencer, quitter) vide d'abord l'attente.
+  function persoActuel() {
+    var base = typeof etat.palette === 'string' ? etat.palette : etat.palette.base;
+    return { base: base, principale: $(PERSO[0]).value, accent: $(PERSO[1]).value };
+  }
+  function viderCouleur() {
+    clearTimeout(minuteurCouleur);
+    var a = attente;
+    attente = null;
+    if (a && etat) faire(function (e) { e.palette = a.perso; }, a.groupe);
+  }
   function couleursPerso() {
-    var perso = { principale: $(PERSO[0]).value, accent: $(PERSO[1]).value };
-    var def = modeles[etat.modele];
+    var perso = persoActuel();
     try {
-      var c = C.couleursFinales(perso, def), st = $('apercu').contentDocument.documentElement.style;
-      st.setProperty('--principale', c.principale); st.setProperty('--sur-principale', c.surPrincipale);
-      st.setProperty('--accent', c.accent); st.setProperty('--texte', c.texte);
+      var v = variables(C.couleursFinales(perso, modeles[etat.modele])), st = $('apercu').contentDocument.documentElement.style;
+      Object.keys(v).forEach(function (k) { st.setProperty(k, v[k]); });
     } catch (err) { /* pas d'accès */ }
     clearTimeout(minuteurCouleur);
-    minuteurCouleur = setTimeout(function () { appliquerPerso(perso, 'couleurs' + gesteCouleur); }, 250);
-  }
-  function appliquerPerso(perso, groupe) {
-    clearTimeout(minuteurCouleur);
-    C.modifier(function (e) { e.palette = perso; }, groupe);
+    attente = { perso: perso, groupe: 'couleurs' + gesteCouleur };
+    minuteurCouleur = setTimeout(viderCouleur, 250);
   }
 
   function brancherStyle() {
@@ -567,10 +582,12 @@
       $(id).addEventListener('input', couleursPerso);
       // Fin du geste : on enregistre tout de suite, et le geste suivant fera un nouveau pas d'historique.
       $(id).addEventListener('change', function () {
-        appliquerPerso({ principale: $(PERSO[0]).value, accent: $(PERSO[1]).value }, 'couleurs' + gesteCouleur);
+        if (!attente) couleursPerso();
+        viderCouleur();
         gesteCouleur++;
       });
     });
+    window.addEventListener('pagehide', viderCouleur);
     // Les 6 polices du panneau en une seule requête Google Fonts.
     var l = document.createElement('link');
     l.rel = 'stylesheet'; l.media = 'print'; l.onload = function () { l.media = 'all'; };
@@ -717,6 +734,7 @@
   }
 
   function recommencer() {
+    clearTimeout(minuteurCouleur); attente = null;
     etat = null; passe = []; futur = []; choixMetier = null; derniere = null;
     try { localStorage.removeItem(CLE); } catch (err) { /* stockage indisponible */ }
     $('nom-commerce').value = '';

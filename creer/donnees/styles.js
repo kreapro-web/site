@@ -35,32 +35,43 @@
     return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
   }
 
-  // Le noir ou le blanc, selon le plus lisible sur ce fond : toujours au moins 4,5 (le gris #111 ne suffit pas sur les gris moyens).
-  function lisible(fond) {
-    var nuit = ratio('#111111', fond) >= 4.5 ? '#111111' : '#000000';
-    return ratio(nuit, fond) >= ratio('#ffffff', fond) ? nuit : '#ffffff';
+  // Le noir ou le blanc le plus lisible sur tous ces fonds à la fois : toujours au moins 4,5 (le gris #111 ne suffit pas sur les gris moyens).
+  function lisible() {
+    var fonds = Array.prototype.slice.call(arguments);
+    function pire(t) { return Math.min.apply(null, fonds.map(function (f) { return ratio(t, f); })); }
+    var nuit = pire('#111111') >= 4.5 ? '#111111' : '#000000';
+    return pire(nuit) >= pire('#ffffff') ? nuit : '#ffffff';
   }
 
-  // paletteOuPerso : un id ('p1'…), un objet { principale, accent } ou une palette complète du modèle.
+  function melange(a, b, t) {
+    var x = rgb(a), y = rgb(b);
+    return '#' + x.map(function (v, i) {
+      return ('0' + Math.round((v * (1 - t) + y[i] * t) * 255).toString(16)).slice(-2);
+    }).join('');
+  }
+
+  // paletteOuPerso : un id ('p1'…), un objet { base, principale, accent } (base : la palette de départ, p1 par défaut)
+  // ou une palette complète du modèle.
   function couleursFinales(paletteOuPerso, modele) {
     var palettes = (modele && modele.palettes) || [];
-    var base = palettes[0] && palettes[0].couleurs || {};
+    var depart = palettes[0] && palettes[0].couleurs || {};
     var c = {};
     var choix = paletteOuPerso;
-    if (typeof choix === 'string') {
-      var p = palettes.filter(function (x) { return x.id === choix; })[0];
-      choix = p ? p.couleurs : base;
-    }
-    for (var k in base) c[k] = base[k];
-    // Seules les couleurs #RRGGBB valides passent : le reste retombe sur la palette p1 du modèle.
+    var id = typeof choix === 'string' ? choix : choix && typeof choix === 'object' ? choix.base : null;
+    var p = palettes.filter(function (x) { return x.id === id; })[0];
+    for (var k in depart) c[k] = depart[k];
+    if (p) for (var k1 in p.couleurs) c[k1] = p.couleurs[k1];
+    // Seules les couleurs #RRGGBB valides passent : le reste retombe sur la palette de base.
     if (choix && typeof choix === 'object') {
       for (var k2 in choix) if (HEX.test(choix[k2])) c[k2] = choix[k2];
     }
     c.surface = c.surface || c.fond;
-    if (ratio(c.texte, c.fond) < 4.5) c.texte = lisible(c.fond);
-    if (ratio(c.texte, c.surface) < 4.5) c.texte = lisible(c.fond);
+    if (ratio(c.texte, c.fond) < 4.5 || ratio(c.texte, c.surface) < 4.5) c.texte = lisible(c.fond, c.surface);
     c.surPrincipale = lisible(c.principale);
-    return { fond: c.fond, surface: c.surface, texte: c.texte, principale: c.principale, surPrincipale: c.surPrincipale, accent: c.accent };
+    // Texte en couleur d'accent : l'accent éclairci ou assombri (vers le texte) jusqu'à 4,5 sur le fond et la surface.
+    var at = c.accent;
+    for (var t = 0.05; t <= 1.001 && (ratio(at, c.fond) < 4.5 || ratio(at, c.surface) < 4.5); t += 0.05) at = melange(c.accent, c.texte, t);
+    return { fond: c.fond, surface: c.surface, texte: c.texte, principale: c.principale, surPrincipale: c.surPrincipale, accent: c.accent, accentTexte: at };
   }
 
   var api = { POLICES: POLICES, ratio: ratio, couleursFinales: couleursFinales };
