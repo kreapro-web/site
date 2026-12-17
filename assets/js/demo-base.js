@@ -2,6 +2,7 @@
 (() => {
   const ENVOI = "Démo : rien n'est envoyé. Sur votre site, cette demande arrive directement dans votre boîte mail.";
   const APPEL = "Démo : sur votre site, ce bouton lance l'appel directement.";
+  const WHATSAPP = "Démo : sur votre site, ce bouton ouvre une conversation WhatsApp avec vous.";
   let minuteur;
 
   const noteDans = (form, texte) => {
@@ -37,6 +38,12 @@
   });
 
   document.addEventListener('click', e => {
+    const wa = e.target.closest('[data-demo-whatsapp]');
+    if (wa) {
+      e.preventDefault();
+      toast(WHATSAPP);
+      return;
+    }
     const appel = e.target.closest('[data-demo-call]');
     if (appel) {
       e.preventDefault();

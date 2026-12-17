@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact et accès — Gîte Ti Sentier, Grand Bassin, Le Tampon</title>
+  <meta name="description" content="Appeler, écrire sur WhatsApp ou demander à être rappelé, et le plan du sentier depuis Bois Court. Site démo, informations fictives." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://kreapro.re/demos/gite-ti-sentier/contact.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kreapro.re/demos/gite-ti-sentier/contact.html" />
+  <meta property="og:title" content="Contact et accès — Grand Bassin, Le Tampon" />
+  <meta property="og:description" content="Un lit chaud et un cari au feu de bois, au bout du sentier. Site démo, informations fictives." />
+  <meta property="og:image" content="https://kreapro.re/assets/img/og/gite-ti-sentier.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+  <meta name="theme-color" content="#2F5D3A" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/demo-base.css" />
+  <style>
+    :root {
+      --c-fond: #F4EEDC; --c-encre: #2A2A26; --c-principal: #2F5D3A; --c-accent: #C07A2C;
+      --c-papier2: #EADFC4; --c-vert-clair: #8FA98A;
+      --f-titre: "Young Serif", Georgia, serif; --f-texte: "Public Sans", system-ui, sans-serif;
+    }
+    .in { max-width: 1180px; margin: 0 auto; padding: 0 max(16px, 4vw); }
+    .band { padding-block: clamp(56px, 8vw, 104px); }
+    h2 { font-size: clamp(32px, 4vw, 46px); }
+    h3 { font-size: 23px; }
+    .lead { font-size: 19px; max-width: 34em; }
+    .muted { opacity: .78; }
+
+    /* Boutons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 22px; border-radius: 999px; border: 0;
+      font-weight: 700; font-size: 17px; text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+    .btn-vert { background: var(--c-principal); color: var(--c-fond); }
+    .btn-papier { background: var(--c-fond); color: var(--c-encre); }
+    .btn-ligne { background: transparent; color: var(--c-fond); box-shadow: inset 0 0 0 2px rgb(244 238 220 / .7); }
+    .btn:hover { filter: brightness(1.08); }
+
+    /* En-tête */
+    .tete { position: sticky; top: var(--barre); z-index: 50; background: rgb(244 238 220 / .94); backdrop-filter: blur(8px); border-bottom: 1px solid rgb(42 42 38 / .1); }
+    .tete .in { height: 72px; display: flex; align-items: center; gap: 20px; }
+    .marque { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font: 22px/1 var(--f-titre); text-decoration: none; color: var(--c-principal); margin-right: auto; }
+    .marque svg { width: 30px; height: 30px; }
+    #menu { display: flex; gap: 4px; }
+    #menu a { padding: 10px 12px; text-decoration: none; font-weight: 600; border-radius: 8px; }
+    #menu a:hover { background: var(--c-papier2); }
+    .burger { display: none; width: 44px; border: 0; border-radius: 10px; background: var(--c-papier2); cursor: pointer; }
+    .burger svg { width: 22px; height: 22px; }
+    .tel-court { display: none; }
+
+    /* Accueil */
+    .hero { position: relative; min-height: clamp(540px, 80vh, 760px); display: flex; align-items: center; color: var(--c-fond); background: var(--c-encre); }
+    .hero .ph { position: absolute; inset: 0; }
+    .hero .ph::after { left: auto; right: 14px; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(90deg, rgb(42 42 38 / .88) 0%, rgb(42 42 38 / .62) 38%, rgb(42 42 38 / 0) 72%); }
+    .hero .in { position: relative; z-index: 3; width: 100%; }
+    .hero-txt { max-width: 560px; display: grid; gap: 22px; padding-block: 64px; }
+    .lieu { font-weight: 600; font-size: 16px; color: #E9C796; }
+    .hero h1 { font-size: clamp(36px, 5vw, 54px); }
+    .hero .lead { color: rgb(244 238 220 / .9); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Chiffres */
+    .chiffres { background: var(--c-principal); color: var(--c-fond); }
+    .chiffres ul { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-block: 36px; }
+    .chiffres b { display: block; font: 40px/1 var(--f-titre); font-weight: 400; margin-bottom: 8px; }
+    .chiffres span { font-size: 16px; opacity: .88; }
+
+    /* Sections texte + photo */
+    .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+    .duo .ph { aspect-ratio: 4 / 3; border-radius: 18px; }
+    .txt { display: grid; gap: 18px; align-content: start; }
+    .points { list-style: none; padding: 0; display: grid; gap: 10px; }
+    .points li { display: flex; gap: 12px; }
+    .points li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 9px; border-radius: 50%; background: var(--c-accent); }
+
+    /* Table */
+    .table { background: var(--c-papier2); }
+    .carte { background: var(--c-fond); border-radius: 18px; padding: 24px; display: grid; gap: 14px; }
+    .carte h3 { font-size: 20px; color: var(--c-principal); }
+    .plat { display: flex; align-items: baseline; gap: 10px; }
+    .plat span:nth-child(2) { flex: 1; border-bottom: 2px dotted rgb(42 42 38 / .3); transform: translateY(-4px); }
+    .prix { font: 30px/1.1 var(--f-titre); color: var(--c-principal); }
+
+    /* Accès */
+    .acces { background: var(--c-principal); color: var(--c-fond); }
+    .acces .duo { align-items: start; }
+    .etapes { list-style: none; padding: 0; display: grid; gap: 22px; margin-top: 8px; }
+    .etapes li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 16px; }
+    .etapes li::before { content: ""; width: 18px; height: 18px; margin-top: 5px; border-radius: 50%; border: 3px solid #E9C796; }
+    .etapes li:last-child::before { background: #E9C796; }
+    .etapes b { display: block; font: 20px/1.25 var(--f-titre); font-weight: 400; margin-bottom: 4px; }
+    .temps { display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 18px 0; border-block: 1px solid rgb(244 238 220 / .25); }
+    .temps div b { display: block; font: 30px/1.1 var(--f-titre); font-weight: 400; color: #E9C796; }
+    .vallee { width: 100%; height: auto; border-radius: 18px; background: #F4EEDC; }
+
+    /* Dormir */
+    .lits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
+    .lit { border: 2px solid rgb(42 42 38 / .12); border-radius: 18px; padding: 24px; display: grid; gap: 10px; align-content: start; background: #FBF8EF; }
+    .lit .prix { display: block; font-size: 36px; }
+    .dormir-photo { margin-top: 36px; aspect-ratio: 21 / 9; border-radius: 18px; }
+
+    /* Infos */
+    .infos { background: var(--c-papier2); }
+    .infos .duo { align-items: start; }
+
+    /* Contact */
+    .contact { background: var(--c-encre); color: var(--c-fond); }
+    .contact .duo { align-items: start; }
+    .numero { font: clamp(34px, 7vw, 52px)/1 var(--f-titre); color: #E9C796; text-decoration: none; }
+    form { background: var(--c-fond); color: var(--c-encre); border-radius: 18px; padding: clamp(20px, 3vw, 30px); display: grid; gap: 14px; }
+    .champs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+    input { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid rgb(42 42 38 / .25); background: #fff; font-size: 16px; }
+
+
+    #menu a[aria-current="page"] { color: var(--c-principal); box-shadow: inset 0 -3px 0 var(--c-accent); border-radius: 0; }
+    .titre-page { background: var(--c-papier2); padding-block: clamp(40px, 6vw, 72px); }
+    .titre-page .txt { max-width: 40em; }
+    .titre-page h1 { font-size: clamp(34px, 5vw, 52px); }
+    .lien { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--c-principal); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .lien:hover { color: var(--c-accent-fonce, #8A5415); }
+    .appel { background: var(--c-encre); color: var(--c-fond); text-align: center; }
+    .appel .txt { justify-items: center; max-width: 36em; margin: 0 auto; }
+    .appel .actions { justify-content: center; }
+    .appel .lien { color: #E9C796; }
+    .btn-wa { background: #1F7A4D; color: #fff; }
+    .tarifs { display: grid; gap: 0; max-width: 640px; }
+    .tarifs .plat { padding: 12px 0; border-bottom: 1px solid rgb(42 42 38 / .12); }
+    .tarifs .plat .prix { font-size: 26px; }
+    .horaires { display: grid; gap: 8px; margin-top: 4px; }
+    .horaires p { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgb(244 238 220 / .22); }
+    .horaires b { color: #E9C796; font-weight: 600; }
+    .journee { list-style: none; padding: 0; display: grid; gap: 0; }
+    .journee li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid rgb(42 42 38 / .12); }
+    .journee b { font: 20px/1.3 var(--f-titre); font-weight: 400; color: var(--c-principal); }
+    .petit-dej { background: var(--c-papier2); }
+    .acces-contact { padding-block: clamp(56px, 8vw, 104px); }
+
+    footer { background: #1E1E1B; color: rgb(244 238 220 / .75); font-size: 15px; }
+    footer .in { padding-block: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+    @media (max-width: 900px) {
+      .burger { display: inline-grid; place-items: center; }
+      #menu { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; padding: 8px max(16px, 4vw) 16px; background: var(--c-fond); border-bottom: 1px solid rgb(42 42 38 / .1); }
+      #menu[data-ouvert] { display: flex; }
+      .duo, .lits { grid-template-columns: minmax(0, 1fr); }
+      .chiffres ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .acces .vallee { order: -1; }
+    }
+    @media (max-width: 700px) {
+      .tel-long { display: none; }
+      .tel-court { display: inline; }
+      .tete .btn { padding: 10px 16px; }
+      .hero { display: block; min-height: 0; }
+      .hero::before { display: none; }
+      .hero .ph { position: relative; aspect-ratio: 4 / 3; }
+      .hero .ph::after { left: 14px; right: auto; }
+      .hero-txt { padding-block: 32px 44px; }
+      .champs { grid-template-columns: minmax(0, 1fr); }
+      .dormir-photo { aspect-ratio: 4 / 3; }
+      .journee li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+      .horaires p { flex-direction: column; gap: 2px; }
+      .plat { display: grid; gap: 0; }
+      .plat span:nth-child(2) { display: none; }
+      .plat span:last-child { font-size: 15px; }
+      .marque { font-size: 19px; }
+      .tete .in { gap: 10px; }
+      .chiffres b { font-size: 30px; }
+    }
+    @media (max-width: 420px) { .marque svg { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" data-demo-bar>
+    <div>
+      <a href="../../portfolio.html">&larr; Retour au portfolio</a>
+      <a href="../../projets/gite-ti-sentier.html">Voir l&rsquo;étude de cas&nbsp;&rarr;</a>
+    </div>
+  </div>
+
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="i-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-crosse" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 30c0-9 2-15 8-19 4-3 4-8 0-9-4-1-7 2-6 5 1 2 4 2 4 0"/><path d="M12 22c-3-1-5-3-6-6M13 17c3 0 6-1 8-3"/></symbol>
+  </svg>
+
+  <header class="tete">
+    <div class="in">
+      <a class="marque" href="../gite-ti-sentier.html"><svg aria-hidden="true"><use href="#i-crosse" /></svg>Gîte Ti Sentier</a>
+      <nav id="menu" aria-label="Navigation principale">
+        <a href="../gite-ti-sentier.html">Accueil</a>
+        <a href="sejour.html">Le séjour</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+      <a class="btn btn-vert" href="tel:+262262000001" data-cta data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg><span class="tel-long">0262 00 00 01</span><span class="tel-court">Appeler</span></a>
+      <button class="burger" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><svg aria-hidden="true"><use href="#i-menu" /></svg></button>
+    </div>
+  </header>
+
+  <main id="haut">
+    <section class="titre-page">
+      <div class="in">
+        <div class="txt">
+          <p class="lieu" style="color: var(--c-accent-texte, #8A5415)">Contact et accès</p>
+          <h1>Réserver, et trouver le chemin</h1>
+          <p class="lead">Pour réserver, le plus simple est d&rsquo;appeler. Vous pouvez aussi écrire sur WhatsApp ou laisser votre numéro&nbsp;: Josiane vous rappelle.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band acces" id="acces">
+      <div class="in duo">
+        <div class="txt">
+          <h2>Venir à pied</h2>
+          <p class="lead">Aucune route ne descend au village. On y va par le sentier, et c&rsquo;est le plus beau du voyage.</p>
+          <div class="temps">
+            <div><b>1 h 30</b>de descente</div>
+            <div><b>2 h 30</b>de remontée</div>
+            <div><b>600 m</b>de dénivelé environ</div>
+          </div>
+          <ol class="etapes">
+            <li><div><b>Au belvédère de Bois Court</b>Garez-vous sur le parking gratuit, au bout de la route de Grand Bassin, depuis la Plaine des Cafres.</div></li>
+            <li><div><b>Dans la descente</b>Le sentier est balisé, avec des marches. Il glisse après la pluie&nbsp;: prenez de bonnes chaussures.</div></li>
+            <li><div><b>Au village</b>Traversez la passerelle&nbsp;: le gîte est la case aux volets verts, sur la droite.</div></li>
+          </ol>
+          <p class="muted">Vos gros sacs descendent par le monte-charge du village&nbsp;: 5&nbsp;€ le sac, à demander en réservant.</p>
+        </div>
+        <svg class="vallee" viewBox="0 0 600 460" role="img" aria-labelledby="vallee-titre">
+          <title id="vallee-titre">Le sentier descend en lacets du belvédère de Bois Court jusqu'au gîte, au fond de la vallée</title>
+          <path d="M0 40 C120 60 180 150 260 170 C330 190 360 110 430 90 C500 70 560 120 600 110 V460 H0Z" fill="#C9D5B5" />
+          <path d="M560 115 C556 180 552 240 548 300" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85" />
+          <path d="M0 110 C90 110 150 200 230 260 C290 305 340 330 420 330 C500 330 560 300 600 290 V460 H0Z" fill="#8FA98A" />
+          <path d="M0 300 C120 330 240 380 330 390 C420 400 520 380 600 360 V460 H0Z" fill="#2F5D3A" />
+          <path d="M0 420 C140 415 260 430 360 425 C460 420 540 410 600 405" stroke="#7FA3B5" stroke-width="10" fill="none" stroke-linecap="round" />
+          <path d="M70 98 C140 110 60 150 150 168 C240 186 130 222 230 250 C320 276 230 300 330 322 C400 338 430 348 470 358" stroke="#C07A2C" stroke-width="5" fill="none" stroke-dasharray="2 12" stroke-linecap="round" />
+          <circle cx="70" cy="98" r="10" fill="#F4EEDC" stroke="#C07A2C" stroke-width="5" />
+          <g transform="translate(456 322)">
+            <rect x="0" y="16" width="46" height="30" fill="#F4EEDC" />
+            <path d="M-6 18 L23 0 L52 18Z" fill="#2F5D3A" stroke="#1F3F27" stroke-width="2" />
+            <rect x="8" y="24" width="10" height="12" fill="#2F5D3A" />
+            <rect x="28" y="24" width="10" height="22" fill="#6B4A2B" />
+          </g>
+          <g fill="#1F3F27">
+            <path d="M64 312 L78 236 L92 312Z" /><path d="M94 318 L106 254 L118 318Z" /><path d="M40 320 L50 266 L60 320Z" />
+          </g>
+          <g font-family="Public Sans, sans-serif" font-weight="700" font-size="24" fill="#2A2A26">
+            <text x="94" y="90">Belvédère de Bois Court</text>
+            <text x="372" y="304">Le gîte</text>
+          </g>
+          <text x="586" y="450" text-anchor="end" font-family="Public Sans, sans-serif" font-weight="700" font-size="24" fill="#F4EEDC">La rivière</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="band contact" id="contact">
+      <div class="in duo">
+        <div class="txt">
+          <h2>Réservez par téléphone</h2>
+          <p class="lead">Josiane répond tous les jours, de 8&nbsp;h à 19&nbsp;h. C&rsquo;est le plus simple pour connaître les places libres.</p>
+          <a class="numero" href="tel:+262262000001" data-demo-call>0262 00 00 01</a>
+          <div class="actions">
+            <a class="btn btn-papier" href="tel:+262262000001" data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg>Appeler le gîte</a>
+            <a class="btn btn-wa" href="#" data-demo-whatsapp><svg aria-hidden="true"><use href="#i-wa" /></svg>Écrire sur WhatsApp</a>
+          </div>
+          <div class="horaires">
+            <p><span>Tous les jours, fériés compris</span><b>8&nbsp;h – 19&nbsp;h</b></p>
+          </div>
+          <p class="muted">Le réseau passe mal dans la vallée&nbsp;: si personne ne répond, laissez un message, Josiane vous rappelle dès qu&rsquo;elle est remontée sur la varangue.</p>
+        </div>
+        <form>
+          <h3>Ou demandez à être rappelé</h3>
+          <div class="champs">
+            <label>Votre nom<input id="g-nom" name="nom" type="text" autocomplete="name" required /></label>
+            <label>Votre téléphone<input id="g-tel" name="telephone" type="tel" autocomplete="tel" required /></label>
+            <label>Date d&rsquo;arrivée<input id="g-date" name="date" type="date" required /></label>
+            <label>Nombre de personnes<input id="g-pers" name="personnes" type="number" min="1" max="16" value="2" required /></label>
+          </div>
+          <button class="btn btn-vert" type="submit">Être rappelé</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="in">
+      <span>Gîte Ti Sentier · Grand Bassin, Le Tampon · 0262 00 00 01</span>
+      <span>© 2026 Gîte Ti Sentier — Site démo, informations fictives</span>
+    </div>
+  </footer>
+  <script src="../../assets/js/demo-base.js" defer></script>
+</body>
+</html>
