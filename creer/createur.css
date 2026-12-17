@@ -89,10 +89,26 @@ legend{padding:0 6px;font-weight:700;color:var(--violet)}
 #message-photo{min-height:1.4em;color:#8a1c1c;font-weight:600}
 .boite .actions{margin-top:0}.note{font-size:15px}
 .onglets{display:none}
+#je-veux{padding:6px 16px;background:var(--vert);color:var(--violet)}
+.charger{padding:12px 16px;background:#fbfdec;border-bottom:2px solid var(--violet);max-height:60dvh;overflow:auto}
+.charger label{display:block;margin-bottom:6px;font-weight:600}
+.charger textarea,#recap input[type=text],#recap input[type=tel],#recap textarea{display:block;width:100%;padding:8px 12px;border:2px solid var(--violet);border-radius:12px;background:#fff;font-weight:400}
+#charger-message,#etat-envoi{min-height:1.4em;margin-top:8px;font-weight:600}
+#charger-message{color:#8a1c1c}
+#recap-form{gap:0}
+.recap-corps{flex:1 1 auto;min-height:0;overflow:auto;padding:2px 2px 8px}
+.recap-corps>p{margin-bottom:8px}
+.recap-corps label{display:block;margin:10px 0 4px;font-weight:600}
+#recap-liste{margin:0 0 8px;padding:8px 10px;list-style:none;border-radius:12px;background:#fff;font-size:15px;overflow-wrap:anywhere}
+.piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#etat-envoi a{display:inline-block;margin:4px 12px 0 0;min-height:44px;line-height:44px;color:var(--violet);font-weight:700}
+#etat-envoi.souci{color:#8a1c1c}
+#recap .actions{margin-top:6px}#envoyer{flex:1 1 auto}
 
 @media (max-width:760px){
   body{font-size:16px}
-  .haut{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding-block:4px}
+  .haut{display:grid;grid-template-columns:1fr auto auto;gap:0 8px;padding-block:4px}
+  #pourquoi{padding-inline:10px}#je-veux{padding-inline:12px;font-size:15px}
   #barre-prix{grid-row:2;grid-column:1/-1;padding-bottom:6px;font-size:16px;text-align:left}
   #raison{grid-row:3;grid-column:1/-1}
   .onglets{display:flex;gap:6px;padding:6px 12px;background:var(--violet)}

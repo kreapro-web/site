@@ -14,9 +14,17 @@
   <a class="retour" href="../">&larr; kreapro.re</a>
   <p id="barre-prix" role="status">Votre site : Salazie · 790 €</p>
   <button type="button" id="pourquoi" aria-expanded="false" aria-controls="raison">Pourquoi ?</button>
+  <button type="button" id="je-veux" class="btn" aria-haspopup="dialog" hidden>Je veux ce site</button>
   <p id="raison" hidden></p>
 </header>
 <p id="avis-stockage" role="status" hidden>Votre brouillon ne peut pas être gardé sur cet appareil : ne fermez pas la page.</p>
+<section id="charger-zone" class="charger" aria-labelledby="charger-titre" hidden>
+  <h2 id="charger-titre">Reprendre un brouillon</h2>
+  <label for="charger-bloc">Collez ici le bloc du mail, de « --- CONFIGURATION --- » à « --- FIN --- ».</label>
+  <textarea id="charger-bloc" rows="4" autocomplete="off" spellcheck="false"></textarea>
+  <p id="charger-message" role="alert"></p>
+  <p class="actions"><button type="button" id="charger-ok" class="btn">Charger ce brouillon</button></p>
+</section>
 <div id="onglets" class="onglets" hidden>
   <button type="button" id="onglet-modifier" aria-pressed="false">Modifier</button>
   <button type="button" id="onglet-apercu" aria-pressed="true">Aperçu</button>
@@ -102,10 +110,34 @@
   </div>
 </div>
 
+<div id="recap" class="voile" role="dialog" aria-modal="true" aria-labelledby="recap-titre" hidden>
+  <form id="recap-form" class="boite large" novalidate>
+    <h2 id="recap-titre">Je veux ce site</h2>
+    <div class="recap-corps">
+      <p>C'est un brouillon : on le peaufine ensemble, et le design final est créé pour vous.</p>
+      <ul id="recap-liste"></ul>
+      <p id="recap-import" class="note" hidden>Vos photos importées restent sur votre appareil : je vous les demanderai ensuite.</p>
+      <label for="prenom">Votre prénom</label>
+      <input id="prenom" type="text" maxlength="60" autocomplete="given-name">
+      <label for="telephone">Votre téléphone (obligatoire)</label>
+      <input id="telephone" type="tel" inputmode="tel" maxlength="24" autocomplete="tel" aria-describedby="etat-envoi">
+      <label for="message">Un mot pour moi (facultatif)</label>
+      <textarea id="message" rows="3" maxlength="600"></textarea>
+      <span class="piege" aria-hidden="true"><input id="piege" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true"></span>
+    </div>
+    <p id="etat-envoi" role="status"></p>
+    <p class="actions">
+      <button type="submit" id="envoyer" class="btn">Envoyer</button>
+      <button type="button" id="recap-fermer" class="btn clair">Fermer</button>
+    </p>
+  </form>
+</div>
+
 <script src="donnees/offres.js"></script>
 <script src="donnees/metiers.js"></script>
 <script src="donnees/photos.js"></script>
 <script src="donnees/styles.js"></script>
 <script src="createur.js"></script>
+<script src="envoi.js"></script>
 </body>
 </html>

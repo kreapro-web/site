@@ -17,7 +17,7 @@
   C.LIMITES = { nom: 60, accroche: 90, intro: 600, paragraphe: 600, element: 50, description: 160, prix: 20, telephone: 20 };
   // Les modèles proposés : chaque modèle ajoute son id ici et son nom ci-dessous.
   C.MODELES = ['colonne'];
-  var INFOS = {
+  var INFOS = C.INFOS = {
     colonne: { nom: 'La Colonne', resume: 'Une barre latérale fixe et une colonne de contenu étroite, comme un CV.' },
     ruban: { nom: 'Le Ruban', resume: 'Les pages défilent à l\'horizontale, panneau après panneau.' },
     mur: { nom: 'Le Mur', resume: 'Un mur de photos en colonnes décalées, avec des tuiles de texte.' },
@@ -34,7 +34,7 @@
     accueil: ['hero', 'presentation', 'avis'], services: ['prestations'], galerie: ['galerie'], devis: ['devis'],
     reserver: ['reservation'], apropos: ['apropos'], faq: ['faq'], actus: ['actus'], contact: ['contact', 'horaires', 'plan']
   };
-  var TITRES = { accueil: 'Accueil', galerie: 'Galerie', devis: 'Devis', reserver: 'Réserver', apropos: 'À propos',
+  var TITRES = C.TITRES = { accueil: 'Accueil', galerie: 'Galerie', devis: 'Devis', reserver: 'Réserver', apropos: 'À propos',
     faq: 'Questions fréquentes', actus: 'Actus', contact: 'Contact' };
 
   var minuteurFocus = 0, cleRetour = '', focusApercu = '', fusion = null, retourPhoto = null, emplacementPhoto = null, numeroImport = 0;
@@ -408,7 +408,7 @@
     if (typeof m.emplacement === 'string' && /^[a-z]+\.[a-z0-9]+$/.test(m.emplacement)) ouvrirPhotos(m.emplacement);
   };
 
-  var NOMS_SECTIONS = { hero: 'Titre et photo', presentation: 'Présentation', prestations: 'Prestations', galerie: 'Galerie', avis: 'Avis',
+  var NOMS_SECTIONS = C.NOMS_SECTIONS = { hero: 'Titre et photo', presentation: 'Présentation', prestations: 'Prestations', galerie: 'Galerie', avis: 'Avis',
     horaires: 'Horaires', plan: 'Plan', contact: 'Contact', faq: 'Questions', actus: 'Actus', devis: 'Formulaire de devis',
     reservation: 'Réservation', zone: 'Page de la commune', apropos: 'À propos' };
 
@@ -709,6 +709,7 @@
     $('accueil').hidden = editeur;
     $('editeur').hidden = !editeur;
     $('onglets').hidden = !editeur;
+    $('je-veux').hidden = !editeur;
     (editeur ? $('metiers-panneau') : $('metiers-accueil')).appendChild($('metiers'));
     if (editeur) montrerVue('apercu');
   }
@@ -732,6 +733,22 @@
     afficher(true);
     maj();
   }
+
+  // Reprise d'un brouillon (bloc collé) : remis en forme, puis chargé comme n'importe quelle modification (annulable, gardé, affiché).
+  C.charger = function (brut) {
+    var e = C.normaliser(brut);
+    if (!e) return Promise.resolve(false);
+    Object.keys(e.photos).forEach(function (k) { if (/^import:/.test(e.photos[k]) && !C.importees[e.photos[k]]) delete e.photos[k]; });
+    return chargerModele(e.modele).then(function () {
+      if (!etat) {
+        etat = e; passe = []; futur = []; pageCourante = 'accueil'; derniere = null;
+        sauver(); afficher(true); maj();
+      } else {
+        C.modifier(function (x) { Object.keys(x).forEach(function (k) { delete x[k]; }); Object.keys(e).forEach(function (k) { x[k] = e[k]; }); });
+      }
+      return true;
+    }, function () { return false; });
+  };
 
   function recommencer() {
     clearTimeout(minuteurCouleur); attente = null;
