@@ -90,6 +90,11 @@ window.KREAPRO_SEARCH_INDEX = [
     description: "Un exemple de site d'une page pour un gîte de randonnée à Grand Bassin, La Réunion : la demi-pension, l'accès à pied et un bouton pour appeler.",
   },
   {
+    title: "Exemple de site — Kaz Bardeaux",
+    url: "projets/kaz-bardeaux.html",
+    description: "Un exemple de site de 4 pages pour des chambres d'hôtes dans une case créole de L'Entre-Deux, La Réunion : les chambres, la table d'hôtes et le calendrier des dates libres.",
+  },
+  {
     title: "Guides pratiques",
     url: "guides/index.html",
     description: "Prix, aides, référencement local : les guides pratiques de KréaPro pour comprendre et réussir la présence en ligne de votre activité à La Réunion.",

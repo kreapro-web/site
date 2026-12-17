@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Les chambres — Kaz Bardeaux, chambres d’hôtes à L’Entre-Deux</title>
+  <meta name="description" content="Les chambres Letchi (95 €) et Goyavier (85 €) : lit à baldaquin ou lit double, salle d’eau privée, petit-déjeuner compris. Site démo — toutes les informations sur cette page sont fictives." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://kreapro.re/demos/kaz-bardeaux/chambres.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kreapro.re/demos/kaz-bardeaux/chambres.html" />
+  <meta property="og:title" content="Les chambres — Kaz Bardeaux" />
+  <meta property="og:description" content="La chambre Letchi et la chambre Goyavier, avec salle d’eau privée et petit-déjeuner compris. Site démo, informations fictives." />
+  <meta property="og:image" content="https://kreapro.re/assets/img/og/kaz-bardeaux.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+  <meta name="theme-color" content="#2E6F62" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/demo-base.css" />
+  <style>
+    :root {
+      --c-fond: #FBF8F1; --c-encre: #2E2A26; --c-principal: #2E6F62; --c-accent: #A8432F;
+      --c-bois: #7A5236; --c-sable: #F1EADB; --c-jade-clair: #DCEBE5; --c-jade-nuit: #1F4A41; --c-miel: #F0D9B5;
+      --f-titre: "Libre Caslon Display", Georgia, serif; --f-texte: "Libre Franklin", system-ui, sans-serif;
+    }
+    .in { max-width: 1180px; margin: 0 auto; padding: 0 max(16px, 4vw); }
+    .band { padding-block: clamp(56px, 8vw, 104px); }
+    h1 { letter-spacing: -.005em; }
+    h2 { font-size: clamp(32px, 4vw, 46px); }
+    h3 { font-size: 24px; }
+    .lead { font-size: 19px; max-width: 34em; }
+    .muted { color: #5E554D; }
+    .petit { font-size: 15px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 24px; border-radius: 999px; border: 0;
+      font-weight: 700; font-size: 17px; text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+    .btn-jade { background: var(--c-principal); color: var(--c-fond); }
+    .btn-clair { background: var(--c-fond); color: var(--c-encre); }
+    .btn-ligne { background: transparent; color: var(--c-fond); box-shadow: inset 0 0 0 2px rgb(251 248 241 / .75); }
+    .btn-ligne-jade { background: transparent; color: var(--c-principal); box-shadow: inset 0 0 0 2px var(--c-principal); }
+    .btn:hover { filter: brightness(1.1); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* En-tête et lambrequin */
+    .tete { position: sticky; top: var(--barre); z-index: 50; background: rgb(251 248 241 / .96); backdrop-filter: blur(8px); border-bottom: 1px solid rgb(46 42 38 / .1); }
+    .tete::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 18'%3E%3Cpath d='M0 0H36V4Q36 18 18 18Q0 18 0 4Z' fill='%232E6F62'/%3E%3Ccircle cx='18' cy='7' r='2.6' fill='%23FBF8F1'/%3E%3C/svg%3E") repeat-x left top / 36px 18px; }
+    .tete .in { height: 72px; display: flex; align-items: center; gap: 20px; }
+    .marque { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font: 25px/1 var(--f-titre); text-decoration: none; color: var(--c-principal); margin-right: auto; }
+    .marque svg { width: 32px; height: 32px; }
+    #menu { display: flex; gap: 2px; position: relative; z-index: 2; }
+    #menu a { padding: 10px 14px; text-decoration: none; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; min-height: 44px; }
+    #menu a:hover { background: var(--c-sable); }
+    #menu a[aria-current="page"] { color: var(--c-principal); box-shadow: inset 0 -3px 0 var(--c-accent); border-radius: 0; }
+    .burger { display: none; width: 44px; border: 0; border-radius: 10px; background: var(--c-sable); cursor: pointer; }
+    .burger svg { width: 22px; height: 22px; }
+    .tel-court { display: none; }
+    .frise { height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 18'%3E%3Cpath d='M0 0H36V4Q36 18 18 18Q0 18 0 4Z' fill='%23A8432F'/%3E%3Ccircle cx='18' cy='7' r='2.6' fill='%23FBF8F1'/%3E%3C/svg%3E") repeat-x left top / 36px 18px; }
+
+    /* Accueil */
+    .hero { position: relative; min-height: clamp(540px, 80vh, 740px); display: flex; align-items: center; color: var(--c-fond); background: var(--c-jade-nuit); }
+    .hero .ph { position: absolute; inset: 0; }
+    .hero .ph::after { left: auto; right: 14px; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(90deg, rgb(24 40 36 / .86) 0%, rgb(24 40 36 / .6) 40%, rgb(24 40 36 / 0) 72%); }
+    .hero .in { position: relative; z-index: 3; width: 100%; }
+    .hero-txt { max-width: 570px; display: grid; gap: 22px; padding-block: 72px 64px; }
+    .lieu { font-weight: 600; font-size: 16px; color: var(--c-miel); }
+    .hero h1 { font-size: clamp(36px, 5vw, 56px); }
+    .hero .lead { color: rgb(251 248 241 / .92); }
+
+    .chiffres { position: relative; background: var(--c-principal); color: var(--c-fond); }
+    .chiffres::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; z-index: 1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 18'%3E%3Cpath d='M0 0H36V4Q36 18 18 18Q0 18 0 4Z' fill='%232E6F62'/%3E%3Ccircle cx='18' cy='7' r='2.6' fill='%23FBF8F1'/%3E%3C/svg%3E") repeat-x left top / 36px 18px; }
+    .chiffres ul { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-block: 36px; }
+    .chiffres b { display: block; font: 38px/1 var(--f-titre); font-weight: 400; margin-bottom: 8px; }
+    .chiffres span { font-size: 16px; }
+
+    .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+    .duo .ph { aspect-ratio: 4 / 3; border-radius: 18px; }
+    .duo.inverse > :first-child { order: 2; }
+    .txt { display: grid; gap: 18px; align-content: start; }
+    .points { list-style: none; padding: 0; display: grid; gap: 10px; }
+    .points li { display: flex; gap: 12px; }
+    .points li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 9px; border-radius: 50%; background: var(--c-accent); }
+
+    .fond-sable { background: var(--c-sable); }
+    .fond-jade { background: var(--c-jade-clair); }
+    .reperes { background: var(--c-fond); border-radius: 18px; padding: clamp(22px, 3vw, 32px); display: grid; gap: 0; border: 1px solid rgb(46 42 38 / .1); }
+    .reperes li { list-style: none; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; padding-block: 18px; border-top: 1px solid rgb(46 42 38 / .12); }
+    .reperes li:first-child { border-top: 0; padding-top: 0; }
+    .reperes li:last-child { padding-bottom: 0; }
+    .reperes b { font: 28px/1.1 var(--f-titre); font-weight: 400; color: var(--c-accent); }
+    .reperes ul { padding: 0; display: grid; }
+
+    /* Chambres */
+    .cartes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
+    .chambre { background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid rgb(46 42 38 / .1); display: grid; align-content: start; }
+    .chambre .ph { aspect-ratio: 4 / 3; }
+    .chambre .corps { padding: 24px; display: grid; gap: 12px; }
+    .prix { font: 36px/1.1 var(--f-titre); color: var(--c-principal); }
+    .prix small { display: block; font: 600 16px/1.4 var(--f-texte); color: #5E554D; }
+    .lien { font-weight: 700; color: var(--c-principal); text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; }
+
+    .trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 36px; }
+    .bloc { background: var(--c-fond); border-radius: 18px; padding: 26px; display: grid; gap: 12px; align-content: start; border: 1px solid rgb(46 42 38 / .1); }
+    .bloc h3 { color: var(--c-principal); font-size: 23px; }
+
+    .acces { background: var(--c-jade-nuit); color: var(--c-fond); }
+    .acces .duo { align-items: start; }
+    .temps { display: flex; flex-wrap: wrap; gap: 10px 32px; padding: 18px 0; border-block: 1px solid rgb(251 248 241 / .25); }
+    .temps div b { display: block; font: 32px/1.1 var(--f-titre); font-weight: 400; color: var(--c-miel); }
+
+    .contact { background: var(--c-encre); color: var(--c-fond); }
+    .contact .duo { align-items: center; }
+    .numero { font: clamp(36px, 7vw, 54px)/1 var(--f-titre); color: var(--c-miel); text-decoration: none; }
+    .appel-final { background: var(--c-principal); color: var(--c-fond); text-align: center; }
+    .appel-final .txt { justify-items: center; }
+    .appel-final .actions { justify-content: center; }
+    .appel-final p { max-width: 32em; }
+
+    /* Table d'hôtes */
+    .menu { background: #fff; border: 1px solid rgb(46 42 38 / .12); border-radius: 18px; padding: clamp(24px, 4vw, 40px); display: grid; gap: 26px; position: relative; }
+    .menu::before { content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 18'%3E%3Cpath d='M0 0H36V4Q36 18 18 18Q0 18 0 4Z' fill='%23A8432F'/%3E%3Ccircle cx='18' cy='7' r='2.6' fill='%23FBF8F1'/%3E%3C/svg%3E") repeat-x center top / 36px 18px; }
+    .menu h3 { margin-top: 10px; font-size: 30px; color: var(--c-principal); }
+    .service { display: grid; gap: 6px; padding-top: 20px; border-top: 1px solid rgb(46 42 38 / .12); }
+    .service:first-of-type { border-top: 0; padding-top: 0; }
+    .service small { font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--c-accent); }
+    .service p { font: 24px/1.3 var(--f-titre); }
+    .service .ou { font: 600 15px/1.2 var(--f-texte); color: #5E554D; }
+    .tarif { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+
+    /* Chambres : détail */
+    .chambre-detail .ph { aspect-ratio: 4 / 3; }
+
+    /* Disponibilités */
+    .dispo { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+    .etape { display: grid; gap: 14px; }
+    .etape + .etape { margin-top: 36px; }
+    .etape h2 { font-size: 28px; }
+    .etape h2 span { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-right: 10px; border-radius: 50%; background: var(--c-accent); color: #fff; font: 700 18px/1 var(--f-texte); vertical-align: 3px; }
+    .choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .choix label { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 4px 10px; align-items: center; padding: 14px; border-radius: 14px; border: 2px solid rgb(46 42 38 / .2); background: #fff; cursor: pointer; font-weight: 600; font-size: 16px; }
+    .choix label:has(input:checked) { border-color: var(--c-principal); background: var(--c-jade-clair); }
+    .choix label:has(input:focus-visible) { outline: 3px solid var(--c-accent); outline-offset: 3px; }
+    .choix input { width: 20px; height: 20px; min-height: 0; margin: 0; accent-color: var(--c-principal); }
+    .choix span { display: block; }
+    .choix small { grid-column: 2; font-weight: 400; color: #5E554D; font-size: 15px; }
+    .consigne { font-weight: 600; min-height: 3.2em; }
+    .mois-liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .mois { background: #fff; border: 1px solid rgb(46 42 38 / .12); border-radius: 16px; padding: 14px 6px 10px; }
+    .mois h3 { text-align: center; font-size: 24px; text-transform: capitalize; margin-bottom: 8px; }
+    .grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .sem { text-align: center; font-weight: 700; font-size: 14px; padding-block: 6px; color: #5E554D; }
+    .vide { min-height: 44px; }
+    .jour { min-height: 44px; padding: 0; border: 2px solid #fff; border-radius: 12px; background: var(--c-sable); font-weight: 600; font-size: 16px; cursor: pointer; }
+    .jour:hover:not([aria-disabled="true"]) { background: var(--c-jade-clair); }
+    .jour[aria-disabled="true"] { cursor: not-allowed; background: #E6DFD2; color: #5E554D; text-decoration: line-through; font-weight: 400; }
+    .jour.passe { background: transparent; opacity: .5; text-decoration: none; }
+    .jour.dans { background: var(--c-jade-clair); }
+    .jour[aria-pressed="true"] { background: var(--c-principal); color: var(--c-fond); }
+    .jour[data-aujourdhui] { box-shadow: inset 0 0 0 2px var(--c-accent); }
+    .legende { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; padding: 0; font-size: 15px; }
+    .legende li { display: inline-flex; align-items: center; gap: 8px; }
+    .legende i { width: 20px; height: 20px; border-radius: 6px; border: 2px solid #fff; background: var(--c-sable); box-shadow: 0 0 0 1px rgb(46 42 38 / .2); }
+    .legende .l-pris { background: #E6DFD2; }
+    .legende .l-choisi { background: var(--c-principal); }
+    .legende .l-auj { box-shadow: inset 0 0 0 2px var(--c-accent); }
+
+    .recap { background: var(--c-jade-nuit); color: var(--c-fond); border-radius: 18px; padding: clamp(22px, 3vw, 30px); display: grid; gap: 12px; }
+    .recap h2 { font-size: 28px; }
+    .recap dl { display: grid; gap: 4px; }
+    .recap dt { font-size: 15px; color: var(--c-miel); }
+    .recap dd { font-weight: 600; margin-bottom: 8px; }
+    .recap .total { font: 34px/1.15 var(--f-titre); color: #fff; }
+    .recap .alerte { background: var(--c-miel); color: var(--c-encre); border-radius: 10px; padding: 10px 14px; font-weight: 600; font-size: 15px; }
+    form { background: #fff; border: 1px solid rgb(46 42 38 / .12); border-radius: 18px; padding: clamp(20px, 3vw, 30px); display: grid; gap: 14px; margin-top: 18px; }
+    .champs { display: grid; gap: 14px; }
+    label.champ { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+    input[type=text], input[type=tel], input[type=email], textarea { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid rgb(46 42 38 / .35); background: #fff; font-size: 16px; }
+    textarea { min-height: 110px; resize: vertical; }
+
+    footer { background: #1D1A17; color: rgb(251 248 241 / .78); font-size: 15px; }
+    footer .in { padding-block: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+    @media (max-width: 900px) {
+      .burger { display: inline-grid; place-items: center; }
+      #menu { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; padding: 8px max(16px, 4vw) 16px; background: var(--c-fond); border-bottom: 1px solid rgb(46 42 38 / .1); }
+      #menu[data-ouvert] { display: flex; }
+      #menu a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--c-accent); }
+      .duo, .cartes, .trois, .dispo { grid-template-columns: minmax(0, 1fr); }
+      .duo.inverse > :first-child { order: 0; }
+      .chiffres ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      .tel-long { display: none; }
+      .tel-court { display: inline; }
+      .tete .btn { padding: 10px 16px; }
+      .hero { display: block; min-height: 0; }
+      .hero::before { display: none; }
+      .hero .ph { position: relative; aspect-ratio: 605 / 756; max-height: 460px; }
+      .hero .ph::after { left: 14px; right: auto; }
+      .hero-txt { padding-block: 32px 48px; }
+      .marque { font-size: 22px; }
+      .tete .in { gap: 10px; }
+      .chiffres b { font-size: 30px; }
+      .reperes li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+      .choix label { padding: 12px 10px; }
+      .mois-liste { grid-template-columns: minmax(0, 1fr); }
+      .menu::before { left: 12px; right: 12px; }
+    }
+    @media (max-width: 420px) { .marque svg { display: none; } .tete .btn svg { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" data-demo-bar>
+    <div>
+      <a href="../../portfolio.html">&larr; Retour au portfolio</a>
+      <a href="../../projets/kaz-bardeaux.html">Voir l&rsquo;étude de cas&nbsp;&rarr;</a>
+    </div>
+  </div>
+
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="i-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-case" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15 16 5l14 10"/><path d="M6 14v13h20V14"/><path d="M6 20c2 2 4 2 5 0 1 2 4 2 5 0 1 2 4 2 5 0 1 2 3 2 5 0" stroke-width="1.8"/><path d="M14 27v-5h4v5"/></symbol>
+  </svg>
+
+  <header class="tete">
+    <div class="in">
+      <a class="marque" href="../kaz-bardeaux.html"><svg aria-hidden="true"><use href="#i-case" /></svg>Kaz Bardeaux</a>
+      <nav id="menu" aria-label="Navigation principale">
+        <a href="../kaz-bardeaux.html">Accueil</a>
+        <a href="chambres.html" aria-current="page">Chambres</a>
+        <a href="table-hotes.html">Table d&rsquo;hôtes</a>
+        <a href="disponibilites.html">Disponibilités</a>
+      </nav>
+      <a class="btn btn-jade" href="disponibilites.html" data-cta><svg aria-hidden="true"><use href="#i-cal" /></svg><span class="tel-long">Voir les dates libres</span><span class="tel-court">Dates libres</span></a>
+      <button class="burger" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><svg aria-hidden="true"><use href="#i-menu" /></svg></button>
+    </div>
+  </header>
+
+  <main id="haut">
+    <section class="band" style="padding-bottom: 0">
+      <div class="in">
+        <div class="txt">
+          <h1 style="font-size: clamp(36px, 5vw, 54px)">Deux chambres dans la case</h1>
+          <p class="lead">Des murs en planches blanches, un plancher ancien et des volets verts. Chaque chambre a sa salle d&rsquo;eau privée.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="letchi">
+      <div class="in duo">
+        <div class="ph" data-fichier="kaz-bardeaux-chambre-letchi.webp">
+          <img src="../../assets/img/demos/kaz-bardeaux-chambre-letchi.webp" alt="La chambre Letchi : un lit à baldaquin en bois sombre avec moustiquaire blanche, un plancher ancien et une porte-fenêtre ouverte sur la varangue" width="1152" height="864" loading="lazy" />
+        </div>
+        <div class="txt">
+          <h2>La chambre Letchi</h2>
+          <p class="prix">95&nbsp;€ <small>la nuit pour deux, petit-déjeuner compris</small></p>
+          <p class="lead">La plus grande des deux, avec une porte-fenêtre qui s&rsquo;ouvre directement sur la varangue.</p>
+          <ul class="points">
+            <li>Un lit à baldaquin de 160, avec moustiquaire</li>
+            <li>Une table de chevet et une chaise en bois ancien</li>
+            <li>Un plancher d&rsquo;origine, des poutres apparentes</li>
+            <li>Salle d&rsquo;eau privée avec douche</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="band fond-sable" id="goyavier">
+      <div class="in duo inverse">
+        <div class="txt">
+          <h2>La chambre Goyavier</h2>
+          <p class="prix">85&nbsp;€ <small>la nuit pour deux, petit-déjeuner compris</small></p>
+          <p class="lead">Plus simple et très calme, avec une fenêtre sur les manguiers du jardin.</p>
+          <ul class="points">
+            <li>Un lit double de 140</li>
+            <li>Une armoire ancienne pour ranger vos affaires</li>
+            <li>Un fauteuil en rotin près de la fenêtre</li>
+            <li>Salle d&rsquo;eau privée avec douche</li>
+          </ul>
+        </div>
+        <div class="ph" data-fichier="kaz-bardeaux-chambre-goyavier.webp">
+          <img src="../../assets/img/demos/kaz-bardeaux-chambre-goyavier.webp" alt="La chambre Goyavier : un lit double sous un plaid vert, une armoire ancienne en bois, un fauteuil en rotin et une fenêtre sur un manguier" width="1152" height="864" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="in">
+        <div class="txt">
+          <h2>Ce qui est compris, et les horaires</h2>
+        </div>
+        <div class="trois">
+          <div class="bloc">
+            <h3>Dans le prix</h3>
+            <ul class="points">
+              <li>Le petit-déjeuner à la varangue</li>
+              <li>Le linge de lit et les serviettes</li>
+              <li>Le wifi et le parking dans la cour</li>
+              <li>L&rsquo;accès libre au jardin</li>
+            </ul>
+          </div>
+          <div class="bloc">
+            <h3>Les horaires</h3>
+            <ul class="points">
+              <li>Arrivée à partir de 16&nbsp;h</li>
+              <li>Départ avant 11&nbsp;h</li>
+              <li>Si vous arrivez plus tard, prévenez Mireille</li>
+            </ul>
+          </div>
+          <div class="bloc">
+            <h3>Bon à savoir</h3>
+            <ul class="points">
+              <li>2 nuits minimum le week-end</li>
+              <li>Les animaux ne sont pas acceptés</li>
+              <li>Taxe de séjour en plus, payée sur place</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band appel-final">
+      <div class="in">
+        <div class="txt">
+          <h2>Quelles nuits sont libres&nbsp;?</h2>
+          <p class="lead">Choisissez votre chambre sur le calendrier, vos dates, et envoyez votre demande à Mireille.</p>
+          <div class="actions">
+            <a class="btn btn-clair" href="disponibilites.html"><svg aria-hidden="true"><use href="#i-cal" /></svg>Voir les dates libres</a>
+            <a class="btn btn-ligne" href="tel:+262262000002" data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg>Appeler Mireille</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="in">
+      <span>Kaz Bardeaux · L&rsquo;Entre-Deux · 0262 00 00 02</span>
+      <span>© 2026 Kaz Bardeaux — Site démo, informations fictives</span>
+    </div>
+  </footer>
+  <script src="../../assets/js/demo-base.js" defer></script>
+</body>
+</html>
