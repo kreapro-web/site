@@ -318,7 +318,7 @@
   C.modeleDef = function (id) { return modeles[id] || null; };
   C.enregistrerModele = function (def) {
     modeles[def.id] = def;
-    if (etat && etat.modele === def.id) rendreApercu();
+    if (etat && etat.modele === def.id) { rendreApercu(); majStyle(); }
   };
 
   function chargerModele(id) {
@@ -505,8 +505,85 @@
     return Math.max(0, Math.min(C.MAX_ZONES, C.MAX_PAGES - C.pagesDuSite(sans).length));
   }
 
+  /* ---------- Couleurs et polices ---------- */
+
+  var modelePalettes = '', gesteCouleur = 0, minuteurCouleur = 0;
+  var PERSO = ['perso-principale', 'perso-accent'];
+
+  // Les pastilles ne sont refaites que si le modèle change : le focus clavier reste sur la pastille choisie.
+  function majStyle() {
+    var def = etat && modeles[etat.modele];
+    if (!def) return;
+    if (modelePalettes !== def.id) {
+      modelePalettes = def.id;
+      $('palettes').innerHTML = def.palettes.map(function (p) {
+        var c = p.couleurs;
+        return '<button type="button" data-palette="' + p.id + '" aria-pressed="false" aria-label="' + esc(p.nom) + '" title="' + esc(p.nom) + '">' +
+          '<span class="chip" aria-hidden="true"><i style="background:' + c.principale + '"></i><i style="background:' + c.accent + '"></i><i style="background:' + c.fond + '"></i></span>' +
+          '<span>' + esc(p.nom) + '</span></button>';
+      }).join('');
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('#palettes [data-palette]'), function (b) {
+      b.setAttribute('aria-pressed', String(etat.palette === b.dataset.palette));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#polices [data-police]'), function (b) {
+      b.setAttribute('aria-pressed', String(etat.police === b.dataset.police));
+    });
+    // Les sélecteurs de couleur montrent la couleur en vigueur, sauf pendant qu'on les manipule.
+    var p = typeof etat.palette === 'object' ? etat.palette : def.palettes.filter(function (x) { return x.id === etat.palette; })[0].couleurs;
+    [p.principale, p.accent].forEach(function (v, i) {
+      var el = $(PERSO[i]);
+      if (el.value !== v.toLowerCase() && document.activeElement !== el) el.value = v.toLowerCase();
+    });
+  }
+
+  // Pendant un glissé de couleur, l'aperçu change sur place (variables CSS) sans être redessiné ; l'état et l'historique suivent 250 ms après.
+  function couleursPerso() {
+    var perso = { principale: $(PERSO[0]).value, accent: $(PERSO[1]).value };
+    var def = modeles[etat.modele];
+    try {
+      var c = C.couleursFinales(perso, def), st = $('apercu').contentDocument.documentElement.style;
+      st.setProperty('--principale', c.principale); st.setProperty('--sur-principale', c.surPrincipale);
+      st.setProperty('--accent', c.accent); st.setProperty('--texte', c.texte);
+    } catch (err) { /* pas d'accès */ }
+    clearTimeout(minuteurCouleur);
+    minuteurCouleur = setTimeout(function () { appliquerPerso(perso, 'couleurs' + gesteCouleur); }, 250);
+  }
+  function appliquerPerso(perso, groupe) {
+    clearTimeout(minuteurCouleur);
+    C.modifier(function (e) { e.palette = perso; }, groupe);
+  }
+
+  function brancherStyle() {
+    $('palettes').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-palette]');
+      if (b) C.modifier(function (e) { e.palette = b.dataset.palette; });
+    });
+    $('polices').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-police]');
+      if (b) C.modifier(function (e) { e.police = b.dataset.police; });
+    });
+    PERSO.forEach(function (id) {
+      $(id).addEventListener('input', couleursPerso);
+      // Fin du geste : on enregistre tout de suite, et le geste suivant fera un nouveau pas d'historique.
+      $(id).addEventListener('change', function () {
+        appliquerPerso({ principale: $(PERSO[0]).value, accent: $(PERSO[1]).value }, 'couleurs' + gesteCouleur);
+        gesteCouleur++;
+      });
+    });
+    // Les 6 polices du panneau en une seule requête Google Fonts.
+    var l = document.createElement('link');
+    l.rel = 'stylesheet'; l.media = 'print'; l.onload = function () { l.media = 'all'; };
+    l.href = 'https://fonts.googleapis.com/css2?' + C.POLICES.map(function (f) { return f.google.replace(/&display=swap$/, ''); }).join('&') + '&display=swap';
+    document.head.appendChild(l);
+    $('polices').innerHTML = '<button type="button" data-police="modele" aria-pressed="false">Celle du modèle</button>' + C.POLICES.map(function (f) {
+      return '<button type="button" data-police="' + f.id + '" aria-pressed="false" style="font-family:' + f.titres + '">' + esc(f.nom) + '</button>';
+    }).join('');
+  }
+
   function majPanneau() {
     if (!etat) return;
+    majStyle();
     var plein = !C.peutAjouterPage(etat);
     Array.prototype.forEach.call(document.querySelectorAll('#pages [data-besoin]'), function (c) {
       var b = c.dataset.besoin, coche = etat.besoins.indexOf(b) > -1;
@@ -710,6 +787,7 @@
     remplir();
     brancher();
     brancherPanneau();
+    brancherStyle();
     etat = lire();
     $('nom-commerce').maxLength = C.LIMITES.nom;
     afficher(!!etat);

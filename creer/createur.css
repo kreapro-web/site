@@ -50,6 +50,14 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 .modeles b{font-family:var(--titre);color:var(--violet)}
 .modeles span{font-size:15px}
 #message-modele{margin-top:8px;color:#8a1c1c;font-weight:600}
+.palettes,.polices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.palettes button,.polices button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 8px;border:2px solid transparent;border-radius:12px;background:#fff;color:inherit;font-size:15px;text-align:left;box-shadow:0 0 0 1px #3d0b3730}
+.palettes button[aria-pressed=true],.polices button[aria-pressed=true]{border-color:var(--violet);font-weight:700}
+.polices button{font-size:17px}.polices [data-police=modele]{grid-column:1/-1;font-size:15px}
+.chip{flex:none;display:flex;overflow:hidden;width:42px;height:24px;border-radius:6px;box-shadow:0 0 0 1px #0004}
+.chip i{flex:1}.chip i:first-child{flex:2}
+.perso label{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-weight:600}
+.perso input{flex:none;width:56px;height:36px;padding:0;border:1px solid #3d0b3766;border-radius:8px;background:#fff}
 .historique{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0 0 18px}
 .historique .btn{padding:8px 14px}
 

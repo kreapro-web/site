@@ -35,8 +35,11 @@
     return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
   }
 
-  // Le noir ou le blanc, selon le plus lisible sur ce fond (toujours au moins 4,58).
-  function lisible(fond) { return ratio('#111111', fond) >= ratio('#ffffff', fond) ? '#111111' : '#ffffff'; }
+  // Le noir ou le blanc, selon le plus lisible sur ce fond : toujours au moins 4,5 (le gris #111 ne suffit pas sur les gris moyens).
+  function lisible(fond) {
+    var nuit = ratio('#111111', fond) >= 4.5 ? '#111111' : '#000000';
+    return ratio(nuit, fond) >= ratio('#ffffff', fond) ? nuit : '#ffffff';
+  }
 
   // paletteOuPerso : un id ('p1'…), un objet { principale, accent } ou une palette complète du modèle.
   function couleursFinales(paletteOuPerso, modele) {
