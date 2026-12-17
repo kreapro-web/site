@@ -48,11 +48,53 @@
   /* ---------- État ---------- */
 
   C.nouvelEtat = function (metierId, nom) {
-    var m = C.METIERS[metierId] || C.METIERS.restaurant;
-    return { v: 1, metier: C.METIERS[metierId] ? metierId : 'restaurant', modele: 'colonne', nom: nom || m.exemple.nom,
+    var ok = propre(C.METIERS, metierId);
+    var m = ok ? C.METIERS[metierId] : C.METIERS.restaurant;
+    return { v: 1, metier: ok ? metierId : 'restaurant', modele: 'colonne', nom: nom || m.exemple.nom,
       besoins: [], pagesLibres: [], zones: [], textes: {}, listes: {}, photos: {}, sections: {}, palette: 'p1', police: 'modele' };
   };
   C.etat = function () { return etat; };
+
+  /* Un état venu du stockage (ou d'un bloc collé) est toujours remis en forme ici : rien n'est interpolé sans contrôle. */
+  function propre(o, k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k); }
+  function objet(x) { return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; }
+  function chaines(x, max) {
+    return (Array.isArray(x) ? x : []).filter(function (v) { return typeof v === 'string' && v; }).map(function (v) { return v.slice(0, max || 80); });
+  }
+
+  C.normaliser = function (brut) {
+    if (!brut || typeof brut !== 'object' || brut.v !== 1 || !propre(C.METIERS, brut.metier)) return null;
+    var e = C.nouvelEtat(brut.metier, '');
+    if (typeof brut.nom === 'string') e.nom = brut.nom.slice(0, C.LIMITES.nom);
+    e.modele = C.MODELES.indexOf(brut.modele) > -1 ? brut.modele : 'colonne';
+    e.besoins = chaines(brut.besoins).filter(function (b) { return propre(C.BESOINS, b); });
+    e.pagesLibres = chaines(brut.pagesLibres).filter(function (p) { return C.PAGES_LIBRES.indexOf(p) > -1; });
+    e.zones = chaines(brut.zones, 40).slice(0, C.MAX_ZONES);
+    var t = objet(brut.textes);
+    Object.keys(t).forEach(function (k) { if (typeof t[k] === 'string') e.textes[k] = t[k].slice(0, 2000); });
+    var l = objet(brut.listes);
+    ['prestations', 'faq', 'actus', 'horaires'].forEach(function (k) {
+      if (!Array.isArray(l[k])) return;
+      e.listes[k] = l[k].filter(function (it) { return it && typeof it === 'object' && !Array.isArray(it); }).map(function (it) {
+        var n = {};
+        Object.keys(it).forEach(function (c) { if (typeof it[c] === 'string') n[c] = it[c].slice(0, 2000); });
+        return n;
+      });
+    });
+    var ph = objet(brut.photos);
+    Object.keys(ph).forEach(function (k) { if (typeof ph[k] === 'string') e.photos[k] = ph[k]; });
+    var se = objet(brut.sections);
+    Object.keys(se).forEach(function (k) {
+      if (!Array.isArray(se[k])) return;
+      e.sections[k] = se[k].filter(function (x) { return x && typeof x.id === 'string'; })
+        .map(function (x) { return { id: x.id, visible: x.visible !== false }; });
+    });
+    var pa = brut.palette, hex = /^#[0-9a-f]{6}$/i;
+    e.palette = typeof pa === 'string' && /^p[1-6]$/.test(pa) ? pa
+      : pa && typeof pa === 'object' && hex.test(pa.principale) && hex.test(pa.accent) ? { principale: pa.principale, accent: pa.accent } : 'p1';
+    e.police = brut.police === 'modele' || C.POLICES.some(function (f) { return f.id === brut.police; }) ? brut.police : 'modele';
+    return e;
+  };
 
   function aDesModifs(e) {
     return Object.keys(e.textes).length > 0 || Object.keys(e.listes).length > 0 || Object.keys(e.photos).length > 0 ||
@@ -124,8 +166,7 @@
   }
   function lire() {
     try {
-      var e = JSON.parse(localStorage.getItem(CLE));
-      return e && e.v === 1 && C.METIERS[e.metier] ? e : null;
+      return C.normaliser(JSON.parse(localStorage.getItem(CLE)));
     } catch (err) { return null; }
   }
 
@@ -187,14 +228,31 @@
     if (!def) { chargerModele(etat.modele).then(rendreApercu, function () { return choisirModele('colonne'); }); return; }
     var site = C.resoudre(etat);
     if (!site.pages.some(function (p) { return p.id === pageCourante; })) pageCourante = 'accueil';
-    var cadre = $('apercu'), scroll = 0;
-    try { if (derniere === etat.modele + pageCourante) scroll = cadre.contentWindow.scrollY; } catch (err) { /* pas d'accès */ }
-    derniere = etat.modele + pageCourante;
+    var cadre = $('apercu'), scroll = 0, continu = def.mode === 'continu';
+    // Mode continu : toute la page défile, on garde la position (même modèle) ou on saute à la page courante.
+    var cle = continu ? etat.modele : etat.modele + pageCourante;
+    try { if (derniere === cle) scroll = cadre.contentWindow.scrollY; } catch (err) { /* pas d'accès */ }
+    var ancre = continu && derniere !== cle;
+    derniere = cle;
     cadre.onload = function () {
-      try { cadre.contentWindow.scrollTo(0, scroll); } catch (err) { /* pas d'accès */ }
+      if (ancre) defiler(false);
+      else try { cadre.contentWindow.scrollTo(0, scroll); } catch (err) { /* pas d'accès */ }
       envoyerEdition();
     };
     cadre.srcdoc = documentApercu(site, def, pageCourante);
+  }
+
+  // Mode continu : fait défiler l'aperçu jusqu'au bloc [data-page] de la page courante, sans le redessiner.
+  function defiler(doux) {
+    try {
+      var blocs = $('apercu').contentDocument.querySelectorAll('[data-page]');
+      for (var i = 0; i < blocs.length; i++) {
+        if (blocs[i].getAttribute('data-page') === pageCourante) {
+          var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          blocs[i].scrollIntoView({ behavior: doux && !calme ? 'smooth' : 'auto', block: 'start' });
+        }
+      }
+    } catch (err) { /* pas d'accès */ }
   }
 
   function envoyerEdition() {
@@ -203,7 +261,12 @@
   }
   C.modeEdition = function (actif) { edition = !!actif; rendreApercu(); envoyerEdition(); };
 
-  function aller(page) { pageCourante = page; rendreApercu(); }
+  function aller(page) {
+    var def = etat && modeles[etat.modele];
+    pageCourante = page;
+    if (def && def.mode === 'continu') defiler(true);
+    else rendreApercu();
+  }
 
   window.addEventListener('message', function (ev) {
     var m = ev.data;
@@ -213,6 +276,7 @@
 
   /* ---------- Modèles chargés à la demande ---------- */
 
+  C.modeleDef = function (id) { return modeles[id] || null; };
   C.enregistrerModele = function (def) {
     modeles[def.id] = def;
     if (etat && etat.modele === def.id) rendreApercu();
@@ -220,6 +284,7 @@
 
   function chargerModele(id) {
     if (modeles[id]) return Promise.resolve();
+    if (C.MODELES.indexOf(id) < 0) return Promise.reject(new Error(id));
     if (!chargements[id]) {
       chargements[id] = new Promise(function (ok, ko) {
         var s = document.createElement('script');

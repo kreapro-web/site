@@ -153,7 +153,7 @@
     '#menu ul{display:grid;gap:2px;margin:0;padding:0;list-style:none}' +
     '#menu a{display:block;padding:9px 12px;border-radius:4px;text-decoration:none;font-weight:600}' +
     '#menu a:hover{text-decoration:underline}' +
-    '#menu a[aria-current]{box-shadow:inset 3px 0 0 var(--sur-principale);background:rgb(255 255 255/.14)}' +
+    '#menu a[aria-current]{box-shadow:inset 3px 0 0 var(--sur-principale);background:color-mix(in srgb,var(--sur-principale) 16%,transparent)}' +
     '.lat-bas{margin-top:auto;font-size:16px}.lat-bas p{margin:6px 0 0;opacity:.95}' +
     '.tel{font-weight:700;font-size:20px;text-decoration:none}' +
     '.col{margin-left:min(280px,30vw);padding:56px clamp(20px,5vw,64px) 90px}' +

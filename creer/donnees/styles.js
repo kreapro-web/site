@@ -17,6 +17,8 @@
       google: 'family=Bebas+Neue&family=Lato:wght@400;700&display=swap' }
   ];
 
+  var HEX = /^#[0-9a-f]{6}$/i;
+
   function rgb(hex) {
     var h = String(hex).replace('#', '');
     if (h.length === 3) h = h.replace(/./g, '$&$&');
@@ -47,7 +49,10 @@
       choix = p ? p.couleurs : base;
     }
     for (var k in base) c[k] = base[k];
-    for (var k2 in choix) c[k2] = choix[k2];
+    // Seules les couleurs #RRGGBB valides passent : le reste retombe sur la palette p1 du modèle.
+    if (choix && typeof choix === 'object') {
+      for (var k2 in choix) if (HEX.test(choix[k2])) c[k2] = choix[k2];
+    }
     c.surface = c.surface || c.fond;
     if (ratio(c.texte, c.fond) < 4.5) c.texte = lisible(c.fond);
     if (ratio(c.texte, c.surface) < 4.5) c.texte = lisible(c.fond);
