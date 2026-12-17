@@ -29,9 +29,10 @@
       --c-fond: #FBF8F1; --c-encre: #2E2A26; --c-principal: #2E6F62; --c-accent: #A8432F;
       --c-bois: #7A5236; --c-sable: #F1EADB; --c-jade-clair: #DCEBE5; --c-jade-nuit: #1F4A41; --c-miel: #F0D9B5;
       --f-titre: "Libre Caslon Display", Georgia, serif; --f-texte: "Libre Franklin", system-ui, sans-serif;
+      --frise-brique: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 18'%3E%3Cpath d='M0 0H36V4Q36 18 18 18Q0 18 0 4Z' fill='%23A8432F'/%3E%3Ccircle cx='18' cy='7' r='2.6' fill='%23FBF8F1'/%3E%3C/svg%3E");
     }
     .in { max-width: 1180px; margin: 0 auto; padding: 0 max(16px, 4vw); }
-    .band { padding-block: clamp(56px, 8vw, 104px); }
+    .band { padding-block: clamp(52px, 7vw, 96px); }
     h1 { letter-spacing: -.005em; }
     h2 { font-size: clamp(32px, 4vw, 46px); }
     h3 { font-size: 24px; }
@@ -43,102 +44,124 @@
       font-weight: 700; font-size: 17px; text-decoration: none; cursor: pointer; white-space: nowrap; }
     .btn svg { width: 20px; height: 20px; flex: none; }
     .btn-jade { background: var(--c-principal); color: var(--c-fond); }
-    .btn-clair { background: var(--c-fond); color: var(--c-encre); }
-    .btn-ligne { background: transparent; color: var(--c-fond); box-shadow: inset 0 0 0 2px rgb(251 248 241 / .75); }
+    .btn-brique { background: var(--c-accent); color: #fff; }
     .btn-ligne-jade { background: transparent; color: var(--c-principal); box-shadow: inset 0 0 0 2px var(--c-principal); }
     .btn:hover { filter: brightness(1.1); }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .actions.centre { justify-content: center; }
 
-    /* En-tête et lambrequin */
-    .tete { position: sticky; top: var(--barre); z-index: 50; background: rgb(251 248 241 / .96); backdrop-filter: blur(8px); border-bottom: 1px solid rgb(46 42 38 / .1); }
-    .tete::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; pointer-events: none;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 18'%3E%3Cpath d='M0 0H36V4Q36 18 18 18Q0 18 0 4Z' fill='%232E6F62'/%3E%3Ccircle cx='18' cy='7' r='2.6' fill='%23FBF8F1'/%3E%3C/svg%3E") repeat-x left top / 36px 18px; }
-    .tete .in { height: 72px; display: flex; align-items: center; gap: 20px; }
-    .marque { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font: 25px/1 var(--f-titre); text-decoration: none; color: var(--c-principal); margin-right: auto; }
-    .marque svg { width: 32px; height: 32px; }
-    #menu { display: flex; gap: 2px; position: relative; z-index: 2; }
-    #menu a { padding: 10px 14px; text-decoration: none; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; min-height: 44px; }
+    /* En-tête de magazine : logo au centre, deux liens de chaque côté */
+    .tete { position: sticky; top: var(--barre); z-index: 50; background: rgb(251 248 241 / .97); backdrop-filter: blur(8px); border-bottom: 4px double rgb(46 42 38 / .28); }
+    .tete .in { position: relative; min-height: 76px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 20px; }
+    .marque { grid-column: 2; grid-row: 1; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font: 29px/1 var(--f-titre); text-decoration: none; color: var(--c-principal); }
+    .marque svg { width: 34px; height: 34px; }
+    #menu { display: contents; }
+    #menu .g { display: flex; gap: 2px; grid-row: 1; }
+    #menu .g1 { grid-column: 1; justify-self: end; }
+    #menu .g2 { grid-column: 3; justify-self: start; }
+    #menu a { padding: 10px 14px; text-decoration: none; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
     #menu a:hover { background: var(--c-sable); }
     #menu a[aria-current="page"] { color: var(--c-principal); box-shadow: inset 0 -3px 0 var(--c-accent); border-radius: 0; }
-    .burger { display: none; width: 44px; border: 0; border-radius: 10px; background: var(--c-sable); cursor: pointer; }
+    .tete .cta { grid-column: 3; grid-row: 1; justify-self: end; padding: 10px 18px; font-size: 16px; }
+    .burger { display: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: var(--c-sable); cursor: pointer; }
     .burger svg { width: 22px; height: 22px; }
+    @media (min-width: 1181px) { .tete .in { max-width: 1400px; padding: 0 24px; } }
     .tel-court { display: none; }
-    .frise { height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 18'%3E%3Cpath d='M0 0H36V4Q36 18 18 18Q0 18 0 4Z' fill='%23A8432F'/%3E%3Ccircle cx='18' cy='7' r='2.6' fill='%23FBF8F1'/%3E%3C/svg%3E") repeat-x left top / 36px 18px; }
+    .frise { height: 18px; background: var(--frise-brique) repeat-x left top / 36px 18px; }
+    .frise.haut { transform: scaleY(-1); }
 
-    /* Accueil */
-    .hero { position: relative; min-height: clamp(540px, 80vh, 740px); display: flex; align-items: center; color: var(--c-fond); background: var(--c-jade-nuit); }
-    .hero .ph { position: absolute; inset: 0; }
-    .hero .ph::after { left: auto; right: 14px; }
-    .hero::before { content: ""; position: absolute; inset: 0; z-index: 2;
-      background: linear-gradient(90deg, rgb(24 40 36 / .86) 0%, rgb(24 40 36 / .6) 40%, rgb(24 40 36 / 0) 72%); }
-    .hero .in { position: relative; z-index: 3; width: 100%; }
-    .hero-txt { max-width: 570px; display: grid; gap: 22px; padding-block: 72px 64px; }
-    .lieu { font-weight: 600; font-size: 16px; color: var(--c-miel); }
-    .hero h1 { font-size: clamp(36px, 5vw, 56px); }
-    .hero .lead { color: rgb(251 248 241 / .92); }
+    /* Accueil : titre centré et gravure */
+    .une { text-align: center; padding-block: clamp(36px, 6vw, 72px) clamp(40px, 6vw, 72px); display: grid; justify-items: center; gap: clamp(18px, 2.4vw, 28px); }
+    .kicker { display: flex; align-items: center; justify-content: center; gap: 16px; width: 100%; margin: 0; font-weight: 700; font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: var(--c-accent); }
+    .kicker::before, .kicker::after { content: ""; height: 1px; width: min(18vw, 120px); background: currentColor; opacity: .55; }
+    .une h1 { font-size: clamp(38px, 7.4vw, 98px); line-height: 1.02; max-width: 15em; text-wrap: balance; color: var(--c-principal); }
+    .chapeau { font: italic clamp(20px, 2.2vw, 26px)/1.45 var(--f-titre); max-width: 34em; text-wrap: balance; margin: 0; }
+    .gravure { margin: 0; display: grid; gap: 0; }
+    .gravure .cadre { border-inline: 1px solid rgb(46 42 38 / .3); }
+    .gravure .ph { aspect-ratio: 21 / 9; }
+    figcaption { font-weight: 600; font-size: 13px; line-height: 1.5; letter-spacing: .16em; text-transform: uppercase; color: #5E554D; }
+    .gravure figcaption { text-align: center; padding-top: 14px; }
 
-    .chiffres { position: relative; background: var(--c-principal); color: var(--c-fond); }
-    .chiffres::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; z-index: 1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 18'%3E%3Cpath d='M0 0H36V4Q36 18 18 18Q0 18 0 4Z' fill='%232E6F62'/%3E%3Ccircle cx='18' cy='7' r='2.6' fill='%23FBF8F1'/%3E%3C/svg%3E") repeat-x left top / 36px 18px; }
-    .chiffres ul { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-block: 36px; }
-    .chiffres b { display: block; font: 38px/1 var(--f-titre); font-weight: 400; margin-bottom: 8px; }
-    .chiffres span { font-size: 16px; }
-
-    .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
-    .duo .ph { aspect-ratio: 4 / 3; border-radius: 18px; }
-    .duo.inverse > :first-child { order: 2; }
-    .txt { display: grid; gap: 18px; align-content: start; }
+    /* Doubles pages */
+    .titre-section { display: grid; gap: 14px; justify-items: center; text-align: center; margin-bottom: clamp(28px, 4vw, 48px); }
+    .titre-section h2 { max-width: 16em; text-wrap: balance; }
+    .deux-col { column-count: 2; column-gap: clamp(28px, 5vw, 64px); column-rule: 1px solid rgb(46 42 38 / .18); }
+    .deux-col p, .deux-col ul { margin: 0 0 1em; break-inside: avoid-column; }
+    .deux-col .lead { max-width: none; }
+    .lettrine::first-letter { float: left; font: 5.4em/.78 var(--f-titre); color: var(--c-accent); padding: .06em .1em 0 0; }
+    .exergue { margin: clamp(36px, 5vw, 64px) auto; max-width: 21em; text-align: center; font: clamp(27px, 3.8vw, 42px)/1.22 var(--f-titre); color: var(--c-principal); text-wrap: balance; }
+    .exergue::before { content: "«"; display: block; font-size: 1.9em; line-height: .7; color: var(--c-accent); margin-bottom: 14px; }
+    .exergue p { margin: 0; }
+    .fig { margin: 0; }
+    .fig figcaption { padding-top: 10px; }
+    .fig .ph { aspect-ratio: 4 / 3; }
+    .fig.large .ph { aspect-ratio: 21 / 9; }
     .points { list-style: none; padding: 0; display: grid; gap: 10px; }
     .points li { display: flex; gap: 12px; }
     .points li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 9px; border-radius: 50%; background: var(--c-accent); }
+    .points.cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 40px; }
 
     .fond-sable { background: var(--c-sable); }
-    .fond-jade { background: var(--c-jade-clair); }
-    .reperes { background: var(--c-fond); border-radius: 18px; padding: clamp(22px, 3vw, 32px); display: grid; gap: 0; border: 1px solid rgb(46 42 38 / .1); }
-    .reperes li { list-style: none; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; padding-block: 18px; border-top: 1px solid rgb(46 42 38 / .12); }
-    .reperes li:first-child { border-top: 0; padding-top: 0; }
-    .reperes li:last-child { padding-bottom: 0; }
-    .reperes b { font: 28px/1.1 var(--f-titre); font-weight: 400; color: var(--c-accent); }
-    .reperes ul { padding: 0; display: grid; }
+
+    /* Chronologie en frise horizontale */
+    .chrono { list-style: none; padding: 34px 0 0; margin: clamp(32px, 4vw, 52px) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; position: relative; }
+    .chrono::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; border-top: 2px solid var(--c-bois); }
+    .chrono li { position: relative; display: grid; gap: 4px; align-content: start; }
+    .chrono li::before { content: ""; position: absolute; left: 0; top: -33px; width: 16px; height: 16px; border-radius: 50%; background: var(--c-accent); box-shadow: 0 0 0 4px var(--c-fond); }
+    .chrono b { font: 46px/1 var(--f-titre); font-weight: 400; color: var(--c-accent); }
+    .chrono strong { font-size: 18px; }
 
     /* Chambres */
-    .cartes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
-    .chambre { background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid rgb(46 42 38 / .1); display: grid; align-content: start; }
+    .debut-chambres { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+    .txt { display: grid; gap: 18px; align-content: start; }
+    .txt .kicker { justify-content: flex-start; }
+    .enbref { list-style: none; padding: 22px; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 20px; border: 1px solid var(--c-bois); outline: 1px solid var(--c-bois); outline-offset: 5px; background: var(--c-fond); }
+    .enbref b { display: block; font: 32px/1.05 var(--f-titre); font-weight: 400; color: var(--c-accent); margin-bottom: 4px; }
+    .enbref span { font-size: 15px; display: block; }
+    .cartes { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); margin-top: clamp(40px, 5vw, 64px); align-items: start; }
+    .chambre { display: grid; align-content: start; }
+    .chambre:nth-child(2) { margin-top: clamp(0px, 5vw, 64px); }
     .chambre .ph { aspect-ratio: 4 / 3; }
-    .chambre .corps { padding: 24px; display: grid; gap: 12px; }
+    .chambre .corps { padding-top: 18px; display: grid; gap: 12px; }
+    .chambre h3 { font-size: 28px; }
     .prix { font: 36px/1.1 var(--f-titre); color: var(--c-principal); }
     .prix small { display: block; font: 600 16px/1.4 var(--f-texte); color: #5E554D; }
     .lien { font-weight: 700; color: var(--c-principal); text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; }
 
-    .trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 36px; }
-    .bloc { background: var(--c-fond); border-radius: 18px; padding: 26px; display: grid; gap: 12px; align-content: start; border: 1px solid rgb(46 42 38 / .1); }
-    .bloc h3 { color: var(--c-principal); font-size: 23px; }
+    .trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-block: 1px solid rgb(46 42 38 / .25); }
+    .bloc { padding: 28px clamp(16px, 2.6vw, 34px); display: grid; gap: 12px; align-content: start; }
+    .bloc + .bloc { border-left: 1px solid rgb(46 42 38 / .2); }
+    .bloc h3 { color: var(--c-principal); font-size: 25px; }
 
-    .acces { background: var(--c-jade-nuit); color: var(--c-fond); }
-    .acces .duo { align-items: start; }
-    .temps { display: flex; flex-wrap: wrap; gap: 10px 32px; padding: 18px 0; border-block: 1px solid rgb(251 248 241 / .25); }
-    .temps div b { display: block; font: 32px/1.1 var(--f-titre); font-weight: 400; color: var(--c-miel); }
+    /* Venir */
+    .acces { background: #DCEBE5; }
+    .temps { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 64px; padding: 22px 0; margin-bottom: 30px; border-block: 1px solid rgb(31 74 65 / .35); text-align: center; }
+    .temps div b { display: block; font: 54px/1.05 var(--f-titre); font-weight: 400; color: var(--c-jade-nuit); }
+    .trio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+    .trio .centre-col { display: grid; gap: 18px; align-content: start; }
 
-    .contact { background: var(--c-encre); color: var(--c-fond); }
-    .contact .duo { align-items: center; }
-    .numero { font: clamp(36px, 7vw, 54px)/1 var(--f-titre); color: var(--c-miel); text-decoration: none; }
-    .appel-final { background: var(--c-principal); color: var(--c-fond); text-align: center; }
-    .appel-final .txt { justify-items: center; }
-    .appel-final .actions { justify-content: center; }
-    .appel-final p { max-width: 32em; }
+    /* Fin de page : carte d'invitation à bord festonné */
+    .fin { background: var(--c-sable); padding-block: clamp(64px, 8vw, 104px) clamp(64px, 8vw, 104px); }
+    .invit { position: relative; max-width: 780px; margin: 0 auto; background: #fff; border: 2px solid var(--c-accent); padding: clamp(46px, 6vw, 72px) clamp(20px, 5vw, 56px) clamp(40px, 5vw, 60px); text-align: center; display: grid; gap: 16px; justify-items: center; }
+    .invit::before { content: ""; position: absolute; left: -2px; right: -2px; bottom: 100%; margin-bottom: 2px; height: 18px; background: var(--frise-brique) repeat-x center top / 36px 18px; transform: scaleY(-1); }
+    .invit::after { content: ""; position: absolute; left: -2px; right: -2px; top: 100%; margin-top: 2px; height: 18px; background: var(--frise-brique) repeat-x center top / 36px 18px; }
+    .invit .interieur { position: absolute; inset: 10px; border: 1px solid rgb(168 67 47 / .45); pointer-events: none; }
+    .invit > :not(.interieur) { position: relative; }
+    .invit h2 { font-size: clamp(36px, 6vw, 62px); line-height: 1.05; color: var(--c-principal); }
+    .numero { font: clamp(34px, 7vw, 52px)/1 var(--f-titre); color: var(--c-accent); text-decoration: none; white-space: nowrap; }
+    .invit .kicker { font-size: 13px; }
 
     /* Table d'hôtes */
-    .menu { background: #fff; border: 1px solid rgb(46 42 38 / .12); border-radius: 18px; padding: clamp(24px, 4vw, 40px); display: grid; gap: 26px; position: relative; }
-    .menu::before { content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 18'%3E%3Cpath d='M0 0H36V4Q36 18 18 18Q0 18 0 4Z' fill='%23A8432F'/%3E%3Ccircle cx='18' cy='7' r='2.6' fill='%23FBF8F1'/%3E%3C/svg%3E") repeat-x center top / 36px 18px; }
-    .menu h3 { margin-top: 10px; font-size: 30px; color: var(--c-principal); }
-    .service { display: grid; gap: 6px; padding-top: 20px; border-top: 1px solid rgb(46 42 38 / .12); }
-    .service:first-of-type { border-top: 0; padding-top: 0; }
-    .service small { font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--c-accent); }
-    .service p { font: 24px/1.3 var(--f-titre); }
+    .menu { background: #fff; border: 1px solid var(--c-bois); outline: 1px solid var(--c-bois); outline-offset: 6px; padding: clamp(24px, 4vw, 44px); display: grid; gap: 26px; position: relative; max-width: 980px; margin: 0 auto; }
+    .menu h3 { text-align: center; font-size: 34px; color: var(--c-principal); }
+    .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+    .service { display: grid; gap: 6px; align-content: start; text-align: center; padding: 6px clamp(14px, 2.4vw, 30px); }
+    .service + .service { border-left: 1px solid rgb(46 42 38 / .18); }
+    .service small { font-weight: 700; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--c-accent); }
+    .service p { font: 24px/1.3 var(--f-titre); margin: 0; }
     .service .ou { font: 600 15px/1.2 var(--f-texte); color: #5E554D; }
-    .tarif { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
-
-    /* Chambres : détail */
-    .chambre-detail .ph { aspect-ratio: 4 / 3; }
+    .menu > p { text-align: center; margin: 0; }
+    .tarif { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 6px 14px; }
 
     /* Disponibilités */
     .dispo { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
@@ -187,36 +210,49 @@
     input[type=text], input[type=tel], input[type=email], textarea { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid rgb(46 42 38 / .35); background: #fff; font-size: 16px; }
     textarea { min-height: 110px; resize: vertical; }
 
-    footer { background: #1D1A17; color: rgb(251 248 241 / .78); font-size: 15px; }
-    footer .in { padding-block: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+    footer { background: var(--c-sable); color: #5E554D; font-size: 14px; border-top: 4px double rgb(46 42 38 / .28); text-align: center; }
+    footer .in { padding-block: 26px; display: grid; gap: 6px; justify-items: center; }
+    footer .in span:first-child { font-weight: 600; letter-spacing: .16em; text-transform: uppercase; font-size: 13px; }
 
-    @media (max-width: 900px) {
-      .burger { display: inline-grid; place-items: center; }
-      #menu { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; padding: 8px max(16px, 4vw) 16px; background: var(--c-fond); border-bottom: 1px solid rgb(46 42 38 / .1); }
+    @media (max-width: 1180px) {
+      .tete .in { grid-template-columns: 44px minmax(0, 1fr) auto; column-gap: 10px; min-height: 68px; }
+      .burger { display: inline-grid; place-items: center; grid-column: 1; grid-row: 1; }
+      .marque { grid-column: 2; justify-self: center; font-size: 26px; }
+      .tete .cta { grid-column: 3; }
+      #menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; padding: 8px max(16px, 4vw) 16px; background: var(--c-fond); border-bottom: 4px double rgb(46 42 38 / .28); }
       #menu[data-ouvert] { display: flex; }
+      #menu .g { display: contents; }
       #menu a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--c-accent); }
-      .duo, .cartes, .trois, .dispo { grid-template-columns: minmax(0, 1fr); }
-      .duo.inverse > :first-child { order: 0; }
-      .chiffres ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .debut-chambres, .cartes, .dispo, .trio { grid-template-columns: minmax(0, 1fr) !important; }
+      .chambre:nth-child(2) { margin-top: 0; }
+      .gravure .ph { aspect-ratio: 16 / 9; }
+      .trois { grid-template-columns: minmax(0, 1fr); border-bottom: 0; }
+      .bloc + .bloc { border-left: 0; border-top: 1px solid rgb(46 42 38 / .2); }
+      .bloc { padding-inline: 0; }
+      .services { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .service + .service { border-left: 0; border-top: 1px solid rgb(46 42 38 / .18); padding-top: 20px; }
     }
     @media (max-width: 700px) {
       .tel-long { display: none; }
       .tel-court { display: inline; }
-      .tete .btn { padding: 10px 16px; }
-      .hero { display: block; min-height: 0; }
-      .hero::before { display: none; }
-      .hero .ph { position: relative; aspect-ratio: 605 / 756; max-height: 460px; }
-      .hero .ph::after { left: 14px; right: auto; }
-      .hero-txt { padding-block: 32px 48px; }
+      .tete .cta { padding: 10px 14px; font-size: 15px; }
       .marque { font-size: 22px; }
-      .tete .in { gap: 10px; }
-      .chiffres b { font-size: 30px; }
-      .reperes li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+      .gravure .ph { aspect-ratio: 605 / 756; max-height: 480px; }
+      .fig.large .ph { aspect-ratio: 4 / 3; }
+      .deux-col { column-count: 1; column-rule: 0; }
+      .points.cols { grid-template-columns: minmax(0, 1fr); }
+      .chrono { grid-template-columns: minmax(0, 1fr); padding: 0 0 0 34px; gap: 24px; }
+      .chrono::before { left: 7px; right: auto; top: 6px; bottom: 6px; border-top: 0; border-left: 2px solid var(--c-bois); }
+      .chrono li::before { left: -34px; top: 8px; }
+      .enbref { padding: 16px; gap: 18px 12px; }
+      .enbref b { font-size: 26px; }
       .choix label { padding: 12px 10px; }
       .mois-liste { grid-template-columns: minmax(0, 1fr); }
-      .menu::before { left: 12px; right: 12px; }
+      .temps div b { font-size: 44px; }
     }
-    @media (max-width: 420px) { .marque svg { display: none; } .tete .btn svg { display: none; } }
+    @media (max-width: 420px) { .marque svg { display: none; } .tete .cta svg { display: none; } }
   </style>
 </head>
 <body>
@@ -238,72 +274,86 @@
     <div class="in">
       <a class="marque" href="kaz-bardeaux.html"><svg aria-hidden="true"><use href="#i-case" /></svg>Kaz Bardeaux</a>
       <nav id="menu" aria-label="Navigation principale">
-        <a href="kaz-bardeaux.html" aria-current="page">Accueil</a>
-        <a href="kaz-bardeaux/chambres.html">Chambres</a>
-        <a href="kaz-bardeaux/table-hotes.html">Table d&rsquo;hôtes</a>
-        <a href="kaz-bardeaux/disponibilites.html">Disponibilités</a>
+        <div class="g g1">
+          <a href="kaz-bardeaux.html" aria-current="page">Accueil</a>
+          <a href="kaz-bardeaux/chambres.html">Chambres</a>
+        </div>
+        <div class="g g2">
+          <a href="kaz-bardeaux/table-hotes.html">Table d&rsquo;hôtes</a>
+          <a href="kaz-bardeaux/disponibilites.html">Disponibilités</a>
+        </div>
       </nav>
-      <a class="btn btn-jade" href="kaz-bardeaux/disponibilites.html" data-cta><svg aria-hidden="true"><use href="#i-cal" /></svg><span class="tel-long">Voir les dates libres</span><span class="tel-court">Dates libres</span></a>
+      <a class="btn btn-jade cta" href="kaz-bardeaux/disponibilites.html" data-cta><svg aria-hidden="true"><use href="#i-cal" /></svg>Dates libres</a>
       <button class="burger" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><svg aria-hidden="true"><use href="#i-menu" /></svg></button>
     </div>
   </header>
 
   <main id="haut">
-    <section class="hero">
-      <div class="ph" data-fichier="kaz-bardeaux-accueil.webp">
-        <picture>
-          <source media="(max-width: 700px)" srcset="../assets/img/demos/kaz-bardeaux-accueil-mobile.webp" />
-          <img src="../assets/img/demos/kaz-bardeaux-accueil.webp" alt="La case créole de Kaz Bardeaux : toit de bardeaux, lambrequins blancs, volets verts et varangue, avec les montagnes derrière" width="1344" height="756" fetchpriority="high" />
-        </picture>
+    <section class="une in">
+      <p class="kicker">L&rsquo;Entre-Deux · sud de La Réunion</p>
+      <h1>Une vieille case créole, deux chambres et une varangue sur le jardin.</h1>
+      <p class="chapeau">Mireille vous reçoit dans la case de sa famille, bâtie dans les années 1920 et restaurée avec soin. Petit-déjeuner à la varangue, dîner à sa table sur réservation.</p>
+      <div class="actions centre">
+        <a class="btn btn-jade" href="kaz-bardeaux/disponibilites.html" data-cta><svg aria-hidden="true"><use href="#i-cal" /></svg>Voir les dates libres</a>
+        <a class="btn btn-ligne-jade" href="tel:+262262000002" data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg>Appeler Mireille</a>
       </div>
-      <div class="in">
-        <div class="hero-txt">
-          <p class="lieu">L&rsquo;Entre-Deux · sud de La Réunion</p>
-          <h1>Une vieille case créole, deux chambres et une varangue sur le jardin.</h1>
-          <p class="lead">Mireille vous reçoit dans la case de sa famille, bâtie dans les années 1920 et restaurée avec soin. Petit-déjeuner à la varangue, dîner à sa table sur réservation.</p>
-          <div class="actions">
-            <a class="btn btn-clair" href="kaz-bardeaux/disponibilites.html" data-cta><svg aria-hidden="true"><use href="#i-cal" /></svg>Voir les dates libres</a>
-            <a class="btn btn-ligne" href="tel:+262262000002" data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg>Appeler Mireille</a>
+    </section>
+
+    <div class="in">
+      <figure class="gravure">
+        <div class="frise haut" aria-hidden="true"></div>
+        <div class="cadre">
+          <div class="ph" data-fichier="kaz-bardeaux-accueil.webp">
+            <picture>
+              <source media="(max-width: 700px)" srcset="../assets/img/demos/kaz-bardeaux-accueil-mobile.webp" />
+              <img src="../assets/img/demos/kaz-bardeaux-accueil.webp" alt="La case créole de Kaz Bardeaux : toit de bardeaux, lambrequins blancs, volets verts et varangue, avec les montagnes derrière" width="1344" height="756" fetchpriority="high" />
+            </picture>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="chiffres" aria-label="Kaz Bardeaux en bref">
-      <ul class="in">
-        <li><b>2 chambres</b><span>avec salle d&rsquo;eau privée</span></li>
-        <li><b>dès 85&nbsp;€</b><span>la nuit pour deux, petit-déjeuner compris</span></li>
-        <li><b>32&nbsp;€</b><span>le dîner à la table d&rsquo;hôtes, par personne</span></li>
-        <li><b>25 min</b><span>de Saint-Pierre, par la route</span></li>
-      </ul>
-    </section>
+        <div class="frise" aria-hidden="true"></div>
+        <figcaption>La case et sa varangue, vues du jardin</figcaption>
+      </figure>
+    </div>
 
     <section class="band" id="case">
-      <div class="in duo">
-        <div class="txt">
+      <div class="in">
+        <div class="titre-section">
+          <p class="kicker">L&rsquo;histoire de la maison</p>
           <h2>Une case qui a retrouvé ses bardeaux</h2>
-          <p class="lead">La case est celle de l&rsquo;arrière-grand-père de Mireille. Elle était fermée depuis des années quand la famille a décidé de la remettre en état.</p>
+        </div>
+        <div class="deux-col">
+          <p class="lead lettrine">La case est celle de l&rsquo;arrière-grand-père de Mireille. Elle était fermée depuis des années quand la famille a décidé de la remettre en état.</p>
           <p>Les bardeaux du toit ont été refaits un à un, les lambrequins de la varangue repeints à la main, et les planches des murs gardées autant que possible. Ici, rien n&rsquo;est « dans le style créole » : c&rsquo;est une vraie case, simplement remise en état de vous accueillir.</p>
         </div>
-        <ul class="reperes">
-          <li><b>1924</b><div><strong>La case est construite</strong><br /><span class="muted">En bois, avec un toit de bardeaux et une varangue sur le devant.</span></div></li>
-          <li><b>2019</b><div><strong>Début de la restauration</strong><br /><span class="muted">Charpente, bardeaux, planchers : tout est refait à l&rsquo;identique.</span></div></li>
-          <li><b>2022</b><div><strong>Les premiers voyageurs</strong><br /><span class="muted">Deux chambres ouvertes, et une table d&rsquo;hôtes le soir.</span></div></li>
-        </ul>
+        <blockquote class="exergue"><p>Ici, rien n&rsquo;est « dans le style créole » : c&rsquo;est une vraie case.</p></blockquote>
+        <ol class="chrono" aria-label="Les dates de la case">
+          <li><b>1924</b><strong>La case est construite</strong><span class="muted">En bois, avec un toit de bardeaux et une varangue sur le devant.</span></li>
+          <li><b>2019</b><strong>Début de la restauration</strong><span class="muted">Charpente, bardeaux, planchers : tout est refait à l&rsquo;identique.</span></li>
+          <li><b>2022</b><strong>Les premiers voyageurs</strong><span class="muted">Deux chambres ouvertes, et une table d&rsquo;hôtes le soir.</span></li>
+        </ol>
       </div>
     </section>
 
     <section class="band fond-sable" id="chambres">
       <div class="in">
-        <div class="txt">
-          <h2>Deux chambres, au calme</h2>
-          <p class="lead">Chacune a sa salle d&rsquo;eau privée, du linge de lit en lin et des volets qui s&rsquo;ouvrent sur la varangue ou sur le jardin.</p>
+        <div class="debut-chambres">
+          <div class="txt">
+            <p class="kicker">Les chambres</p>
+            <h2>Deux chambres, au calme</h2>
+            <p class="lead">Chacune a sa salle d&rsquo;eau privée, du linge de lit en lin et des volets qui s&rsquo;ouvrent sur la varangue ou sur le jardin.</p>
+          </div>
+          <ul class="enbref" aria-label="Kaz Bardeaux en bref">
+            <li><b>2 chambres</b><span>avec salle d&rsquo;eau privée</span></li>
+            <li><b>dès 85&nbsp;€</b><span>la nuit pour deux, petit-déjeuner compris</span></li>
+            <li><b>32&nbsp;€</b><span>le dîner à la table d&rsquo;hôtes, par personne</span></li>
+            <li><b>25 min</b><span>de Saint-Pierre, par la route</span></li>
+          </ul>
         </div>
         <div class="cartes" data-capture="detail">
           <article class="chambre">
             <div class="ph" data-fichier="kaz-bardeaux-chambre-letchi.webp">
-          <img src="../assets/img/demos/kaz-bardeaux-chambre-letchi.webp" alt="La chambre Letchi : un lit à baldaquin en bois sombre avec moustiquaire blanche, un plancher ancien et une porte-fenêtre ouverte sur la varangue" width="1152" height="864" loading="lazy" />
-        </div>
+            <img src="../assets/img/demos/kaz-bardeaux-chambre-letchi.webp" alt="La chambre Letchi : un lit à baldaquin en bois sombre avec moustiquaire blanche, un plancher ancien et une porte-fenêtre ouverte sur la varangue" width="1152" height="864" loading="lazy" />
+          </div>
             <div class="corps">
               <h3>La chambre Letchi</h3>
               <p>Un grand lit à baldaquin en bois, une moustiquaire légère et une porte-fenêtre sur la varangue.</p>
@@ -313,8 +363,8 @@
           </article>
           <article class="chambre">
             <div class="ph" data-fichier="kaz-bardeaux-chambre-goyavier.webp">
-          <img src="../assets/img/demos/kaz-bardeaux-chambre-goyavier.webp" alt="La chambre Goyavier : un lit double sous un plaid vert, une armoire ancienne en bois, un fauteuil en rotin et une fenêtre sur un manguier" width="1152" height="864" loading="lazy" />
-        </div>
+            <img src="../assets/img/demos/kaz-bardeaux-chambre-goyavier.webp" alt="La chambre Goyavier : un lit double sous un plaid vert, une armoire ancienne en bois, un fauteuil en rotin et une fenêtre sur un manguier" width="1152" height="864" loading="lazy" />
+          </div>
             <div class="corps">
               <h3>La chambre Goyavier</h3>
               <p>Un lit double, une armoire ancienne et une fenêtre ouverte sur les manguiers du jardin.</p>
@@ -327,78 +377,101 @@
     </section>
 
     <section class="band" id="varangue">
-      <div class="in duo">
-        <div class="ph" data-fichier="kaz-bardeaux-varangue.webp">
-          <img src="../assets/img/demos/kaz-bardeaux-varangue.webp" alt="La varangue de la case : un plancher de bois, des fauteuils en rotin, des fougères en pots et des lambrequins blancs" width="840" height="630" loading="lazy" />
-        </div>
-        <div class="txt">
+      <div class="in">
+        <figure class="fig large">
+          <div class="ph" data-fichier="kaz-bardeaux-varangue.webp">
+            <img src="../assets/img/demos/kaz-bardeaux-varangue.webp" alt="La varangue de la case : un plancher de bois, des fauteuils en rotin, des fougères en pots et des lambrequins blancs" width="840" height="630" loading="lazy" />
+          </div>
+          <figcaption>La varangue, côté jardin</figcaption>
+        </figure>
+        <div class="titre-section" style="margin-top: clamp(32px, 4vw, 52px)">
+          <p class="kicker">La varangue</p>
           <h2>La varangue, pièce préférée de la maison</h2>
-          <p class="lead">C&rsquo;est là qu&rsquo;on lit, qu&rsquo;on prend un café et qu&rsquo;on regarde passer la lumière sur les montagnes.</p>
-          <ul class="points">
-            <li>Des fauteuils en rotin, dont un à bascule</li>
-            <li>De l&rsquo;ombre toute la journée, même en plein été</li>
-            <li>Les lambrequins d&rsquo;origine, restaurés</li>
-            <li>Le petit-déjeuner servi ici, dès 7&nbsp;h&nbsp;30</li>
-          </ul>
         </div>
+        <blockquote class="exergue" style="margin-top: 0"><p>C&rsquo;est là qu&rsquo;on lit, qu&rsquo;on prend un café et qu&rsquo;on regarde passer la lumière sur les montagnes.</p></blockquote>
+        <ul class="points cols" style="max-width: 820px; margin-inline: auto">
+          <li>Des fauteuils en rotin, dont un à bascule</li>
+          <li>De l&rsquo;ombre toute la journée, même en plein été</li>
+          <li>Les lambrequins d&rsquo;origine, restaurés</li>
+          <li>Le petit-déjeuner servi ici, dès 7&nbsp;h&nbsp;30</li>
+        </ul>
       </div>
     </section>
 
     <section class="band fond-sable" id="jardin">
-      <div class="in duo inverse">
-        <div class="txt">
+      <div class="in">
+        <div class="titre-section">
+          <p class="kicker">Le jardin</p>
           <h2>Un jardin qui nourrit la table</h2>
-          <p class="lead">Un letchi, des manguiers, un petit potager et un vieux bassin en pierre : le jardin fait partie de la visite.</p>
-          <p>Les fruits des arbres et les brèdes du potager se retrouvent le matin sur la table du petit-déjeuner, et le soir dans les cari de Mireille. Vous pouvez vous y promener librement.</p>
         </div>
-        <div class="ph" data-fichier="kaz-bardeaux-jardin.webp">
-          <img src="../assets/img/demos/kaz-bardeaux-jardin.webp" alt="Le jardin au pied de la case : un letchi chargé de fruits, des rangs de brèdes et un vieux bassin en pierre" width="720" height="540" loading="lazy" />
+        <div class="debut-chambres" style="grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start">
+          <div class="deux-col">
+            <p class="lead lettrine">Un letchi, des manguiers, un petit potager et un vieux bassin en pierre : le jardin fait partie de la visite.</p>
+            <p>Les fruits des arbres et les brèdes du potager se retrouvent le matin sur la table du petit-déjeuner, et le soir dans les cari de Mireille. Vous pouvez vous y promener librement.</p>
+          </div>
+          <figure class="fig">
+            <div class="ph" data-fichier="kaz-bardeaux-jardin.webp">
+            <img src="../assets/img/demos/kaz-bardeaux-jardin.webp" alt="Le jardin au pied de la case : un letchi chargé de fruits, des rangs de brèdes et un vieux bassin en pierre" width="720" height="540" loading="lazy" />
+          </div>
+            <figcaption>Le letchi et le bassin en pierre</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
     <section class="band" id="table">
-      <div class="in duo">
-        <div class="ph" data-fichier="kaz-bardeaux-petit-dejeuner.webp">
-          <img src="../assets/img/demos/kaz-bardeaux-petit-dejeuner.webp" alt="Le petit-déjeuner sur la varangue : pain, confitures, papaye, ananas, letchis, cafetière et tasses sur une table en bois" width="840" height="630" loading="lazy" />
-        </div>
-        <div class="txt">
+      <div class="in">
+        <div class="titre-section">
+          <p class="kicker">La table</p>
           <h2>À table, le matin et le soir</h2>
-          <p class="lead">Le matin, le petit-déjeuner est servi sur la varangue : confitures de Mireille, fruits du jardin, pain et café. Il est compris dans le prix de la chambre.</p>
-          <p>Le soir, Mireille cuisine pour ses hôtes sur réservation, avec ce que donnent le jardin et le marché.</p>
-          <p><span class="prix">32&nbsp;€</span> par personne, le dîner complet : entrée, plat et dessert.</p>
-          <div class="actions"><a class="btn btn-jade" href="kaz-bardeaux/table-hotes.html">Voir le menu du moment</a></div>
+        </div>
+        <div class="trio">
+          <p class="lead" style="margin: 0">Le matin, le petit-déjeuner est servi sur la varangue : confitures de Mireille, fruits du jardin, pain et café. Il est compris dans le prix de la chambre.</p>
+          <figure class="fig">
+            <div class="ph" data-fichier="kaz-bardeaux-petit-dejeuner.webp">
+            <img src="../assets/img/demos/kaz-bardeaux-petit-dejeuner.webp" alt="Le petit-déjeuner sur la varangue : pain, confitures, papaye, ananas, letchis, cafetière et tasses sur une table en bois" width="840" height="630" loading="lazy" />
+          </div>
+            <figcaption>Le petit-déjeuner, sur la varangue</figcaption>
+          </figure>
+          <div class="centre-col">
+            <p style="margin: 0">Le soir, Mireille cuisine pour ses hôtes sur réservation, avec ce que donnent le jardin et le marché.</p>
+            <p style="margin: 0"><span class="prix">32&nbsp;€</span> par personne, le dîner complet : entrée, plat et dessert.</p>
+            <div class="actions"><a class="btn btn-jade" href="kaz-bardeaux/table-hotes.html">Voir le menu du moment</a></div>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="band acces" id="acces">
-      <div class="in duo">
-        <div class="txt">
+      <div class="in">
+        <div class="titre-section">
+          <p class="kicker">L&rsquo;accès</p>
           <h2>Venir à Kaz Bardeaux</h2>
           <p class="lead">La case est à L&rsquo;Entre-Deux, dans le sud de l&rsquo;île, entre les remparts et la vallée du Bras de la Plaine.</p>
         </div>
-        <div class="txt">
-          <div class="temps">
-            <div><b>25 min</b>depuis Saint-Pierre</div>
-            <div><b>35 min</b>depuis l&rsquo;aéroport de Pierrefonds</div>
-          </div>
+        <div class="temps">
+          <div><b>25 min</b>depuis Saint-Pierre</div>
+          <div><b>35 min</b>depuis l&rsquo;aéroport de Pierrefonds</div>
+        </div>
+        <div class="deux-col">
           <p>Une fois au bourg de L&rsquo;Entre-Deux, Mireille vous envoie le plan pour la dernière ligne droite. Vous vous garez dans la cour, sous le manguier.</p>
-          <p class="petit">Si vous venez sans voiture, appelez-nous : nous pouvons venir vous chercher à Saint-Pierre.</p>
+          <p>Si vous venez sans voiture, appelez-nous : nous pouvons venir vous chercher à Saint-Pierre.</p>
         </div>
       </div>
     </section>
 
-    <section class="band contact" id="contact">
-      <div class="in duo">
-        <div class="txt">
-          <h2>Une question avant de réserver&nbsp;?</h2>
-          <p class="lead">Mireille répond tous les jours, de 8&nbsp;h à 20&nbsp;h. Vous pouvez aussi regarder les dates libres et lui envoyer une demande.</p>
+    <section class="fin" id="contact">
+      <div class="in">
+        <div class="invit">
+          <span class="interieur" aria-hidden="true"></span>
+          <p class="kicker">Une question avant de réserver&nbsp;?</p>
+          <h2>Mireille vous attend</h2>
+          <p class="chapeau">Mireille répond tous les jours, de 8&nbsp;h à 20&nbsp;h. Vous pouvez aussi regarder les dates libres et lui envoyer une demande.</p>
           <a class="numero" href="tel:+262262000002" data-demo-call>0262 00 00 02</a>
-        </div>
-        <div class="actions">
-          <a class="btn btn-clair" href="tel:+262262000002" data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg>Appeler Mireille</a>
-          <a class="btn btn-ligne" href="kaz-bardeaux/disponibilites.html"><svg aria-hidden="true"><use href="#i-cal" /></svg>Voir les dates libres</a>
+          <div class="actions centre">
+            <a class="btn btn-brique" href="tel:+262262000002" data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg>Appeler Mireille</a>
+            <a class="btn btn-ligne-jade" href="kaz-bardeaux/disponibilites.html"><svg aria-hidden="true"><use href="#i-cal" /></svg>Voir les dates libres</a>
+          </div>
         </div>
       </div>
     </section>

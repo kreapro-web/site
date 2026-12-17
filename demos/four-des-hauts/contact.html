@@ -49,114 +49,133 @@
     .btn-ligne { background: transparent; color: var(--c-fond); box-shadow: inset 0 0 0 2px rgb(246 238 221 / .7); }
     .btn-ligne-sombre { background: transparent; color: var(--c-encre); box-shadow: inset 0 0 0 2px var(--c-encre); }
     .btn:hover { filter: brightness(1.08); }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .centre { display: grid; gap: 16px; justify-items: center; text-align: center; }
+    .centre .lead { margin-inline: auto; }
 
-    /* En-tête */
-    .tete { position: sticky; top: var(--barre); z-index: 50; background: rgb(246 238 221 / .95); backdrop-filter: blur(8px); border-bottom: 1px solid rgb(46 43 41 / .12); }
-    .tete .in { height: 72px; display: flex; align-items: center; gap: 16px; }
-    .marque { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font: 24px/1 var(--f-titre); text-decoration: none; color: var(--c-principal); margin-right: auto; }
+    /* En-tête : cartouche en terre cuite, puis ligne de liens */
+    .tete { position: sticky; top: var(--barre); z-index: 50; }
+    .haut { background: var(--c-principal); background-image: radial-gradient(rgb(246 238 221 / .13) 1.2px, transparent 1.6px); background-size: 14px 14px; }
+    .haut .in { position: relative; height: 58px; display: flex; align-items: flex-end; justify-content: center; }
+    .marque { display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 50px; padding: 0 30px; white-space: nowrap;
+      font: 26px/1 var(--f-titre); text-decoration: none; color: var(--c-principal); background: var(--c-fond); border-radius: 26px 26px 0 0; }
     .marque svg { width: 32px; height: 32px; }
-    #menu { display: flex; gap: 4px; }
-    #menu a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; text-decoration: none; font-weight: 700; border-radius: 8px; }
+    .bas { background: var(--c-fond); border-bottom: 3px solid var(--c-encre); }
+    .bas .in { min-height: 60px; display: flex; align-items: center; justify-content: center; gap: 22px; }
+    #menu { display: flex; gap: 6px; }
+    #menu a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; text-decoration: none; font-weight: 700; border-radius: 8px; }
     #menu a:hover { background: var(--c-papier2); }
     #menu a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--c-principal); border-radius: 8px 8px 0 0; }
-    .burger { display: none; flex: none; width: 44px; border: 0; border-radius: 10px; background: var(--c-papier2); cursor: pointer; }
+    .bas .btn { padding: 9px 22px; }
+    .burger { display: none; position: absolute; right: max(16px, 4vw); bottom: 7px; width: 44px; border: 0; border-radius: 10px; background: rgb(246 238 221 / .2); color: var(--c-fond); cursor: pointer; }
     .burger svg { width: 22px; height: 22px; }
     .tel-court { display: none; }
-
-    /* Séparateurs en tuiles */
-    .tuiles { height: 22px; background-repeat: repeat-x; background-size: 40px 22px; }
-    .tuiles-terre { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='22' viewBox='0 0 40 22'%3E%3Cpath d='M0 0h40v6c0 10-9 16-20 16S0 16 0 6z' fill='%23B5532F'/%3E%3C/svg%3E"); }
-    .tuiles-basalte { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='22' viewBox='0 0 40 22'%3E%3Cpath d='M0 0h40v6c0 10-9 16-20 16S0 16 0 6z' fill='%232E2B29'/%3E%3C/svg%3E"); }
     .arche { display: block; width: 74px; height: 40px; color: var(--c-principal); }
+
+    /* Ardoise de bistrot : panneau basalte, cadre bois clair */
+    .ardoise { position: relative; background: var(--c-encre); color: var(--c-fond); border: 12px solid #D9BC8F; border-radius: 20px;
+      box-shadow: inset 0 0 0 2px rgb(0 0 0 / .45), 0 10px 0 rgb(46 43 41 / .16);
+      background-image: radial-gradient(ellipse at 20% 15%, rgb(246 238 221 / .07), transparent 55%), radial-gradient(ellipse at 85% 90%, rgb(246 238 221 / .05), transparent 50%);
+      padding: clamp(22px, 4vw, 44px); }
+    .ardoise h2, .ardoise h3 { color: var(--c-fond); }
+    .ardoise .lead { color: rgb(246 238 221 / .92); }
 
     /* Titre de page */
     .entete-page { padding-block: clamp(44px, 6vw, 80px) 12px; }
     .entete-page h1 { font-size: clamp(38px, 5.4vw, 60px); }
 
-    /* Accueil */
-    .hero { position: relative; min-height: clamp(540px, 82vh, 780px); display: flex; align-items: center; color: var(--c-fond); background: var(--c-encre); }
-    .hero .ph { position: absolute; inset: 0; }
-    .hero .ph::after { left: auto; right: 14px; }
-    .hero::before { content: ""; position: absolute; inset: 0; z-index: 2;
-      background: linear-gradient(90deg, rgb(46 43 41 / .9) 0%, rgb(46 43 41 / .64) 40%, rgb(46 43 41 / 0) 74%); }
-    .hero .in { position: relative; z-index: 3; width: 100%; }
-    .hero-txt { max-width: 580px; display: grid; gap: 22px; padding-block: 64px; }
-    .lieu { font-weight: 700; font-size: 16px; color: var(--c-braise); letter-spacing: .02em; }
-    .hero h1 { font-size: clamp(38px, 5.4vw, 62px); }
-    .hero .lead { color: rgb(246 238 221 / .92); }
-
-    /* Horaires du jour */
-    .ce-soir { background: var(--c-encre); color: var(--c-fond); }
-    .ce-soir .in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 28px; align-items: center; padding-block: 26px; }
+    /* Accueil : tout est centré, la photo est une arche */
+    .accueil { padding-block: clamp(36px, 5vw, 64px) clamp(48px, 7vw, 88px); }
+    .accueil .in { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 22px; }
+    .lieu { font-weight: 700; font-size: 16px; color: var(--c-principal); letter-spacing: .02em; }
+    .accueil h1 { font-size: clamp(36px, 5.2vw, 60px); max-width: 15em; }
+    .accueil .lead { max-width: 32em; }
+    .arche-photo { width: min(500px, 86vw); aspect-ratio: 5 / 6; border-radius: 999px 999px 14px 14px; border: 4px solid var(--c-encre);
+      box-shadow: 0 0 0 10px var(--c-fond), 0 0 0 14px var(--c-principal); margin-block: 14px 0; }
+    .arche-photo img { object-position: 42% 50%; }
+    .plaque { position: relative; z-index: 2; margin-top: -36px; width: min(640px, 100%); background: var(--c-encre); color: var(--c-fond);
+      border: 6px solid #D9BC8F; border-radius: 16px; padding: 18px 26px 16px; display: grid; gap: 6px; justify-items: center; box-shadow: 0 8px 0 rgb(46 43 41 / .16); }
     .etat { display: inline-flex; align-items: center; gap: 12px; font: 28px/1.1 var(--f-titre); }
     .etat::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: #9A938B; flex: none; }
     .etat[data-etat="ouvert"]::before { background: #8CCB7E; box-shadow: 0 0 0 5px rgb(140 203 126 / .25); }
     .etat[data-etat="ferme"]::before { background: var(--c-braise); }
-    .ce-soir p { font-size: 18px; }
-    .ce-soir a.lien { color: var(--c-braise); font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; }
+    .plaque p { font-size: 17px; }
+    .plaque a.lien { color: var(--c-braise); font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; }
 
-    /* Pizzas phares */
-    .titre-centre { display: grid; gap: 14px; justify-items: center; text-align: center; margin-bottom: 40px; }
-    .phares-bloc { max-width: 900px; margin: 0 auto; padding: 24px 0; }
-    .phares { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .phare { background: #FBF6EA; border: 2px solid var(--c-encre); border-radius: 120px 120px 18px 18px; padding: 56px 26px 28px; display: grid; gap: 10px; align-content: start; text-align: center; }
-    .phare h3 { color: var(--c-principal); font-size: 28px; }
-    .phare .prix { margin-top: 6px; }
-    .prix { font: 30px/1.1 var(--f-titre); color: var(--c-encre); white-space: nowrap; }
-    .phares-pied { margin-top: 36px; display: flex; justify-content: center; }
+    /* Pizzas phares sur l'ardoise */
+    .band { padding-block: clamp(48px, 7vw, 92px); }
+    .titre-centre { display: grid; gap: 12px; justify-items: center; text-align: center; margin-bottom: 30px; }
+    .phares-bloc { max-width: 940px; margin: 0 auto; }
+    .phares { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .phare { display: grid; gap: 8px; align-content: start; justify-items: center; text-align: center; padding: 8px clamp(14px, 2.4vw, 28px); }
+    .phare + .phare { border-left: 2px dashed rgb(246 238 221 / .3); }
+    .phare h3 { color: var(--c-braise); font-size: 27px; }
+    .phare p { font-size: 17px; color: rgb(246 238 221 / .92); }
+    .prix { font: 30px/1.1 var(--f-titre); white-space: nowrap; }
+    .phare p.prix { color: var(--c-fond); margin-top: 6px; font-size: 30px; }
+    .phares-pied { margin-top: 30px; display: flex; justify-content: center; }
 
-    /* Sections texte + photo */
-    .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
-    .duo .ph { aspect-ratio: 4 / 3; border-radius: 160px 160px 18px 18px; border: 3px solid var(--c-encre); }
-    .duo.inverse .ph { order: 2; }
-    .points { list-style: none; padding: 0; display: grid; gap: 10px; }
-    .points li { display: flex; gap: 12px; }
-    .points li::before { content: ""; flex: none; width: 12px; height: 8px; margin-top: 11px; border-radius: 0 0 8px 8px; background: var(--c-principal); }
+    /* Fenêtres en arche, rythme symétrique */
     .pate { background: var(--c-papier2); }
+    .fenetres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 72px); align-items: start; }
+    .fenetre { display: grid; gap: 16px; justify-items: center; text-align: center; align-content: start; }
+    .fenetre .ph { width: min(400px, 88%); aspect-ratio: 4 / 5; border-radius: 999px 999px 14px 14px; border: 4px solid var(--c-encre);
+      box-shadow: 0 0 0 8px var(--c-fond), 0 0 0 11px var(--c-principal); margin-bottom: 12px; }
+    .fenetre h2 { font-size: clamp(28px, 3.2vw, 36px); }
+    .fenetre .lead { font-size: 18px; }
+    .points { list-style: none; padding: 0; display: grid; gap: 10px; justify-items: center; }
+    .points li { display: grid; justify-items: center; gap: 6px; max-width: 26em; }
+    .points li::before { content: ""; width: 12px; height: 8px; border-radius: 0 0 8px 8px; background: var(--c-principal); }
     .chiffre-48 { display: inline-flex; align-items: baseline; gap: 10px; font: 22px/1 var(--f-titre); color: var(--c-accent); }
-    .chiffre-48 b { font: 72px/1 var(--f-titre); font-weight: 400; color: var(--c-principal); }
+    .chiffre-48 b { font: 64px/1 var(--f-titre); font-weight: 400; color: var(--c-principal); }
 
-    /* Bandeau final */
-    .final { background: var(--c-encre); color: var(--c-fond); text-align: center; }
-    .final .in { display: grid; gap: 22px; justify-items: center; }
-    .final .actions { justify-content: center; }
-    .final .lead { color: rgb(246 238 221 / .9); }
-    .numero { font: clamp(36px, 7vw, 56px)/1 var(--f-titre); color: var(--c-braise); text-decoration: none; white-space: nowrap; }
+    /* Fin de page : l'ardoise « Ce soir au four » */
+    .final-ardoise { padding-block: clamp(48px, 7vw, 88px); }
+    .final-ardoise .in { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+    .ce-soir { width: min(720px, 100%); text-align: center; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; justify-items: center; }
+    .ce-soir .arche { color: var(--c-braise); }
+    .ce-soir h2 { font-size: clamp(34px, 5vw, 48px); }
+    .ce-soir .heure { font: clamp(26px, 4vw, 34px)/1.15 var(--f-titre); color: var(--c-braise); }
+    .numero { font: clamp(30px, 6vw, 40px)/1 var(--f-titre); color: var(--c-fond); text-decoration: none; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
+    .ce-soir .actions { margin-top: 6px; }
 
-    /* Carte, façon menu de bistrot */
-    .menu { background: #FBF6EA; border: 2px solid var(--c-encre); border-radius: 18px; padding: clamp(22px, 4vw, 44px); box-shadow: 8px 8px 0 var(--c-principal); }
+    /* Carte, sur ardoise */
     .menu-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); }
     .rubrique { display: grid; gap: 4px; align-content: start; }
     .rubrique + .rubrique { margin-top: 30px; }
-    .rubrique h2 { font-size: clamp(28px, 3.4vw, 36px); color: var(--c-principal); display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
-    .rubrique h2::after { content: ""; flex: 1; height: 2px; background: var(--c-encre); opacity: .25; }
-    .rubrique .sous { font-size: 16px; opacity: .8; margin-bottom: 6px; }
+    .rubrique h2 { font-size: clamp(28px, 3.4vw, 36px); color: var(--c-braise); display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+    .rubrique h2::after { content: ""; flex: 1; height: 2px; background: var(--c-fond); opacity: .3; }
+    .rubrique .sous { font-size: 16px; opacity: .85; margin-bottom: 6px; }
     .liste { list-style: none; padding: 0; }
     .ligne { display: flex; align-items: baseline; gap: 12px; padding-block: 9px; }
     .ligne .nom { display: grid; gap: 2px; }
     .ligne .nom b { font: 22px/1.2 var(--f-titre); font-weight: 400; }
     .ligne .nom span { font-size: 16px; opacity: .85; }
-    .ligne .points-fil { flex: 1; min-width: 20px; border-bottom: 2px dotted rgb(46 43 41 / .35); transform: translateY(-5px); }
+    .ligne .points-fil { flex: 1; min-width: 20px; border-bottom: 2px dotted rgb(246 238 221 / .4); transform: translateY(-5px); }
     .ligne .prix { font-size: 26px; }
-    .mention-enfant { margin-top: 32px; display: flex; align-items: center; gap: 14px; padding: 16px 22px; border-radius: 14px; background: var(--c-accent); color: var(--c-fond); font-weight: 700; font-size: 18px; }
+    .mention-enfant { margin-top: 32px; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 16px 22px; border-radius: 14px; background: var(--c-accent); color: var(--c-fond); font-weight: 700; font-size: 18px; text-align: center; }
     .mention-enfant svg { width: 30px; height: 30px; flex: none; }
-    .carte-photo { margin-top: 40px; aspect-ratio: 16 / 9; border-radius: 18px; border: 3px solid var(--c-encre); }
-    .carte-photo img { object-position: center 55%; }
+    .carte-fenetre { display: grid; justify-items: center; margin-top: 56px; }
+    .carte-fenetre .ph { width: min(460px, 88%); aspect-ratio: 5 / 5.4; border-radius: 999px 999px 14px 14px; border: 4px solid var(--c-encre);
+      box-shadow: 0 0 0 10px var(--c-fond), 0 0 0 14px var(--c-principal); }
+    .carte-fenetre img { object-position: center 60%; }
 
     /* Contact */
-    .horaires { list-style: none; display: grid; gap: 0; background: #FBF6EA; border: 2px solid var(--c-encre); border-radius: 18px; padding: 10px 24px; }
-    .horaires li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px dotted rgb(46 43 41 / .35); }
+    .contact-pile { display: grid; gap: clamp(44px, 6vw, 72px); justify-items: center; }
+    .contact-pile > section { width: min(760px, 100%); display: grid; gap: 18px; justify-items: center; text-align: center; }
+    .horaires { list-style: none; display: grid; width: 100%; text-align: left; padding: 6px 4px; }
+    .horaires li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 8px; border-bottom: 1px dotted rgb(246 238 221 / .4); }
     .horaires li:last-child { border-bottom: 0; }
-    .horaires b { font: 21px/1.3 var(--f-titre); font-weight: 400; }
+    .horaires b { font: 21px/1.3 var(--f-titre); font-weight: 400; color: var(--c-braise); }
     .horaires span { text-align: right; }
-    .horaires .ferme { opacity: .75; }
-    .horaires li[data-aujourdhui] { background: var(--c-papier2); margin-inline: -24px; padding-inline: 24px; }
-    .plan { width: 100%; height: auto; border-radius: 18px; border: 3px solid var(--c-encre); background: #EFE4CB; }
-    .sombre { background: var(--c-encre); color: var(--c-fond); }
-    .sombre .lead { color: rgb(246 238 221 / .9); }
-    .sombre .duo { align-items: start; }
-    form { background: var(--c-fond); color: var(--c-encre); border-radius: 18px; padding: clamp(20px, 3vw, 30px); display: grid; gap: 14px; }
+    .horaires .ferme { opacity: .78; }
+    .horaires li[data-aujourdhui] { background: rgb(246 238 221 / .14); border-radius: 8px; }
+    .horaires li[data-aujourdhui] b { color: var(--c-fond); }
+    .plan-cadre { width: 100%; border: 4px solid var(--c-encre); border-radius: 120px 120px 14px 14px; overflow: hidden; box-shadow: 0 0 0 8px var(--c-fond), 0 0 0 11px var(--c-principal); background: #EFE4CB; margin-top: 8px; }
+    .plan { display: block; width: 100%; height: auto; }
+    .formulaire { width: min(640px, 100%); margin-inline: auto; margin-top: 38px; text-align: left; }
+    form { background: #FBF6EA; color: var(--c-encre); border: 2px solid var(--c-encre); border-radius: 14px; padding: clamp(20px, 3vw, 30px); display: grid; gap: 14px; }
+    form h3 { color: var(--c-principal); }
     .champs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     label { display: grid; gap: 6px; font-weight: 700; font-size: 15px; }
     input, textarea { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid rgb(46 43 41 / .3); background: #fff; font-size: 16px; }
@@ -164,41 +183,38 @@
     .complet { grid-column: 1 / -1; }
 
     footer { background: #1E1C1B; color: rgb(246 238 221 / .78); font-size: 15px; }
-    footer .in { padding-block: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+    footer .in { padding-block: 28px; display: flex; flex-wrap: wrap; justify-content: center; text-align: center; gap: 8px 24px; }
 
     @media (max-width: 900px) {
       .burger { display: inline-grid; place-items: center; }
-      #menu { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; padding: 8px max(16px, 4vw) 16px; background: var(--c-fond); border-bottom: 1px solid rgb(46 43 41 / .12); }
+      #menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; padding: 8px max(16px, 4vw) 16px; background: var(--c-fond); border-bottom: 3px solid var(--c-encre); }
       #menu[data-ouvert] { display: flex; }
-      .duo, .menu-grille { grid-template-columns: minmax(0, 1fr); }
-      .duo.inverse .ph { order: 0; }
+      .menu-grille { grid-template-columns: minmax(0, 1fr); }
+      .fenetres { grid-template-columns: minmax(0, 1fr); gap: 56px; }
       .phares { grid-template-columns: minmax(0, 1fr); max-width: 460px; margin-inline: auto; }
-      .ce-soir .in { grid-template-columns: minmax(0, 1fr); }
+      .phare + .phare { border-left: 0; border-top: 2px dashed rgb(246 238 221 / .3); margin-top: 14px; padding-top: 22px; }
     }
     @media (max-width: 700px) {
       .tel-long { display: none; }
       .tel-court { display: inline; }
-      .tete .btn { padding: 10px 16px; }
-      .hero { display: block; min-height: 0; }
-      .hero::before { display: none; }
-      .hero .ph { position: relative; aspect-ratio: 4 / 3; }
-      .hero .ph::after { left: 14px; right: auto; }
-      .hero-txt { padding-block: 32px 44px; }
-      .champs { grid-template-columns: minmax(0, 1fr); }
-      .marque { font-size: 21px; }
-      .tete .in { gap: 10px; }
-      .menu { box-shadow: 5px 5px 0 var(--c-principal); }
+      .haut .in { height: 52px; }
+      .marque { height: 44px; padding: 0 20px; font-size: 22px; }
+      .marque svg { width: 28px; height: 28px; }
+      .bas .in { min-height: 54px; }
+      .bas .btn { padding: 9px 26px; }
+      .ardoise { border-width: 9px; }
+      .plaque { border-width: 5px; padding-inline: 16px; margin-top: -30px; }
+      .etat { font-size: 24px; }
       .ligne { display: grid; gap: 2px; }
       .ligne .points-fil { display: none; }
       .ligne .prix { font-size: 22px; }
-      .carte-photo { aspect-ratio: 4 / 3; }
-      .duo .ph { border-radius: 110px 110px 14px 14px; }
-      .horaires { padding-inline: 16px; }
+      .champs { grid-template-columns: minmax(0, 1fr); }
       .horaires li { display: grid; gap: 2px; }
       .horaires span { text-align: left; }
-      .horaires li[data-aujourdhui] { margin-inline: -16px; padding-inline: 16px; }
+      .plan-cadre { border-radius: 80px 80px 12px 12px; }
+      .arche-photo { box-shadow: 0 0 0 7px var(--c-fond), 0 0 0 10px var(--c-principal); }
     }
-    @media (max-width: 420px) { .marque svg { display: none; } .marque { font-size: 18px; } .tete .btn { padding: 10px 14px; font-size: 17px; } }
+    @media (max-width: 420px) { .marque svg { display: none; } .marque { font-size: 20px; padding: 0 18px; } }
   </style>
 </head>
 <body>
@@ -218,21 +234,27 @@
   </svg>
 
   <header class="tete">
-    <div class="in">
-      <a class="marque" href="../four-des-hauts.html"><svg aria-hidden="true"><use href="#i-four" /></svg>Le Four des Hauts</a>
-      <nav id="menu" aria-label="Navigation principale">
+    <div class="haut">
+      <div class="in">
+        <a class="marque" href="../four-des-hauts.html"><svg aria-hidden="true"><use href="#i-four" /></svg>Le Four des Hauts</a>
+        <button class="burger" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><svg aria-hidden="true"><use href="#i-menu" /></svg></button>
+      </div>
+    </div>
+    <div class="bas">
+      <div class="in">
+        <nav id="menu" aria-label="Navigation principale">
         <a href="../four-des-hauts.html">Accueil</a>
         <a href="carte.html">La carte</a>
         <a href="contact.html" aria-current="page">Contact</a>
-      </nav>
-      <a class="btn btn-terre" href="tel:+262262000005" data-cta data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg><span class="tel-long">Appeler pour commander</span><span class="tel-court">Appeler</span></a>
-      <button class="burger" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><svg aria-hidden="true"><use href="#i-menu" /></svg></button>
+        </nav>
+        <a class="btn btn-terre" href="tel:+262262000005" data-cta data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg><span class="tel-long">Appeler pour commander</span><span class="tel-court">Appeler</span></a>
+      </div>
     </div>
   </header>
 
   <main id="haut">
     <section class="entete-page">
-      <div class="in txt">
+      <div class="in centre">
         <svg class="arche" viewBox="0 0 74 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 38V22C5 10 19 3 37 3s32 7 32 19v16"/><path d="M17 38V24c0-7 8-12 20-12s20 5 20 12v14"/><path d="M29 38V27c0-4 3-7 8-7s8 3 8 7v11"/></svg>
         <h1>Contact et horaires</h1>
         <p class="lead">Pour commander, le plus simple est d&rsquo;appeler. Fabrice répond pendant les heures d&rsquo;ouverture.</p>
@@ -240,23 +262,26 @@
     </section>
 
     <section class="band" style="padding-top:28px">
-      <div class="in duo">
-        <div class="txt">
-          <h2>Les horaires</h2>
-          <ul class="horaires" data-semaine>
-            <li data-jour="3"><b>Mercredi</b><span>18&nbsp;h à 21&nbsp;h&nbsp;30</span></li>
-            <li data-jour="4"><b>Jeudi</b><span>18&nbsp;h à 21&nbsp;h&nbsp;30</span></li>
-            <li data-jour="5"><b>Vendredi</b><span>11&nbsp;h&nbsp;30 à 13&nbsp;h&nbsp;30 et 18&nbsp;h à 21&nbsp;h&nbsp;30</span></li>
-            <li data-jour="6"><b>Samedi</b><span>11&nbsp;h&nbsp;30 à 13&nbsp;h&nbsp;30 et 18&nbsp;h à 21&nbsp;h&nbsp;30</span></li>
-            <li data-jour="0"><b>Dimanche</b><span>11&nbsp;h&nbsp;30 à 13&nbsp;h&nbsp;30 et 18&nbsp;h à 21&nbsp;h&nbsp;30</span></li>
-            <li class="ferme" data-jour="1"><b>Lundi</b><span>Fermé</span></li>
-            <li class="ferme" data-jour="2"><b>Mardi</b><span>Fermé</span></li>
-          </ul>
+      <div class="in contact-pile">
+        <section>
+          <div class="ardoise" style="width:100%">
+            <h2 style="margin-bottom:10px">Les horaires</h2>
+            <ul class="horaires" data-semaine>
+              <li data-jour="3"><b>Mercredi</b><span>18&nbsp;h à 21&nbsp;h&nbsp;30</span></li>
+              <li data-jour="4"><b>Jeudi</b><span>18&nbsp;h à 21&nbsp;h&nbsp;30</span></li>
+              <li data-jour="5"><b>Vendredi</b><span>11&nbsp;h&nbsp;30 à 13&nbsp;h&nbsp;30 et 18&nbsp;h à 21&nbsp;h&nbsp;30</span></li>
+              <li data-jour="6"><b>Samedi</b><span>11&nbsp;h&nbsp;30 à 13&nbsp;h&nbsp;30 et 18&nbsp;h à 21&nbsp;h&nbsp;30</span></li>
+              <li data-jour="0"><b>Dimanche</b><span>11&nbsp;h&nbsp;30 à 13&nbsp;h&nbsp;30 et 18&nbsp;h à 21&nbsp;h&nbsp;30</span></li>
+              <li class="ferme" data-jour="1"><b>Lundi</b><span>Fermé</span></li>
+              <li class="ferme" data-jour="2"><b>Mardi</b><span>Fermé</span></li>
+            </ul>
+          </div>
           <p class="muted">Dernière commande un quart d&rsquo;heure avant la fermeture.</p>
-        </div>
-        <div class="txt">
+        </section>
+        <section>
           <h2>Comment venir</h2>
           <p class="lead">Dans les Hauts du Tampon, au bord de la route de la Plaine des Cafres. Le parking est juste devant.</p>
+          <div class="plan-cadre">
           <svg class="plan" viewBox="0 0 600 460" role="img" aria-labelledby="plan-titre">
             <title id="plan-titre">Plan d'accès : la route du Tampon à la Plaine des Cafres monte vers le nord-est ; Le Four des Hauts est au bord de la route, avec un parking devant</title>
             <path d="M0 0H600V120C520 150 430 120 350 160C260 205 150 190 0 250Z" fill="#CFD9B3" />
@@ -282,17 +307,19 @@
             <text x="399" y="219" text-anchor="middle" font-family="Karla, sans-serif" font-weight="700" font-size="18" fill="#F6EEDD">Le Four des Hauts</text>
             <path d="M424 230V250" stroke="#B5532F" stroke-width="3" />
             <text x="26" y="448" font-family="Karla, sans-serif" font-weight="700" font-size="18" fill="#2E2B29">Le Tampon</text>
-            <text x="574" y="38" text-anchor="end" font-family="Karla, sans-serif" font-weight="700" font-size="18" fill="#2E2B29">Plaine des Cafres</text>
+            <text x="556" y="118" text-anchor="end" font-family="Karla, sans-serif" font-weight="700" font-size="18" fill="#2E2B29">Plaine des Cafres</text>
           </svg>
-        </div>
+          </div>
+        </section>
       </div>
     </section>
 
-    <div class="tuiles tuiles-basalte" aria-hidden="true"></div>
-    <section class="band sombre" id="commander">
-      <div class="in duo">
-        <div class="txt">
+    <section class="final-ardoise" id="commander">
+      <div class="in">
+        <div class="ardoise ce-soir">
+          <svg class="arche" viewBox="0 0 74 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 38V22C5 10 19 3 37 3s32 7 32 19v16"/><path d="M17 38V24c0-7 8-12 20-12s20 5 20 12v14"/><path d="M29 38V27c0-4 3-7 8-7s8 3 8 7v11"/></svg>
           <h2>Commander une pizza</h2>
+          <p class="heure">Ce soir au four, dès 18&nbsp;h</p>
           <p class="lead">Appelez ou écrivez : votre commande est prête en 20&nbsp;minutes, chaude, dans sa boîte.</p>
           <a class="numero" href="tel:+262262000005" data-demo-call>0262 00 00 05</a>
           <div class="actions">
@@ -300,18 +327,20 @@
             <a class="btn btn-creme" href="#" data-demo-whatsapp><svg aria-hidden="true"><use href="#i-wa" /></svg>WhatsApp</a>
           </div>
         </div>
-        <form>
-          <h3>Groupes et privatisations</h3>
-          <p class="muted">Un anniversaire, un repas d&rsquo;association ? Dites-nous la date et le nombre de convives.</p>
-          <div class="champs">
-            <label>Votre nom<input id="f-nom" name="nom" type="text" autocomplete="name" required /></label>
-            <label>Votre téléphone<input id="f-tel" name="telephone" type="tel" autocomplete="tel" required /></label>
-            <label>Date souhaitée<input id="f-date" name="date" type="date" required /></label>
-            <label>Nombre de personnes<input id="f-pers" name="personnes" type="number" min="8" max="40" value="10" required /></label>
-            <label class="complet">Votre message<textarea id="f-msg" name="message" required></textarea></label>
-          </div>
-          <button class="btn btn-basilic" type="submit">Envoyer ma demande</button>
-        </form>
+        <div class="formulaire">
+          <form>
+            <h3>Groupes et privatisations</h3>
+            <p class="muted">Un anniversaire, un repas d&rsquo;association ? Dites-nous la date et le nombre de convives.</p>
+            <div class="champs">
+              <label>Votre nom<input id="f-nom" name="nom" type="text" autocomplete="name" required /></label>
+              <label>Votre téléphone<input id="f-tel" name="telephone" type="tel" autocomplete="tel" required /></label>
+              <label>Date souhaitée<input id="f-date" name="date" type="date" required /></label>
+              <label>Nombre de personnes<input id="f-pers" name="personnes" type="number" min="8" max="40" value="10" required /></label>
+              <label class="complet">Votre message<textarea id="f-msg" name="message" required></textarea></label>
+            </div>
+            <button class="btn btn-basilic" type="submit">Envoyer ma demande</button>
+          </form>
+        </div>
       </div>
     </section>
   </main>

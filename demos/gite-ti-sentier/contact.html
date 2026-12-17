@@ -27,159 +27,177 @@
   <style>
     :root {
       --c-fond: #F4EEDC; --c-encre: #2A2A26; --c-principal: #2F5D3A; --c-accent: #C07A2C;
-      --c-papier2: #EADFC4; --c-vert-clair: #8FA98A;
+      --c-papier2: #EADFC4; --c-papier3: #FBF8EF; --c-vert-clair: #8FA98A; --c-ocre-texte: #8A5415;
       --f-titre: "Young Serif", Georgia, serif; --f-texte: "Public Sans", system-ui, sans-serif;
     }
+    [id] { scroll-margin-top: 130px; }
     .in { max-width: 1180px; margin: 0 auto; padding: 0 max(16px, 4vw); }
-    .band { padding-block: clamp(56px, 8vw, 104px); }
-    h2 { font-size: clamp(32px, 4vw, 46px); }
-    h3 { font-size: 23px; }
+    h1 { font-size: clamp(32px, 4.6vw, 48px); }
+    h2 { font-size: clamp(27px, 3.2vw, 36px); }
+    h3 { font-size: 22px; }
     .lead { font-size: 19px; max-width: 34em; }
-    .muted { opacity: .78; }
+    .muted { opacity: .8; }
+    .kicker { font-weight: 700; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--c-ocre-texte); }
 
     /* Boutons */
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 22px; border-radius: 999px; border: 0;
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 10px 22px; border-radius: 999px; border: 0;
       font-weight: 700; font-size: 17px; text-decoration: none; cursor: pointer; white-space: nowrap; }
     .btn svg { width: 20px; height: 20px; flex: none; }
     .btn-vert { background: var(--c-principal); color: var(--c-fond); }
-    .btn-papier { background: var(--c-fond); color: var(--c-encre); }
-    .btn-ligne { background: transparent; color: var(--c-fond); box-shadow: inset 0 0 0 2px rgb(244 238 220 / .7); }
-    .btn:hover { filter: brightness(1.08); }
+    .btn-ligne { background: transparent; color: var(--c-principal); box-shadow: inset 0 0 0 2px var(--c-principal); }
+    .btn-wa { background: #1F7A4D; color: #fff; }
+    .btn:hover { filter: brightness(1.1); }
+    .lien { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--c-principal); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .lien:hover { color: var(--c-ocre-texte); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    /* En-tête */
-    .tete { position: sticky; top: var(--barre); z-index: 50; background: rgb(244 238 220 / .94); backdrop-filter: blur(8px); border-bottom: 1px solid rgb(42 42 38 / .1); }
-    .tete .in { height: 72px; display: flex; align-items: center; gap: 20px; }
-    .marque { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font: 22px/1 var(--f-titre); text-decoration: none; color: var(--c-principal); margin-right: auto; }
+    /* En-tête sur deux lignes : le nom, puis les liens ; l'étiquette d'appel est accrochée à droite */
+    .tete { position: sticky; top: var(--barre); z-index: 50; background: rgb(244 238 220 / .96); backdrop-filter: blur(8px); border-bottom: 3px dotted var(--c-accent); }
+    .tete .in { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: ". marque tag" "nav nav nav"; align-items: center; row-gap: 0; padding-top: 6px; }
+    .marque { grid-area: marque; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font: 27px/1 var(--f-titre); text-decoration: none; color: var(--c-principal); min-height: 48px; }
     .marque svg { width: 30px; height: 30px; }
-    #menu { display: flex; gap: 4px; }
-    #menu a { padding: 10px 12px; text-decoration: none; font-weight: 600; border-radius: 8px; }
-    #menu a:hover { background: var(--c-papier2); }
-    .burger { display: none; width: 44px; border: 0; border-radius: 10px; background: var(--c-papier2); cursor: pointer; }
+    #menu { grid-area: nav; display: flex; justify-content: center; gap: 4px; }
+    #menu a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; text-decoration: none; font-weight: 600; }
+    #menu a:hover { color: var(--c-ocre-texte); }
+    #menu a[aria-current="page"] { color: var(--c-principal); box-shadow: inset 0 -3px 0 var(--c-accent); }
+    .etiquette { grid-area: tag; justify-self: end; position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px 8px 34px;
+      background: var(--c-principal); color: var(--c-fond); font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap;
+      clip-path: polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 50%); transform: rotate(-1.5deg); transform-origin: right center; }
+    .etiquette::before { content: ""; position: absolute; left: 14px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--c-fond); }
+    .etiquette svg { width: 18px; height: 18px; flex: none; }
+    .etiquette:hover { background: #244A2D; }
+    .burger { grid-area: burger; display: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: var(--c-papier2); cursor: pointer; }
     .burger svg { width: 22px; height: 22px; }
     .tel-court { display: none; }
 
-    /* Accueil */
-    .hero { position: relative; min-height: clamp(540px, 80vh, 760px); display: flex; align-items: center; color: var(--c-fond); background: var(--c-encre); }
-    .hero .ph { position: absolute; inset: 0; }
-    .hero .ph::after { left: auto; right: 14px; }
-    .hero::before { content: ""; position: absolute; inset: 0; z-index: 2;
-      background: linear-gradient(90deg, rgb(42 42 38 / .88) 0%, rgb(42 42 38 / .62) 38%, rgb(42 42 38 / 0) 72%); }
-    .hero .in { position: relative; z-index: 3; width: 100%; }
-    .hero-txt { max-width: 560px; display: grid; gap: 22px; padding-block: 64px; }
-    .lieu { font-weight: 600; font-size: 16px; color: #E9C796; }
-    .hero h1 { font-size: clamp(36px, 5vw, 54px); }
-    .hero .lead { color: rgb(244 238 220 / .9); }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    /* Accueil : titre centré puis profil d'altitude */
+    .titre-page { text-align: center; padding-block: clamp(36px, 5vw, 64px) clamp(20px, 3vw, 36px); }
+    .titre-page .txt { justify-items: center; max-width: 40em; margin: 0 auto; }
+    .titre-page .lead { margin-inline: auto; }
+    .titre-page .actions { justify-content: center; }
+    .txt { display: grid; gap: 16px; align-content: start; min-width: 0; }
+    .profil { position: relative; margin-top: 8px; }
+    .profil-svg { display: block; width: 100%; height: auto; border-radius: 14px; border: 2px solid rgb(42 42 38 / .14); background: var(--c-papier2); }
+    .profil-svg text { font-family: var(--f-texte); font-weight: 700; }
+    .pola-wrap { display: contents; }
+    .pola { position: relative; margin: 0; background: #FFFDF6; padding: 9px 9px 8px; box-shadow: 0 8px 20px rgb(42 42 38 / .25); transform: rotate(var(--incl, 0deg)); }
+    .pola .ph { aspect-ratio: 1 / 1; }
+    .pola figcaption { margin-top: 7px; font-size: 14px; line-height: 1.3; text-align: center; color: var(--c-encre); }
+    .pola::before { content: ""; position: absolute; z-index: 3; top: -7px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--c-accent); box-shadow: 0 2px 4px rgb(42 42 38 / .4), inset -2px -2px 0 rgb(0 0 0 / .18); }
+    .profil .pola { position: absolute; width: 13.5%; }
+    .profil .pola-haut { left: 3%; top: 7.5%; --incl: -5deg; }
+    .profil .pola-gite { left: 78%; top: 36%; --incl: 4deg; }
 
-    /* Chiffres */
-    .chiffres { background: var(--c-principal); color: var(--c-fond); }
-    .chiffres ul { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-block: 36px; }
-    .chiffres b { display: block; font: 40px/1 var(--f-titre); font-weight: 400; margin-bottom: 8px; }
-    .chiffres span { font-size: 16px; opacity: .88; }
+    /* Les chiffres : des bornes de sentier */
+    .bornes { list-style: none; padding: 0; margin-top: 26px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .bornes li { position: relative; display: grid; gap: 4px; align-content: start; padding: 24px 16px 16px; background: var(--c-papier3); border: 2px solid rgb(42 42 38 / .16); border-radius: 44px 44px 8px 8px; text-align: center; }
+    .bornes li::before { content: ""; position: absolute; top: 9px; left: 50%; width: 36px; height: 6px; margin-left: -18px; border-radius: 3px; background: var(--c-accent); }
+    .bornes b { display: block; font: 28px/1.1 var(--f-titre); font-weight: 400; color: var(--c-principal); }
+    .bornes span { font-size: 15px; }
 
-    /* Sections texte + photo */
-    .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
-    .duo .ph { aspect-ratio: 4 / 3; border-radius: 18px; }
-    .txt { display: grid; gap: 18px; align-content: start; }
+    /* L'itinéraire : des étapes reliées par une ligne pointillée */
+    .itineraire { position: relative; max-width: 980px; margin: 0 auto; padding-block: clamp(36px, 5vw, 64px) 8px; list-style: none; }
+    .itineraire::before { content: ""; position: absolute; left: calc(max(16px, 4vw) + 20px); top: clamp(60px, 7vw, 90px); bottom: 40px; border-left: 4px dotted var(--c-accent); }
+    .etape { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 clamp(18px, 3vw, 32px); padding-bottom: clamp(36px, 5vw, 60px); }
+    .etape-n { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--c-principal); color: var(--c-fond); font: 22px/1 var(--f-titre); box-shadow: 0 0 0 6px var(--c-fond); }
+    .etape-corps { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 18px clamp(24px, 4vw, 48px); align-items: start; min-width: 0; }
+    .etape-corps.seul { grid-template-columns: minmax(0, 1fr); }
+    .etape-corps.acces-corps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .etape-corps .pola { justify-self: end; width: 220px; margin-top: 8px; }
+    .etape-large { grid-column: 1 / -1; }
     .points { list-style: none; padding: 0; display: grid; gap: 10px; }
     .points li { display: flex; gap: 12px; }
     .points li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 9px; border-radius: 50%; background: var(--c-accent); }
-
-    /* Table */
-    .table { background: var(--c-papier2); }
-    .carte { background: var(--c-fond); border-radius: 18px; padding: 24px; display: grid; gap: 14px; }
+    .carte { background: var(--c-papier3); border: 2px solid rgb(42 42 38 / .12); border-radius: 10px; padding: 20px 22px; display: grid; gap: 12px; }
     .carte h3 { font-size: 20px; color: var(--c-principal); }
     .plat { display: flex; align-items: baseline; gap: 10px; }
     .plat span:nth-child(2) { flex: 1; border-bottom: 2px dotted rgb(42 42 38 / .3); transform: translateY(-4px); }
-    .prix { font: 30px/1.1 var(--f-titre); color: var(--c-principal); }
-
-    /* Accès */
-    .acces { background: var(--c-principal); color: var(--c-fond); }
-    .acces .duo { align-items: start; }
-    .etapes { list-style: none; padding: 0; display: grid; gap: 22px; margin-top: 8px; }
-    .etapes li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 16px; }
-    .etapes li::before { content: ""; width: 18px; height: 18px; margin-top: 5px; border-radius: 50%; border: 3px solid #E9C796; }
-    .etapes li:last-child::before { background: #E9C796; }
-    .etapes b { display: block; font: 20px/1.25 var(--f-titre); font-weight: 400; margin-bottom: 4px; }
-    .temps { display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 18px 0; border-block: 1px solid rgb(244 238 220 / .25); }
-    .temps div b { display: block; font: 30px/1.1 var(--f-titre); font-weight: 400; color: #E9C796; }
-    .vallee { width: 100%; height: auto; border-radius: 18px; background: #F4EEDC; }
-
-    /* Dormir */
-    .lits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
-    .lit { border: 2px solid rgb(42 42 38 / .12); border-radius: 18px; padding: 24px; display: grid; gap: 10px; align-content: start; background: #FBF8EF; }
-    .lit .prix { display: block; font-size: 36px; }
-    .dormir-photo { margin-top: 36px; aspect-ratio: 21 / 9; border-radius: 18px; }
-
-    /* Infos */
-    .infos { background: var(--c-papier2); }
-    .infos .duo { align-items: start; }
-
-    /* Contact */
-    .contact { background: var(--c-encre); color: var(--c-fond); }
-    .contact .duo { align-items: start; }
-    .numero { font: clamp(34px, 7vw, 52px)/1 var(--f-titre); color: #E9C796; text-decoration: none; }
-    form { background: var(--c-fond); color: var(--c-encre); border-radius: 18px; padding: clamp(20px, 3vw, 30px); display: grid; gap: 14px; }
-    .champs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
-    input { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid rgb(42 42 38 / .25); background: #fff; font-size: 16px; }
-
-
-    #menu a[aria-current="page"] { color: var(--c-principal); box-shadow: inset 0 -3px 0 var(--c-accent); border-radius: 0; }
-    .titre-page { background: var(--c-papier2); padding-block: clamp(40px, 6vw, 72px); }
-    .titre-page .txt { max-width: 40em; }
-    .titre-page h1 { font-size: clamp(34px, 5vw, 52px); }
-    .lien { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--c-principal); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-    .lien:hover { color: var(--c-accent-fonce, #8A5415); }
-    .appel { background: var(--c-encre); color: var(--c-fond); text-align: center; }
-    .appel .txt { justify-items: center; max-width: 36em; margin: 0 auto; }
-    .appel .actions { justify-content: center; }
-    .appel .lien { color: #E9C796; }
-    .btn-wa { background: #1F7A4D; color: #fff; }
-    .tarifs { display: grid; gap: 0; max-width: 640px; }
+    .prix { font: 28px/1.1 var(--f-titre); color: var(--c-principal); }
+    .tarifs { display: grid; gap: 0; align-content: start; }
     .tarifs .plat { padding: 12px 0; border-bottom: 1px solid rgb(42 42 38 / .12); }
-    .tarifs .plat .prix { font-size: 26px; }
-    .horaires { display: grid; gap: 8px; margin-top: 4px; }
-    .horaires p { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgb(244 238 220 / .22); }
-    .horaires b { color: #E9C796; font-weight: 600; }
+    .tarifs .plat .prix { font-size: 24px; }
     .journee { list-style: none; padding: 0; display: grid; gap: 0; }
     .journee li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid rgb(42 42 38 / .12); }
     .journee b { font: 20px/1.3 var(--f-titre); font-weight: 400; color: var(--c-principal); }
-    .petit-dej { background: var(--c-papier2); }
-    .acces-contact { padding-block: clamp(56px, 8vw, 104px); }
+    .lits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 4px; }
+    .lit { border: 2px solid rgb(42 42 38 / .12); border-radius: 10px; padding: 20px; display: grid; gap: 8px; align-content: start; background: var(--c-papier3); }
+    .lit .prix { display: block; font-size: 32px; }
+    .deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(24px, 4vw, 48px); }
 
-    footer { background: #1E1E1B; color: rgb(244 238 220 / .75); font-size: 15px; }
-    footer .in { padding-block: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+    /* Accès */
+    .temps { display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 16px 0; border-block: 2px dotted rgb(42 42 38 / .3); }
+    .temps div b { display: block; font: 28px/1.1 var(--f-titre); font-weight: 400; color: var(--c-principal); }
+    .etapes { list-style: none; padding: 0; display: grid; gap: 20px; margin-top: 4px; }
+    .etapes li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 16px; }
+    .etapes li::before { content: ""; width: 18px; height: 18px; margin-top: 5px; border-radius: 50%; border: 3px solid var(--c-accent); }
+    .etapes li:last-child::before { background: var(--c-accent); }
+    .etapes b { display: block; font: 20px/1.25 var(--f-titre); font-weight: 400; margin-bottom: 4px; }
+    .vallee { width: 100%; height: auto; border-radius: 14px; border: 2px solid rgb(42 42 38 / .14); background: var(--c-fond); }
+
+    /* Fin de page : une fiche de carnet, papier ligné */
+    .fin { background: var(--c-papier2); padding-block: clamp(48px, 7vw, 88px); }
+    .carnet { display: grid; gap: 28px; max-width: 760px; margin: 0 auto; }
+    .carnet.double { max-width: 1040px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .fiche { position: relative; display: block; padding: 32px 28px 8px 76px; border-radius: 6px 14px 14px 6px; color: var(--c-encre);
+      background-color: var(--c-papier3);
+      background-image: linear-gradient(to right, transparent 58px, rgb(176 70 60 / .5) 58px 60px, transparent 60px), repeating-linear-gradient(to bottom, transparent 0 31px, rgb(47 93 58 / .2) 31px 32px);
+      box-shadow: 0 12px 28px rgb(42 42 38 / .18); }
+    .carnet:not(.double) .fiche { transform: rotate(-.5deg); }
+    .fiche::before { content: ""; position: absolute; left: 16px; top: 18px; bottom: 18px; width: 22px;
+      background: radial-gradient(circle at 11px 11px, var(--c-papier2) 8px, rgb(42 42 38 / .25) 9px, transparent 10px) 0 0 / 22px 64px repeat-y; }
+    .fiche > * { margin-top: 0; margin-bottom: 32px; }
+    .fiche h2 { font-size: 29px; line-height: 32px; }
+    .fiche h3 { font-size: 24px; line-height: 32px; }
+    .fiche p { line-height: 32px; }
+    .fiche .actions { align-items: center; }
+    .numero { display: block; font: clamp(34px, 7vw, 48px)/1 var(--f-titre); color: var(--c-principal); text-decoration: none; }
+    .horaires p { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid rgb(42 42 38 / .15); margin: 0; }
+    .horaires { margin-bottom: 32px; }
+    .horaires b { color: var(--c-principal); font-weight: 700; }
+    .fiche form { display: grid; gap: 14px; margin: 0 0 32px; }
+    .fiche form h3 { margin-bottom: 0; }
+    .champs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+    input { width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 8px; border: 1.5px solid rgb(42 42 38 / .3); background: #fff; font-size: 16px; }
+    .fiche form .btn { justify-self: start; }
+
+    footer { text-align: center; font-size: 15px; padding-block: 32px 36px; border-top: 3px dotted var(--c-accent); }
+    footer .in { display: grid; gap: 6px; justify-items: center; }
 
     @media (max-width: 900px) {
+      .tete .in { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "burger marque tag"; padding-block: 6px; align-items: center; }
       .burger { display: inline-grid; place-items: center; }
-      #menu { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; padding: 8px max(16px, 4vw) 16px; background: var(--c-fond); border-bottom: 1px solid rgb(42 42 38 / .1); }
+      .marque { justify-self: center; font-size: 22px; }
+      #menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; padding: 8px max(16px, 4vw) 16px; background: var(--c-fond); border-bottom: 3px dotted var(--c-accent); }
       #menu[data-ouvert] { display: flex; }
-      .duo, .lits { grid-template-columns: minmax(0, 1fr); }
-      .chiffres ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .acces .vallee { order: -1; }
+      .profil .pola { position: relative; left: auto; top: auto; width: 100%; }
+      .pola-wrap { display: flex; gap: 14px; justify-content: center; padding: 22px 6px 6px; }
+      .pola-wrap .pola { width: min(46%, 220px); }
+      .bornes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .etape-corps, .etape-corps.acces-corps { grid-template-columns: minmax(0, 1fr); }
+      .etape-corps .pola { justify-self: start; width: min(70%, 240px); margin-top: 6px; }
+      .lits, .deux, .carnet.double { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 700px) {
       .tel-long { display: none; }
       .tel-court { display: inline; }
-      .tete .btn { padding: 10px 16px; }
-      .hero { display: block; min-height: 0; }
-      .hero::before { display: none; }
-      .hero .ph { position: relative; aspect-ratio: 4 / 3; }
-      .hero .ph::after { left: 14px; right: auto; }
-      .hero-txt { padding-block: 32px 44px; }
-      .champs { grid-template-columns: minmax(0, 1fr); }
-      .dormir-photo { aspect-ratio: 4 / 3; }
+      .etiquette { padding: 8px 12px 8px 30px; font-size: 15px; }
+      .marque { font-size: 19px; gap: 6px; }
+      .marque svg { width: 22px; height: 22px; }
+      .itineraire::before { left: calc(max(16px, 4vw) + 14px); }
+      .etape { grid-template-columns: 32px minmax(0, 1fr); gap: 0 14px; }
+      .etape-n { width: 32px; height: 32px; font-size: 17px; box-shadow: 0 0 0 5px var(--c-fond); }
       .journee li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
       .horaires p { flex-direction: column; gap: 2px; }
       .plat { display: grid; gap: 0; }
       .plat span:nth-child(2) { display: none; }
       .plat span:last-child { font-size: 15px; }
-      .marque { font-size: 19px; }
-      .tete .in { gap: 10px; }
-      .chiffres b { font-size: 30px; }
+      .champs { grid-template-columns: minmax(0, 1fr); }
+      .fiche { padding: 26px 16px 4px 52px; background-image: linear-gradient(to right, transparent 38px, rgb(176 70 60 / .5) 38px 40px, transparent 40px), repeating-linear-gradient(to bottom, transparent 0 31px, rgb(47 93 58 / .2) 31px 32px); }
+      .fiche::before { left: 8px; width: 20px; background-size: 20px 64px; }
+      .bornes b { font-size: 23px; }
     }
-    @media (max-width: 420px) { .marque svg { display: none; } }
+    @media (max-width: 400px) { .marque svg { display: none; } }
   </style>
 </head>
 <body>
@@ -199,14 +217,14 @@
 
   <header class="tete">
     <div class="in">
+      <button class="burger" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><svg aria-hidden="true"><use href="#i-menu" /></svg></button>
       <a class="marque" href="../gite-ti-sentier.html"><svg aria-hidden="true"><use href="#i-crosse" /></svg>Gîte Ti Sentier</a>
       <nav id="menu" aria-label="Navigation principale">
         <a href="../gite-ti-sentier.html">Accueil</a>
         <a href="sejour.html">Le séjour</a>
         <a href="contact.html" aria-current="page">Contact</a>
       </nav>
-      <a class="btn btn-vert" href="tel:+262262000001" data-cta data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg><span class="tel-long">0262 00 00 01</span><span class="tel-court">Appeler</span></a>
-      <button class="burger" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><svg aria-hidden="true"><use href="#i-menu" /></svg></button>
+      <a class="etiquette" href="tel:+262262000001" data-cta data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg><span class="tel-long">0262 00 00 01</span><span class="tel-court">Appeler</span></a>
     </div>
   </header>
 
@@ -214,31 +232,35 @@
     <section class="titre-page">
       <div class="in">
         <div class="txt">
-          <p class="lieu" style="color: var(--c-accent-texte, #8A5415)">Contact et accès</p>
+          <p class="kicker">Contact et accès</p>
           <h1>Réserver, et trouver le chemin</h1>
           <p class="lead">Pour réserver, le plus simple est d&rsquo;appeler. Vous pouvez aussi écrire sur WhatsApp ou laisser votre numéro&nbsp;: Josiane vous rappelle.</p>
         </div>
       </div>
     </section>
 
-    <section class="band acces" id="acces">
-      <div class="in duo">
-        <div class="txt">
-          <h2>Venir à pied</h2>
-          <p class="lead">Aucune route ne descend au village. On y va par le sentier, et c&rsquo;est le plus beau du voyage.</p>
-          <div class="temps">
-            <div><b>1 h 30</b>de descente</div>
-            <div><b>2 h 30</b>de remontée</div>
-            <div><b>600 m</b>de dénivelé environ</div>
+    <section>
+      <ol class="itineraire in">
+      <li class="etape" id="acces">
+        <span class="etape-n" aria-hidden="true">1</span>
+        <div class="etape-corps acces-corps">
+          <div class="txt">
+            <p class="kicker">Étape 1 · Venir à pied</p>
+            <h2>Venir à pied</h2>
+            <p class="lead">Aucune route ne descend au village. On y va par le sentier, et c&rsquo;est le plus beau du voyage.</p>
+            <div class="temps">
+              <div><b>1 h 30</b>de descente</div>
+              <div><b>2 h 30</b>de remontée</div>
+              <div><b>600 m</b>de dénivelé environ</div>
+            </div>
+            <ol class="etapes">
+              <li><div><b>Au belvédère de Bois Court</b>Garez-vous sur le parking gratuit, au bout de la route de Grand Bassin, depuis la Plaine des Cafres.</div></li>
+              <li><div><b>Dans la descente</b>Le sentier est balisé, avec des marches. Il glisse après la pluie&nbsp;: prenez de bonnes chaussures.</div></li>
+              <li><div><b>Au village</b>Traversez la passerelle&nbsp;: le gîte est la case aux volets verts, sur la droite.</div></li>
+            </ol>
+            <p class="muted">Vos gros sacs descendent par le monte-charge du village&nbsp;: 5&nbsp;€ le sac, à demander en réservant.</p>
           </div>
-          <ol class="etapes">
-            <li><div><b>Au belvédère de Bois Court</b>Garez-vous sur le parking gratuit, au bout de la route de Grand Bassin, depuis la Plaine des Cafres.</div></li>
-            <li><div><b>Dans la descente</b>Le sentier est balisé, avec des marches. Il glisse après la pluie&nbsp;: prenez de bonnes chaussures.</div></li>
-            <li><div><b>Au village</b>Traversez la passerelle&nbsp;: le gîte est la case aux volets verts, sur la droite.</div></li>
-          </ol>
-          <p class="muted">Vos gros sacs descendent par le monte-charge du village&nbsp;: 5&nbsp;€ le sac, à demander en réservant.</p>
-        </div>
-        <svg class="vallee" viewBox="0 0 600 460" role="img" aria-labelledby="vallee-titre">
+          <svg class="vallee" viewBox="0 0 600 460" role="img" aria-labelledby="vallee-titre">
           <title id="vallee-titre">Le sentier descend en lacets du belvédère de Bois Court jusqu'au gîte, au fond de la vallée</title>
           <path d="M0 40 C120 60 180 150 260 170 C330 190 360 110 430 90 C500 70 560 120 600 110 V460 H0Z" fill="#C9D5B5" />
           <path d="M560 115 C556 180 552 240 548 300" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85" />
@@ -262,34 +284,41 @@
           </g>
           <text x="586" y="450" text-anchor="end" font-family="Public Sans, sans-serif" font-weight="700" font-size="24" fill="#F4EEDC">La rivière</text>
         </svg>
-      </div>
+        </div>
+      </li>
+      </ol>
     </section>
 
-    <section class="band contact" id="contact">
-      <div class="in duo">
-        <div class="txt">
-          <h2>Réservez par téléphone</h2>
-          <p class="lead">Josiane répond tous les jours, de 8&nbsp;h à 19&nbsp;h. C&rsquo;est le plus simple pour connaître les places libres.</p>
-          <a class="numero" href="tel:+262262000001" data-demo-call>0262 00 00 01</a>
-          <div class="actions">
-            <a class="btn btn-papier" href="tel:+262262000001" data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg>Appeler le gîte</a>
-            <a class="btn btn-wa" href="#" data-demo-whatsapp><svg aria-hidden="true"><use href="#i-wa" /></svg>Écrire sur WhatsApp</a>
+    <section class="fin" id="contact">
+      <div class="in">
+        <div class="carnet double">
+          <div class="fiche">
+            <h2>Réservez par téléphone</h2>
+            <p>Josiane répond tous les jours, de 8&nbsp;h à 19&nbsp;h. C&rsquo;est le plus simple pour connaître les places libres.</p>
+            <a class="numero" href="tel:+262262000001" data-demo-call>0262 00 00 01</a>
+            <div class="actions">
+              <a class="btn btn-vert" href="tel:+262262000001" data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg>Appeler le gîte</a>
+              <a class="btn btn-wa" href="#" data-demo-whatsapp><svg aria-hidden="true"><use href="#i-wa" /></svg>Écrire sur WhatsApp</a>
+            </div>
+            <div class="horaires">
+              <p><span>Du lundi au samedi</span><b>8 h – 19 h</b></p>
+              <p><span>Dimanche et jours fériés</span><b>8 h – 12 h et 16 h – 19 h</b></p>
+            </div>
+            <p class="muted">Le réseau passe mal dans la vallée&nbsp;: si personne ne répond, laissez un message, Josiane vous rappelle dès qu&rsquo;elle est remontée sur la varangue.</p>
           </div>
-          <div class="horaires">
-            <p><span>Tous les jours, fériés compris</span><b>8&nbsp;h – 19&nbsp;h</b></p>
+          <div class="fiche">
+            <form>
+              <h3>Ou demandez à être rappelé</h3>
+              <div class="champs">
+                <label>Votre nom<input id="g-nom" name="nom" type="text" autocomplete="name" required /></label>
+                <label>Votre téléphone<input id="g-tel" name="telephone" type="tel" autocomplete="tel" required /></label>
+                <label>Date d&rsquo;arrivée<input id="g-date" name="date" type="date" required /></label>
+                <label>Nombre de personnes<input id="g-pers" name="personnes" type="number" min="1" max="16" value="2" required /></label>
+              </div>
+              <button class="btn btn-vert" type="submit">Être rappelé</button>
+            </form>
           </div>
-          <p class="muted">Le réseau passe mal dans la vallée&nbsp;: si personne ne répond, laissez un message, Josiane vous rappelle dès qu&rsquo;elle est remontée sur la varangue.</p>
         </div>
-        <form>
-          <h3>Ou demandez à être rappelé</h3>
-          <div class="champs">
-            <label>Votre nom<input id="g-nom" name="nom" type="text" autocomplete="name" required /></label>
-            <label>Votre téléphone<input id="g-tel" name="telephone" type="tel" autocomplete="tel" required /></label>
-            <label>Date d&rsquo;arrivée<input id="g-date" name="date" type="date" required /></label>
-            <label>Nombre de personnes<input id="g-pers" name="personnes" type="number" min="1" max="16" value="2" required /></label>
-          </div>
-          <button class="btn btn-vert" type="submit">Être rappelé</button>
-        </form>
       </div>
     </section>
   </main>
