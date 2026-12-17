@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var surBarre = 0, actif = false, limites = {}, pageCourante = '', courant = null;
+  var dernierTab = 0, surBarre = 0, actif = false, limites = {}, pageCourante = '', courant = null;
   var couche = null, barreItem = null, barreSection = null, ancreItem = null, ancreSection = null;
   var STYLE = '[data-edit],[data-champ]{cursor:text}' +
     '[data-edit]:empty::before,[data-champ]:empty::before{content:"Écrire ici…";font-style:italic;opacity:.65}' +
@@ -133,14 +133,14 @@
     r.selectNodeContents(el); sel.removeAllRanges(); sel.addRange(r);
   }
 
-  function terminer(valider, clavier) {
+  function terminer(valider, clavier, versCle) {
     var el = courant;
     if (!el) return;
     courant = null;
     var avant = el.getAttribute('data-avant') || '', valeur = texteDe(el).trim();
     el.removeAttribute('contenteditable'); el.removeAttribute('data-avant');
     if (!valider || valeur === avant) { el.textContent = avant; return; }
-    var champ = el.getAttribute('data-champ'), focus = clavier ? cleDe(el) : '';
+    var champ = el.getAttribute('data-champ'), focus = clavier ? versCle || cleDe(el) : '';
     if (champ) {
       var item = el.closest('[data-item]'), liste = el.closest('[data-liste]');
       if (item && liste) envoyer({ type: 'liste', cle: liste.getAttribute('data-liste'), action: 'modifier',
@@ -252,9 +252,11 @@
     return Array.prototype.filter.call(racine.querySelectorAll(TABULABLE), function (e) { return !e.hidden && !e.closest('#kp-couche[hidden]'); });
   }
   function boutons(barre) { return visibles(barre); }
+  // Les éléments tabulables d'une ancre, elle-même comprise (une liste vide est focalisable).
+  function dans(ancre) { var v = visibles(ancre); return ancre.matches(TABULABLE) ? [ancre].concat(v) : v; }
   function apres(ancre) {
     var tout = visibles(document.body).filter(function (e) { return !couche.contains(e); });
-    var dedans = visibles(ancre);
+    var dedans = dans(ancre);
     var dernier = dedans[dedans.length - 1], i = tout.indexOf(dernier);
     return tout[i + 1] || null;
   }
@@ -269,7 +271,7 @@
         if (barre === barreItem && ancreSection && barreSection.parentNode && (!suite || !ancreSection.contains(suite))) suite = boutons(barreSection)[0];
         if (suite) { ev.preventDefault(); suite.focus(); }
       } else if (ev.shiftKey && t === b[0]) {
-        var d = visibles(ancre); if (d.length) { ev.preventDefault(); d[d.length - 1].focus(); }
+        var d = dans(ancre); if (d.length) { ev.preventDefault(); d[d.length - 1].focus(); }
       }
       return;
     }
@@ -278,7 +280,7 @@
     for (var k = 0; k < 2; k++) {
       var a = cibles[k][0], br = cibles[k][1];
       if (!a || !br || !br.parentNode || !a.contains(t)) continue;
-      var f = visibles(a);
+      var f = dans(a);
       if (t === f[f.length - 1]) { ev.preventDefault(); boutons(br)[0].focus(); return; }
     }
   }
@@ -305,12 +307,13 @@
   document.addEventListener('keydown', function (ev) {
     if (!actif) return;
     var t = ev.target;
+    if (ev.key === 'Tab') dernierTab = Date.now();
     if (courant && t === courant) {
       if (ev.key === 'Enter') { ev.preventDefault(); terminer(true, true); }
       else if (ev.key === 'Escape') { ev.preventDefault(); terminer(false); }
       return;
     }
-    if (ev.key === 'Tab') { toucheTab(ev); return; }
+    if (ev.key === 'Tab') { dernierTab = Date.now(); toucheTab(ev); return; }
     if (ev.key === 'Escape') { cacherBarres(); return; }
     if (ev.key !== 'Enter' && ev.key !== ' ') return;
     if (t.matches && t.matches('[data-edit],[data-champ]') && ev.key === 'Enter') { ev.preventDefault(); commencer(t); }
@@ -328,7 +331,11 @@
   });
   document.addEventListener('focusout', function (ev) {
     if (!actif) return;
-    if (ev.target === courant) terminer(true);
+    // Validé en sortant du champ avec Tab : le focus doit arriver là où Tab l'envoie (sinon, sur le champ édité).
+    if (ev.target === courant) {
+      var auClavier = Date.now() - dernierTab < 400;
+      terminer(true, auClavier, auClavier && ev.relatedTarget ? cleDe(ev.relatedTarget) : '');
+    }
     var vers = ev.relatedTarget;
     if (!vers && !document.hasFocus()) return; // c'est la fenêtre qui perd le focus, pas l'élément
     if (vers && vers.closest && vers.closest('.kp-barre,[data-item],[data-liste],[data-section]')) return;
