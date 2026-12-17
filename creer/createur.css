@@ -1,0 +1,79 @@
+/* Éditeur « Créez votre site » : charte KréaPro, sobre pour laisser la vedette à l'aperçu. */
+@font-face{font-family:"Space Grotesk";font-weight:400 700;font-display:swap;src:url("../assets/fonts/space-grotesk-latin.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400 700;font-display:swap;src:url("../assets/fonts/source-sans-3-latin.woff2") format("woff2")}
+:root{--violet:#3d0b37;--mauve:#63264a;--creme:#f3f9d2;--the:#c9e4a6;--vert:#c0d684;--encre:#1a1a1a;--titre:"Space Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;height:100dvh;background:var(--creme);color:var(--encre);font:400 17px/1.45 "Source Sans 3",system-ui,sans-serif;overflow:hidden}
+h1,h2{margin:0;font-family:var(--titre);font-weight:700;line-height:1.1;letter-spacing:-.02em;overflow-wrap:break-word}
+h1{font-size:clamp(28px,5vw,48px)}
+h2{font-size:18px;margin-bottom:12px;color:var(--violet)}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mauve);outline-offset:2px}
+[hidden]{display:none!important}
+
+.haut{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:8px max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));background:var(--violet);color:var(--creme)}
+.retour{color:inherit;font-size:15px;text-decoration:none;white-space:nowrap}
+.retour:hover{text-decoration:underline}
+#barre-prix{flex:1 1 auto;font:700 17px/1.2 var(--titre);text-align:right}
+#pourquoi{min-height:44px;padding:4px 14px;border:0;border-radius:99px;background:var(--vert);color:var(--violet);font-weight:600}
+#raison{flex:1 0 100%;padding:8px 0 4px;font-size:15px}
+#avis-stockage{padding:10px 16px;background:#fff3c4;color:var(--encre);font-weight:600;border-bottom:2px solid #c9a227}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 20px;border:0;border-radius:99px;background:var(--violet);color:var(--creme);font-weight:600;text-decoration:none}
+.btn.clair{background:transparent;color:var(--violet);box-shadow:inset 0 0 0 2px var(--violet)}
+.btn:disabled{opacity:.45;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.accueil{flex:1 1 auto;overflow:auto;width:100%;max-width:960px;margin:0 auto;padding:clamp(20px,5vh,48px) max(16px,env(safe-area-inset-left))}
+.accueil h1{margin-bottom:20px;color:var(--violet)}
+.metiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.metiers button{min-height:56px;padding:10px 14px;border:2px solid var(--violet);border-radius:16px;background:#fff;color:var(--violet);font:600 17px/1.2 var(--titre);text-align:left}
+.metiers button:hover{background:var(--the)}
+.metiers button[aria-pressed=true]{background:var(--violet);color:var(--creme)}
+.nom{margin-top:28px}
+.nom label{display:block;margin-bottom:8px;font-weight:600}
+.nom input{width:100%;max-width:420px;min-height:48px;padding:8px 14px;border:2px solid var(--violet);border-radius:12px;background:#fff}
+
+.editeur{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:360px 1fr}
+.panneau{overflow:auto;padding:18px 16px 0;border-right:2px solid var(--violet);background:#fbfdec}
+.panneau section{margin-bottom:22px}
+.panneau .metiers{grid-template-columns:1fr 1fr;gap:8px}
+.panneau .metiers button{min-height:44px;padding:6px 10px;border-width:1px;border-radius:12px;font-size:15px}
+.modeles{display:grid;gap:10px}
+.modeles button{display:grid;gap:2px;padding:8px;border:2px solid transparent;border-radius:14px;background:#fff;text-align:left;box-shadow:0 0 0 1px #3d0b3730}
+.modeles button[aria-pressed=true]{border-color:var(--violet)}
+.modeles img{width:100%;height:auto;aspect-ratio:8/5;border-radius:8px;background:var(--the);object-fit:cover}
+.modeles b{font-family:var(--titre);color:var(--violet)}
+.modeles span{font-size:15px}
+#message-modele{margin-top:8px;color:#8a1c1c;font-weight:600}
+.historique{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:10px 0 12px;background:#fbfdec}
+
+.scene{min-height:0;padding:12px;background:#e4e9cf}
+#apercu{display:block;width:100%;height:100%;border:0;border-radius:10px;background:#fff;box-shadow:0 6px 24px -10px #3d0b3780}
+
+.voile{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:#3d0b37cc}
+.boite{width:min(420px,100%);padding:22px;border-radius:18px;background:var(--creme);font-weight:600}
+
+.onglets{display:none}
+
+@media (max-width:760px){
+  body{font-size:16px}
+  .haut{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding-block:4px}
+  #barre-prix{grid-row:2;grid-column:1/-1;padding-bottom:6px;font-size:16px;text-align:left}
+  #raison{grid-row:3;grid-column:1/-1}
+  .onglets{display:flex;gap:6px;padding:6px 12px;background:var(--violet)}
+  .onglets[hidden]{display:none}
+  .onglets button{flex:1;min-height:44px;border:0;border-radius:99px;background:transparent;color:var(--creme);font-weight:600;box-shadow:inset 0 0 0 2px var(--creme)}
+  .onglets [aria-pressed=true]{background:var(--creme);color:var(--violet)}
+  .editeur{display:block}
+  [data-vue=apercu] .panneau,[data-vue=modifier] .scene{display:none}
+  .editeur>*{height:100%}
+  .panneau{border-right:0}
+  .scene{padding:0}
+  #apercu{border-radius:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

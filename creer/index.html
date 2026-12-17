@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Créez votre site | KréaPro</title>
+<meta name="description" content="Choisissez votre métier et un modèle, modifiez votre site en direct et voyez le prix au fur et à mesure.">
+<meta name="theme-color" content="#3D0B37">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="createur.css">
+</head>
+<body data-vue="apercu">
+<header class="haut">
+  <a class="retour" href="../">&larr; kreapro.re</a>
+  <p id="barre-prix" role="status">Votre site : Salazie · 790 €</p>
+  <button type="button" id="pourquoi" aria-expanded="false" aria-controls="raison">Pourquoi ?</button>
+  <p id="raison" hidden></p>
+</header>
+<p id="avis-stockage" role="status" hidden>Votre brouillon ne peut pas être gardé sur cet appareil : ne fermez pas la page.</p>
+<div id="onglets" class="onglets" hidden>
+  <button type="button" id="onglet-modifier" aria-pressed="false">Modifier</button>
+  <button type="button" id="onglet-apercu" aria-pressed="true">Aperçu</button>
+</div>
+
+<main>
+  <section id="accueil" class="accueil">
+    <h1>Quel est votre métier ?</h1>
+    <div id="metiers-accueil"><div id="metiers" class="metiers"></div></div>
+    <div id="etape-nom" class="nom" hidden>
+      <label for="nom-commerce">Le nom de votre commerce ? <small>(facultatif)</small></label>
+      <input id="nom-commerce" type="text" autocomplete="organization" maxlength="60">
+      <p class="actions">
+        <button type="button" id="commencer" class="btn">Voir mon site</button>
+        <button type="button" id="passer" class="btn clair">Passer</button>
+      </p>
+    </div>
+  </section>
+
+  <div id="editeur" class="editeur" hidden>
+    <aside id="panneau" class="panneau" aria-label="Modifier mon site">
+      <section>
+        <h2>1. Votre métier</h2>
+        <div id="metiers-panneau"></div>
+      </section>
+      <section>
+        <h2>2. Le modèle</h2>
+        <div id="modeles" class="modeles"></div>
+        <p id="message-modele" role="alert" hidden>Ce modèle ne se charge pas. Vérifiez le réseau et réessayez.</p>
+      </section>
+      <p class="historique">
+        <button type="button" id="annuler" class="btn clair" disabled>Annuler</button>
+        <button type="button" id="refaire" class="btn clair" disabled>Refaire</button>
+        <button type="button" id="recommencer" class="btn clair">Recommencer</button>
+      </p>
+    </aside>
+    <section id="scene" class="scene" aria-label="Aperçu de votre site">
+      <iframe id="apercu" name="apercu" title="Aperçu de votre site"></iframe>
+    </section>
+  </div>
+</main>
+
+<div id="confirmation" class="voile" role="alertdialog" aria-modal="true" aria-labelledby="confirmation-texte" hidden>
+  <div class="boite">
+    <p id="confirmation-texte"></p>
+    <p class="actions">
+      <button type="button" id="confirmer" class="btn">Continuer</button>
+      <button type="button" id="garder" class="btn clair">Non, garder</button>
+    </p>
+  </div>
+</div>
+
+<script src="donnees/offres.js"></script>
+<script src="donnees/metiers.js"></script>
+<script src="donnees/photos.js"></script>
+<script src="donnees/styles.js"></script>
+<script src="createur.js"></script>
+</body>
+</html>
