@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La résidence — Les Quatre Bénitiers, L’Hermitage</title>
+  <meta name="description" content="La résidence des Quatre Bénitiers : jardin, filaos, parking, wifi, linge fourni, arrivée autonome dès 15 h et règlement en bref. Site démo — toutes les informations sur cette page sont fictives." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://kreapro.re/demos/quatre-benitiers/residence.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kreapro.re/demos/quatre-benitiers/residence.html" />
+  <meta property="og:title" content="La résidence — Les Quatre Bénitiers" />
+  <meta property="og:description" content="Jardin, parking, wifi, arrivée autonome. Site démo, informations fictives." />
+  <meta property="og:image" content="https://kreapro.re/assets/img/og/quatre-benitiers.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+  <meta name="theme-color" content="#0E3B5C" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/demo-base.css" />
+  <style>
+    :root {
+      --c-fond: #F3EBDD; --c-encre: #1F2A33; --c-principal: #0E3B5C; --c-accent: #F2A38C;
+      --c-ecume: #FFFFFF; --c-sable-clair: #FAF5EB; --c-sable-fonce: #E8DCC6; --c-corail-clair: #FBE1D8; --c-doux: #44525E;
+      --f-titre: "Instrument Serif", Georgia, serif; --f-texte: "Manrope", system-ui, sans-serif;
+    }
+    .in { max-width: 1180px; margin: 0 auto; padding: 0 max(16px, 4vw); }
+    .band { padding-block: clamp(56px, 8vw, 104px); }
+    h1, h2, h3 { color: var(--c-principal); letter-spacing: -.005em; }
+    h1 { font-size: clamp(42px, 6vw, 72px); line-height: 1.02; }
+    h2 { font-size: clamp(36px, 4.6vw, 54px); }
+    h3 { font-size: 30px; }
+    h1 em, h2 em, h3 em { font-style: italic; }
+    .lead { font-size: 19px; max-width: 34em; }
+    .muted { color: var(--c-doux); }
+    .petit { font-size: 15px; }
+    .eyebrow { font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--c-principal); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 26px; border-radius: 999px; border: 0;
+      font-weight: 700; font-size: 17px; text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+    .btn-bleu { background: var(--c-principal); color: var(--c-fond); }
+    .btn-corail { background: var(--c-accent); color: var(--c-principal); }
+    .btn-clair { background: var(--c-fond); color: var(--c-principal); }
+    .btn-ligne { background: transparent; color: var(--c-principal); box-shadow: inset 0 0 0 2px var(--c-principal); }
+    .btn-ligne-clair { background: transparent; color: var(--c-fond); box-shadow: inset 0 0 0 2px rgb(243 235 221 / .8); }
+    .btn:hover { filter: brightness(1.06); }
+    form .btn { white-space: normal; text-align: center; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* En-tête */
+    .tete { position: sticky; top: var(--barre); z-index: 50; background: rgb(243 235 221 / .96); backdrop-filter: blur(8px); border-bottom: 1px solid rgb(14 59 92 / .14); }
+    .tete .in { height: 72px; display: flex; align-items: center; gap: 16px; }
+    .marque { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font: 27px/1 var(--f-titre); text-decoration: none; color: var(--c-principal); margin-right: auto; }
+    .marque svg { width: 30px; height: 30px; color: var(--c-principal); }
+    #menu { display: flex; align-items: center; gap: 2px; position: relative; z-index: 2; }
+    #menu a { padding: 10px 14px; text-decoration: none; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; min-height: 44px; }
+    #menu a:hover { background: var(--c-sable-fonce); }
+    #menu > a[aria-current="page"] { color: var(--c-principal); box-shadow: inset 0 -3px 0 var(--c-accent); border-radius: 0; font-weight: 700; }
+    .langue { display: inline-flex; margin-left: 8px; border: 2px solid var(--c-principal); border-radius: 999px; overflow: hidden; }
+    #menu .langue a { padding: 0 14px; min-height: 40px; border-radius: 0; font-weight: 700; font-size: 15px; letter-spacing: .04em; }
+    #menu .langue a[aria-current="true"] { background: var(--c-principal); color: var(--c-fond); }
+    .burger { display: none; width: 44px; border: 0; border-radius: 10px; background: var(--c-sable-fonce); cursor: pointer; }
+    .burger svg { width: 22px; height: 22px; }
+
+    /* Accueil */
+    .hero { position: relative; min-height: clamp(540px, 82vh, 760px); display: flex; align-items: center; color: var(--c-fond); background: var(--c-principal); }
+    .hero .ph { position: absolute; inset: 0; }
+    .hero .ph::after { left: auto; right: 14px; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(90deg, rgb(14 59 92 / .9) 0%, rgb(14 59 92 / .72) 38%, rgb(14 59 92 / 0) 72%); }
+    .txt, .corps, .bloc, .etape, .champs, form, .reserve-carte, .conditions, .recap, .chemin, .article, .studio, .apercu { grid-template-columns: minmax(0, 1fr); }
+    .hero .in { position: relative; z-index: 3; width: 100%; }
+    .hero-txt { max-width: 580px; display: grid; gap: 22px; padding-block: 72px 64px; }
+    .hero h1 { color: #fff; }
+    .hero h1 em { color: var(--c-accent); }
+    .hero .lieu { font-weight: 700; font-size: 16px; letter-spacing: .04em; color: var(--c-accent); }
+    .hero .lead { color: rgb(255 255 255 / .94); }
+
+    .chiffres { background: var(--c-principal); color: var(--c-fond); }
+    .chiffres ul { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-block: 36px; }
+    .chiffres b { display: block; font: 44px/1 var(--f-titre); font-weight: 400; color: var(--c-accent); margin-bottom: 8px; }
+    .chiffres span { font-size: 16px; }
+
+    .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+    .duo .ph { aspect-ratio: 4 / 3; border-radius: 22px; }
+    .duo.inverse > :first-child { order: 2; }
+    .txt { display: grid; gap: 18px; align-content: start; }
+    .points { list-style: none; padding: 0; display: grid; gap: 10px; }
+    .points li { display: flex; gap: 12px; }
+    .points li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 9px; border-radius: 50%; background: var(--c-accent); }
+    .fond-clair { background: var(--c-sable-clair); }
+    .fond-sable { background: var(--c-sable-fonce); }
+    .nuit { background: var(--c-principal); color: var(--c-fond); }
+    .nuit h2, .nuit h3 { color: #fff; }
+    .nuit h2 em { color: var(--c-accent); }
+    .nuit .eyebrow { color: var(--c-accent); }
+    .lien { font-weight: 700; color: var(--c-principal); text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; }
+
+    /* Cartes des studios */
+    .cartes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 40px; }
+    .studio { background: #fff; border-radius: 22px; overflow: hidden; border: 1px solid rgb(14 59 92 / .12); display: grid; align-content: start; grid-template-rows: auto 1fr; }
+    .studio .ph { aspect-ratio: 4 / 3; }
+    .studio .corps { padding: 22px; display: grid; gap: 10px; align-content: start; }
+    .studio h3 { font-size: 32px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 4px 14px 4px 10px; border-radius: 999px; background: var(--c-corail-clair); color: var(--c-principal); font-weight: 700; font-size: 15px; }
+    .badge svg { width: 18px; height: 18px; }
+    .prix { font: 38px/1.1 var(--f-titre); color: var(--c-principal); }
+    .prix small { font: 600 15px/1.4 var(--f-texte); color: var(--c-doux); }
+
+    .trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 36px; }
+    .quatre { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 36px; }
+    .bloc { background: #fff; border-radius: 22px; padding: 26px; display: grid; gap: 10px; align-content: start; border: 1px solid rgb(14 59 92 / .12); }
+    .bloc h3 { font-size: 28px; }
+    .bloc .ico { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: var(--c-corail-clair); color: var(--c-principal); }
+    .bloc .ico svg { width: 22px; height: 22px; }
+
+    /* Lagon : chemin dessiné */
+    .chemin { background: rgb(255 255 255 / .06); border: 1px solid rgb(243 235 221 / .25); border-radius: 22px; padding: 24px; display: grid; gap: 14px; }
+    .chemin svg { width: 100%; height: auto; display: block; }
+    .chemin ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-weight: 600; font-size: 16px; }
+    .chemin li:nth-child(2) { text-align: center; }
+    .chemin li:last-child { text-align: right; }
+
+    .contact { background: var(--c-accent); color: var(--c-principal); }
+    .contact .duo { align-items: center; }
+    .contact .lead { color: var(--c-principal); }
+    .numero { font: clamp(44px, 8vw, 68px)/1 var(--f-titre); color: var(--c-principal); text-decoration: none; }
+
+    /* Guide */
+    .articles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 36px; }
+    .article { background: #fff; border-radius: 22px; overflow: hidden; border: 1px solid rgb(14 59 92 / .12); display: grid; align-content: start; }
+    .picto { aspect-ratio: 16 / 6; display: grid; place-items: center; }
+    .picto-svg { width: 64px; height: 64px; }
+    .f-bleu { background: var(--c-principal); color: var(--c-fond); }
+    .f-corail { background: var(--c-accent); color: var(--c-principal); }
+    .f-sable { background: var(--c-sable-fonce); color: var(--c-principal); }
+    .f-blanc { background: var(--c-ecume); color: var(--c-principal); box-shadow: inset 0 -1px 0 rgb(14 59 92 / .12); }
+    .article .corps { padding: clamp(22px, 3vw, 30px); display: grid; gap: 14px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-weight: 600; font-size: 15px; color: var(--c-doux); }
+    .article h2 { font-size: 34px; }
+    .apercus { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 36px; }
+    .apercu { background: #fff; border-radius: 22px; overflow: hidden; border: 1px solid rgb(14 59 92 / .12); display: grid; grid-template-rows: auto 1fr; text-decoration: none; }
+    .apercu .picto { aspect-ratio: 16 / 5; }
+    .apercu .corps { padding: 22px; display: grid; gap: 8px; align-content: start; }
+    .apercu h3 { font-size: 28px; }
+    .apercu:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Résidence : galerie */
+    .galerie { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
+    .galerie figure { display: grid; gap: 10px; align-content: start; }
+    .galerie .ph { aspect-ratio: 4 / 3; border-radius: 18px; }
+    .galerie figcaption { font-size: 15px; color: var(--c-doux); }
+    .regles { list-style: none; padding: 0; display: grid; gap: 10px; }
+    .regles li { display: flex; gap: 12px; }
+    .regles li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 9px; border-radius: 50%; background: var(--c-accent); }
+
+    /* Studio */
+    .fiche { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+    .fiche > .ph { aspect-ratio: 4 / 3; border-radius: 22px; }
+    .fiche .txt { gap: 16px; }
+    .reserve-carte { background: #fff; border: 1px solid rgb(14 59 92 / .12); border-radius: 22px; padding: 22px; display: grid; gap: 12px; }
+    .liste { list-style: none; padding: 0; display: grid; gap: 10px; }
+    .liste li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; }
+    .liste svg { width: 22px; height: 22px; margin-top: 3px; color: var(--c-principal); }
+    .autres { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .autres a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; text-decoration: none; font-weight: 700; box-shadow: inset 0 0 0 2px var(--c-principal); color: var(--c-principal); }
+    .autres a:hover { background: var(--c-sable-fonce); }
+    .autres a[aria-current="page"] { background: var(--c-principal); color: var(--c-fond); }
+
+    /* Réserver */
+    .etape { display: grid; gap: 16px; }
+    .etape + .etape { margin-top: 40px; }
+    .etape h2 { font-size: clamp(30px, 3.4vw, 38px); }
+    .etape h2 span { display: inline-grid; place-items: center; width: 36px; height: 36px; margin-right: 12px; border-radius: 50%; background: var(--c-accent); color: var(--c-principal); font: 700 18px/1 var(--f-texte); vertical-align: 4px; }
+    .choix { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .choix label { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 4px 10px; align-items: center; padding: 14px; border-radius: 16px; border: 2px solid rgb(14 59 92 / .25); background: #fff; cursor: pointer; font-weight: 700; font-size: 17px; }
+    .choix label:has(input:checked) { border-color: var(--c-principal); background: var(--c-corail-clair); }
+    .choix label:has(input:focus-visible) { outline: 3px solid var(--c-principal); outline-offset: 3px; }
+    .choix input { width: 20px; height: 20px; min-height: 0; margin: 0; accent-color: var(--c-principal); }
+    .choix small { grid-column: 2; font-weight: 600; color: var(--c-doux); font-size: 15px; }
+    .cal-recap { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+    .sync { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; color: var(--c-principal); background: var(--c-corail-clair); border-radius: 999px; padding: 6px 16px 6px 12px; width: fit-content; }
+    .sync svg { width: 20px; height: 20px; flex: none; }
+    .consigne { font-weight: 700; min-height: 3.2em; }
+    .mois-liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .mois { background: #fff; border: 1px solid rgb(14 59 92 / .14); border-radius: 18px; padding: 14px 6px 10px; }
+    .mois h3 { text-align: center; font-size: 28px; text-transform: capitalize; margin-bottom: 8px; }
+    .grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .sem { text-align: center; font-weight: 700; font-size: 14px; padding-block: 6px; color: var(--c-doux); }
+    .vide { min-height: 44px; }
+    .jour { min-height: 44px; padding: 0; border: 2px solid #fff; border-radius: 12px; background: var(--c-sable-clair); font-weight: 700; font-size: 16px; cursor: pointer; }
+    .jour:hover:not([aria-disabled="true"]) { background: var(--c-corail-clair); }
+    .jour[aria-disabled="true"] { cursor: not-allowed; background: #F4EFE6; color: #6B7680; font-weight: 400; }
+    .jour.passe { background: transparent; opacity: .55; }
+    .jour.prise { background: var(--c-sable-fonce); color: #4A5560; text-decoration: line-through; }
+    .jour.depart-ok { background: var(--c-sable-fonce); color: var(--c-principal); text-decoration: none; font-weight: 700; box-shadow: inset 0 0 0 2px var(--c-accent); }
+    .jour.dans { background: var(--c-corail-clair); color: var(--c-principal); }
+    .jour[aria-pressed="true"] { background: var(--c-principal); color: var(--c-fond); text-decoration: none; }
+    .jour[data-aujourdhui] { box-shadow: inset 0 0 0 2px var(--c-principal); }
+    .legende { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; padding: 0; font-size: 15px; }
+    .legende li { display: inline-flex; align-items: center; gap: 8px; }
+    .legende i { width: 20px; height: 20px; border-radius: 6px; border: 2px solid #fff; background: var(--c-sable-clair); box-shadow: 0 0 0 1px rgb(14 59 92 / .3); }
+    .legende .l-pris { background: var(--c-sable-fonce); }
+    .legende .l-dans { background: var(--c-corail-clair); }
+    .legende .l-choisi { background: var(--c-principal); }
+    .legende .l-auj { box-shadow: inset 0 0 0 2px var(--c-principal); }
+    .recap { background: var(--c-principal); color: var(--c-fond); border-radius: 22px; padding: clamp(22px, 3vw, 30px); display: grid; gap: 14px; }
+    .recap h2 { color: #fff; font-size: 34px; }
+    .recap dl { display: grid; gap: 4px; }
+    .recap dt { font-size: 15px; color: var(--c-accent); font-weight: 700; }
+    .recap dd { font-weight: 600; margin-bottom: 8px; }
+    .recap .lignes { list-style: none; padding: 14px 0 0; display: grid; gap: 8px; border-top: 1px solid rgb(243 235 221 / .3); font-weight: 600; }
+    .recap .total { font: 40px/1.1 var(--f-titre); color: #fff; padding-top: 6px; }
+    .recap .acompte { font-size: 15px; color: rgb(243 235 221 / .9); }
+    .reserver-grille { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+    form { background: #fff; border: 1px solid rgb(14 59 92 / .14); border-radius: 22px; padding: clamp(20px, 3vw, 30px); display: grid; gap: 14px; }
+    .champs { display: grid; gap: 14px; }
+    .deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    label.champ { display: grid; gap: 6px; font-weight: 700; font-size: 15px; }
+    input[type=text], input[type=tel], input[type=email], select, textarea { width: 100%; padding: 10px 14px; border-radius: 12px; border: 1.5px solid rgb(14 59 92 / .45); background: #fff; font-size: 16px; }
+    textarea { min-height: 110px; resize: vertical; }
+    .conditions { background: var(--c-sable-clair); border-radius: 22px; padding: clamp(22px, 3vw, 30px); display: grid; gap: 14px; border: 1px solid rgb(14 59 92 / .12); }
+    .conditions h3 { font-size: 30px; }
+
+    footer { background: #0A2B43; color: rgb(243 235 221 / .88); font-size: 15px; }
+    footer .in { padding-block: 32px; display: grid; gap: 16px; }
+    footer .rang { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; }
+    footer nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
+    footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
+    footer .nom { font: 28px/1 var(--f-titre); color: #fff; }
+
+    @media (max-width: 1199px) { .cal-recap { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 1000px) {
+      .burger { display: inline-grid; place-items: center; }
+      #menu { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; align-items: stretch; padding: 8px max(16px, 4vw) 16px; background: var(--c-fond); border-bottom: 1px solid rgb(14 59 92 / .14); }
+      #menu[data-ouvert] { display: flex; }
+      #menu > a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--c-accent); }
+      .langue { margin: 10px 0 0; align-self: flex-start; }
+      .cartes, .quatre { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .choix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .duo, .trois, .fiche, .reserver-grille, .apercus { grid-template-columns: minmax(0, 1fr); }
+      .duo.inverse > :first-child { order: 0; }
+      .chiffres ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .articles, .galerie { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .hero { display: block; min-height: 0; }
+      .hero::before { display: none; }
+      .hero .ph { position: relative; aspect-ratio: 605 / 756; max-height: 440px; }
+      .hero .ph::after { left: 14px; right: auto; }
+      .hero-txt { padding-block: 32px 48px; }
+      .marque { font-size: 23px; }
+      .tete .in { gap: 8px; }
+      .tete .btn { padding: 10px 16px; font-size: 16px; }
+      .chiffres b { font-size: 34px; }
+      .cartes, .quatre, .deux { grid-template-columns: minmax(0, 1fr); }
+      .mois-liste { grid-template-columns: minmax(0, 1fr); }
+      .choix label { padding: 12px 10px; }
+      .chemin ol { font-size: 14px; }
+    }
+    @media (max-width: 420px) { .marque svg { display: none; } .tete .btn svg { display: none; } .marque { font-size: 21px; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" data-demo-bar>
+    <div>
+      <a href="../../portfolio.html">&larr; Retour au portfolio</a>
+      <a href="../../projets/quatre-benitiers.html">Voir l&rsquo;étude de cas&nbsp;&rarr;</a>
+    </div>
+  </div>
+
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="i-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l1.9-5.5A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 9.5c.5 2 2 3.6 4 4.5l1.3-1.2 2 .9"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-15.4-6.3L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15.4 6.3L21 16"/><path d="M21 21v-5h-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-pers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></symbol>
+    <symbol id="i-vague" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2.5-2.5 4.5-2.5 7 0s4.5 2.5 7 0 3.5-2 6 0"/><path d="M2 14c2.5-2.5 4.5-2.5 7 0s4.5 2.5 7 0 3.5-2 6 0"/><path d="M2 20c2.5-2.5 4.5-2.5 7 0s4.5 2.5 7 0 3.5-2 6 0"/></symbol>
+    <symbol id="i-marque" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4c-5 5-8 9-8 13a8 8 0 0 0 16 0c0-4-3-8-8-13z"/><path d="M3 27c2-2 4-2 6 0s4 2 6 0 4-2 6 0 4 2 6 0"/></symbol>
+    <symbol id="i-cle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16 7l3 3"/></symbol>
+  </svg>
+
+  <header class="tete">
+    <div class="in">
+      <a class="marque" href="../quatre-benitiers.html"><svg aria-hidden="true"><use href="#i-marque" /></svg>Les Quatre Bénitiers</a>
+      <nav id="menu" aria-label="Navigation principale">
+        <a href="../quatre-benitiers.html">Accueil</a>
+        <a href="residence.html" aria-current="page">Résidence</a>
+        <a href="../quatre-benitiers.html#studios">Studios</a>
+        <a href="guide.html">Le guide</a>
+        <div class="langue" role="group" aria-label="Langue">
+          <a href="../quatre-benitiers.html" lang="fr" hreflang="fr" aria-current="true">FR</a>
+          <a href="en.html" lang="en" hreflang="en">EN</a>
+        </div>
+      </nav>
+      <a class="btn btn-corail" href="reserver.html" data-cta><svg aria-hidden="true"><use href="#i-cal" /></svg>Réserver</a>
+      <button class="burger" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><svg aria-hidden="true"><use href="#i-menu" /></svg></button>
+    </div>
+  </header>
+
+  <main id="haut">
+
+    <section class="band" style="padding-bottom: clamp(24px, 4vw, 40px)">
+      <div class="in">
+        <div class="txt">
+          <p class="eyebrow">La résidence</p>
+          <h1>Un jardin de sable, <em>des filaos</em> et quatre portes.</h1>
+          <p class="lead">La résidence est petite, et c’est voulu&nbsp;: quatre studios seulement, un jardin calme et une plage à deux minutes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" style="padding-top: 0">
+      <div class="in duo">
+        <div class="ph" data-fichier="quatre-benitiers-residence.webp"><img src="../../assets/img/demos/quatre-benitiers-residence.webp" alt="La résidence&nbsp;: un petit bâtiment blanc à deux niveaux avec des volets en bois, un latanier, un vacoa et une douche extérieure contre un mur de pierres volcaniques" width="840" height="630" /></div>
+        <div class="txt">
+          <h2>Le jardin et les filaos</h2>
+          <p>Le jardin est un jardin de plage&nbsp;: du sable clair, des plantes grasses, un latanier rouge et un vacoa sur ses racines en échasses. Les filaos du fond donnent de l’ombre toute la journée.</p>
+          <p>Contre un mur de pierres volcaniques, une douche extérieure permet de se rincer avant de rentrer. C’est là que sèchent les maillots et les serviettes de plage.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band fond-clair">
+      <div class="in">
+        <div class="txt">
+          <h2>Tout ce qu’il faut, <em>sans rien de superflu</em></h2>
+        </div>
+        <div class="quatre">
+          <div class="bloc"><span class="ico"><svg aria-hidden="true"><use href="#i-check" /></svg></span><h3>Le parking</h3><p>Quatre places devant la résidence, une par studio. Gratuites, sans réservation.</p></div>
+          <div class="bloc"><span class="ico"><svg aria-hidden="true"><use href="#i-check" /></svg></span><h3>Le wifi</h3><p>Une fibre rapide, dans les quatre studios et sur les terrasses.</p></div>
+          <div class="bloc"><span class="ico"><svg aria-hidden="true"><use href="#i-check" /></svg></span><h3>Le linge fourni</h3><p>Draps, serviettes de toilette et torchons sont prêts à votre arrivée. Les serviettes de plage se prêtent.</p></div>
+          <div class="bloc"><span class="ico"><svg aria-hidden="true"><use href="#i-check" /></svg></span><h3>La clim</h3><p>Une climatisation silencieuse et un ventilateur dans chaque studio.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band nuit" id="arrivee">
+      <div class="in duo">
+        <div class="txt">
+          <p class="eyebrow">Arrivée et départ</p>
+          <h2>Une arrivée <em>autonome</em></h2>
+          <p class="lead">Vous arrivez quand vous voulez à partir de 15&nbsp;h&nbsp;: pas besoin d’attendre quelqu’un.</p>
+          <p>La veille de votre arrivée, Nathalie vous envoie le code de la boîte à clés, fixée près de la porte de la résidence, et le numéro de votre studio. Vous prenez la clé et vous vous installez.</p>
+        </div>
+        <ul class="liste" style="color: var(--c-fond)">
+          <li style="color: var(--c-fond)"><svg aria-hidden="true" style="color: var(--c-accent)"><use href="#i-cle" /></svg><span><strong>Arrivée à partir de 15&nbsp;h</strong><br />Avec la boîte à clés, à votre rythme.</span></li>
+          <li style="color: var(--c-fond)"><svg aria-hidden="true" style="color: var(--c-accent)"><use href="#i-check" /></svg><span><strong>Départ à 10&nbsp;h</strong><br />Vous déposez la clé dans la boîte en partant.</span></li>
+          <li style="color: var(--c-fond)"><svg aria-hidden="true" style="color: var(--c-accent)"><use href="#i-tel" /></svg><span><strong>Nathalie reste joignable</strong><br />Un appel ou un message WhatsApp, tous les jours de 8&nbsp;h à 20&nbsp;h.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="in duo">
+        <div class="txt">
+          <h2>Le règlement, <em>en bref</em></h2>
+          <p class="lead">Peu de règles, pour que la résidence reste agréable pour tout le monde.</p>
+        </div>
+        <ul class="regles">
+          <li>Le calme de 22&nbsp;h à 7&nbsp;h, sur les terrasses comme dans le jardin</li>
+          <li>Pas de fête ni de visiteurs non déclarés</li>
+          <li>Non-fumeur dans les studios ; un cendrier est prévu sur la terrasse</li>
+          <li>Les animaux ne sont pas acceptés</li>
+          <li>Le nombre de personnes ne dépasse pas la capacité du studio</li>
+          <li>Respect de la réserve marine&nbsp;: on ne touche pas au corail, on ne rapporte ni coquillage ni corail</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band fond-clair" id="galerie">
+      <div class="in">
+        <div class="txt">
+          <h2>La résidence en photos</h2>
+        </div>
+        <div class="galerie">
+          <figure><div class="ph" data-fichier="quatre-benitiers-residence.webp"><img src="../../assets/img/demos/quatre-benitiers-residence.webp" alt="La résidence&nbsp;: un petit bâtiment blanc à deux niveaux avec des volets en bois, un latanier, un vacoa et une douche extérieure contre un mur de pierres volcaniques" width="840" height="630" loading="lazy" /></div><figcaption>La résidence, vue du jardin.</figcaption></figure>
+          <figure><div class="ph" data-fichier="quatre-benitiers-terrasse.webp"><img src="../../assets/img/demos/quatre-benitiers-terrasse.webp" alt="Une terrasse de studio&nbsp;: une table en bois avec deux verres de jus de fruit et un bol de letchis, face aux filaos et au lagon au coucher du soleil" width="933" height="700" loading="lazy" /></div><figcaption>Une terrasse, face aux filaos.</figcaption></figure>
+          <figure><div class="ph" data-fichier="quatre-benitiers-accueil.webp"><img src="../../assets/img/demos/quatre-benitiers-accueil.webp" alt="Le lagon de l’Hermitage au petit matin&nbsp;: une eau calme et claire, une plage de sable pâle bordée de filaos, la barrière de corail au loin" width="1344" height="756" loading="lazy" /></div><figcaption>Le lagon, à deux minutes à pied.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band contact" id="contact">
+      <div class="in duo">
+        <div class="txt">
+          <h2>Une question avant de réserver&nbsp;?</h2>
+          <p class="lead">Nathalie répond tous les jours, de 8&nbsp;h à 20&nbsp;h. Vous pouvez aussi regarder les dates libres et envoyer une demande.</p>
+          <a class="numero" href="tel:+262262000003" data-demo-call>0262 00 00 03</a>
+          <p>L’Hermitage, Saint-Gilles-les-Bains</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-bleu" href="tel:+262262000003" data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg>Appeler Nathalie</a>
+          <a class="btn btn-ligne" href="#" data-demo-whatsapp><svg aria-hidden="true"><use href="#i-wa" /></svg>WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="in">
+      <div class="rang">
+        <span class="nom">Les Quatre Bénitiers</span>
+        <span>L’Hermitage, Saint-Gilles-les-Bains · 0262 00 00 03</span>
+      </div>
+      <nav aria-label="Les studios">
+        <a href="studio-corail.html">Studio Corail</a>
+        <a href="studio-galet.html">Studio Galet</a>
+        <a href="studio-recif.html">Studio Récif</a>
+        <a href="studio-filao.html">Studio Filao</a>
+        <a href="reserver.html">Réserver</a>
+      </nav>
+      <div class="rang"><span>© 2026 Les Quatre Bénitiers — Site démo, informations fictives</span></div>
+    </div>
+  </footer>
+  <script src="../../assets/js/demo-base.js" defer></script>
+</body>
+</html>

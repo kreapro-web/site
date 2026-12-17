@@ -87,12 +87,27 @@ window.KREAPRO_SEARCH_INDEX = [
   {
     title: "Exemple de site — Gîte Ti Sentier",
     url: "projets/gite-ti-sentier.html",
-    description: "Un exemple de site d'une page pour un gîte de randonnée à Grand Bassin, La Réunion : la demi-pension, l'accès à pied et un bouton pour appeler.",
+    description: "Un exemple de site de 3 pages pour un gîte de randonnée à Grand Bassin, La Réunion : le séjour en demi-pension, l'accès à pied et un bouton pour appeler.",
   },
   {
     title: "Exemple de site — Kaz Bardeaux",
     url: "projets/kaz-bardeaux.html",
     description: "Un exemple de site de 4 pages pour des chambres d'hôtes dans une case créole de L'Entre-Deux, La Réunion : les chambres, la table d'hôtes et le calendrier des dates libres.",
+  },
+  {
+    title: "Exemple de site — Les Quatre Bénitiers",
+    url: "projets/quatre-benitiers.html",
+    description: "Un exemple de site complet pour 4 studios en location à L'Hermitage, La Réunion : un calendrier, la réservation en ligne et une version en anglais.",
+  },
+  {
+    title: "Exemple de site — Le Bouchon Volant",
+    url: "projets/bouchon-volant.html",
+    description: "Un exemple de site de 3 pages pour un food truck de Saint-Paul, La Réunion : le menu et ses prix, où trouver le camion et un bouton pour appeler.",
+  },
+  {
+    title: "Exemple de site — Le Four des Hauts",
+    url: "projets/four-des-hauts.html",
+    description: "Un exemple de site de 3 pages pour une pizzeria au feu de bois du Tampon, La Réunion : la carte, les horaires et un bouton pour appeler et commander.",
   },
   {
     title: "Guides pratiques",
