@@ -59,6 +59,27 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 .voile{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:#3d0b37cc}
 .boite{width:min(420px,100%);padding:22px;border-radius:18px;background:var(--creme);font-weight:600}
 
+fieldset{margin:0 0 12px;padding:8px 10px;border:1px solid #3d0b3744;border-radius:12px}
+legend{padding:0 6px;font-weight:700;color:var(--violet)}
+.case{display:flex;align-items:center;gap:10px;min-height:44px;padding:2px 0}
+.case input{flex:none;width:22px;height:22px;accent-color:var(--violet)}
+.case input:disabled+span{opacity:.6}
+.champ{display:block;margin:12px 0 6px;font-weight:600}.champ small{display:block;font-weight:400;font-size:14px}
+#zones{width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--violet);border-radius:12px;background:#fff}
+#message-pages{margin-top:8px;padding:8px 12px;border-radius:10px;background:#fff3c4;font-weight:600}
+.sections{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.sections li{display:flex;align-items:center;gap:6px;padding:4px 4px 4px 10px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #3d0b3730}
+.sections li span{flex:1 1 auto;font-weight:600}.sections .cachee span{opacity:.7;font-style:italic}
+.sections button{flex:none;min-width:44px;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:var(--the);color:var(--violet);font-weight:600}
+.sections button:disabled{opacity:.4;cursor:default}
+.boite.large{width:min(760px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;gap:10px;font-weight:400}
+.boite.large h2{margin:0}
+.photos-choix{flex:1 1 auto;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;align-content:start;grid-auto-rows:max-content}
+.photos-choix button{display:block;padding:0;border:3px solid transparent;border-radius:10px;background:#fff;overflow:hidden}
+.photos-choix button[aria-pressed=true]{border-color:var(--violet)}
+.photos-choix img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+#message-photo{min-height:1.4em;color:#8a1c1c;font-weight:600}
+.boite .actions{margin-top:0}.note{font-size:15px}
 .onglets{display:none}
 
 @media (max-width:760px){

@@ -122,7 +122,7 @@
     var menu = site.pages.map(function (p) {
       return '<li><a data-page-lien="' + esc(p.id) + '" href="#"' + (p.id === page.id ? ' aria-current="page"' : '') + '>' + esc(p.titre) + '</a></li>';
     }).join('');
-    var sections = page.sections.map(function (sec, i) {
+    var sections = page.sections.filter(function (sec) { return !window.Createur.sectionVide(site, sec.type); }).map(function (sec, i) {
       var html = rendus[sec.type] ? rendus[sec.type](site, page.titre) : '';
       var titre = '<h2>' + esc(page.titre) + '</h2>';
       // Le titre de la page est déjà un h1 : pas de répétition sur la première section.

@@ -47,6 +47,14 @@
         <div id="modeles" class="modeles"></div>
         <p id="message-modele" role="alert" hidden>Ce modèle ne se charge pas. Vérifiez le réseau et réessayez.</p>
       </section>
+      <section>
+        <h2>3. Les pages</h2>
+        <div id="pages" class="pages"></div>
+      </section>
+      <section>
+        <h2 id="sections-titre">4. Les sections</h2>
+        <ul id="sections" class="sections" aria-labelledby="sections-titre"></ul>
+      </section>
       <p class="historique">
         <button type="button" id="annuler" class="btn clair" disabled>Annuler</button>
         <button type="button" id="refaire" class="btn clair" disabled>Refaire</button>
@@ -66,6 +74,20 @@
       <button type="button" id="confirmer" class="btn">Continuer</button>
       <button type="button" id="garder" class="btn clair">Non, garder</button>
     </p>
+  </div>
+</div>
+
+<div id="photos" class="voile" role="dialog" aria-modal="true" aria-labelledby="photos-titre" hidden>
+  <div class="boite large">
+    <h2 id="photos-titre">Choisir une photo</h2>
+    <p class="actions">
+      <button type="button" id="importer-bouton" class="btn">Importer ma photo</button>
+      <input type="file" id="importer" accept="image/*" hidden>
+      <button type="button" id="photos-fermer" class="btn clair">Fermer</button>
+    </p>
+    <p id="message-photo" role="alert"></p>
+    <div id="photos-choix" class="photos-choix"></div>
+    <p class="note">Votre photo reste sur votre appareil : elle n'est pas envoyée tant que vous n'avez pas cliqué sur « Envoyer ».</p>
   </div>
 </div>
 

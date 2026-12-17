@@ -7,6 +7,10 @@
   var MAX_HISTO = 50;
   var TXT_METIER = 'Changer de métier remplace vos textes et vos photos. Continuer ?';
   var TXT_RECOMMENCER = 'Recommencer efface votre brouillon. Continuer ?';
+  var TXT_12 = 'Plus de 12 pages ? On en parle au téléphone.';
+  var TXT_PAS_PHOTO = 'Ce fichier n\'est pas une photo.';
+  var TXT_FORMAT = 'Ce format n\'est pas pris en charge : enregistrez la photo en JPEG ou PNG.';
+  var PHOTO_MAX = 1600, MAX_ELEMENTS = 30;
 
   C.LIMITES = { nom: 60, accroche: 90, intro: 600, paragraphe: 600, element: 50, description: 160, prix: 20, telephone: 20 };
   // Les modèles proposés : chaque modèle ajoute son id ici et son nom ci-dessous.
@@ -31,10 +35,11 @@
   var TITRES = { accueil: 'Accueil', galerie: 'Galerie', devis: 'Devis', reserver: 'Réserver', apropos: 'À propos',
     faq: 'Questions fréquentes', actus: 'Actus', contact: 'Contact' };
 
+  var fusion = null, retourPhoto = null, emplacementPhoto = null, numeroImport = 0;
   var etat = null, passe = [], futur = [], pageCourante = 'accueil', edition = true, vue = 'apercu';
   var modeles = {}, chargements = {}, choixMetier = null, retour = null, derniere = null;
   C.importees = {}; // photos importées ('import:<n>' → données), gardées en mémoire seulement
-  C.surMessage = { page: function (m) { aller(m.page); } };
+  C.surMessage = { page: function (m) { if (typeof m.page === 'string') aller(m.page); } };
 
   function $(id) { return document.getElementById(id); }
   function copie(x) { return JSON.parse(JSON.stringify(x)); }
@@ -69,7 +74,7 @@
     e.modele = C.MODELES.indexOf(brut.modele) > -1 ? brut.modele : 'colonne';
     e.besoins = chaines(brut.besoins).filter(function (b) { return propre(C.BESOINS, b); });
     e.pagesLibres = chaines(brut.pagesLibres).filter(function (p) { return C.PAGES_LIBRES.indexOf(p) > -1; });
-    e.zones = chaines(brut.zones, 40).slice(0, C.MAX_ZONES);
+    e.zones = C.nettoyerZones(brut.zones);
     var t = objet(brut.textes);
     Object.keys(t).forEach(function (k) { if (typeof t[k] === 'string') e.textes[k] = t[k].slice(0, 2000); });
     var l = objet(brut.listes);
@@ -82,7 +87,10 @@
       });
     });
     var ph = objet(brut.photos);
-    Object.keys(ph).forEach(function (k) { if (typeof ph[k] === 'string') e.photos[k] = ph[k]; });
+    // Une photo : un id de la bibliothèque, ou une photo importée (gardée en mémoire seulement, donc possiblement perdue).
+    Object.keys(ph).forEach(function (k) {
+      if (typeof ph[k] === 'string' && (propre(C.PHOTOS, ph[k]) || /^import:\d+$/.test(ph[k]))) e.photos[k] = ph[k];
+    });
     var se = objet(brut.sections);
     Object.keys(se).forEach(function (k) {
       if (!Array.isArray(se[k])) return;
@@ -94,6 +102,19 @@
       : pa && typeof pa === 'object' && hex.test(pa.principale) && hex.test(pa.accent) ? { principale: pa.principale, accent: pa.accent } : 'p1';
     e.police = brut.police === 'modele' || C.POLICES.some(function (f) { return f.id === brut.police; }) ? brut.police : 'modele';
     return e;
+  };
+
+  // Les communes saisies : sans vides ni doublons (casse ignorée), 6 au plus.
+  C.nettoyerZones = function (x) {
+    var vus = {};
+    return chaines(Array.isArray(x) ? x.map(function (z) { return typeof z === 'string' ? z.replace(/\s+/g, ' ').trim() : ''; }) : [], 40)
+      .filter(function (z) { var k = z.toLowerCase(); if (vus[k]) return false; vus[k] = 1; return true; }).slice(0, C.MAX_ZONES);
+  };
+
+  // Liste vide : en mode modification on montre « Ajoutez … » ; sinon la section entière (titre compris) disparaît.
+  var LISTES = { prestations: 'prestations', faq: 'faq', actus: 'actus', horaires: 'horaires' };
+  C.sectionVide = function (site, type) {
+    return !site.edition && propre(LISTES, type) && !site.liste(LISTES[type]).length;
   };
 
   function aDesModifs(e) {
@@ -170,12 +191,16 @@
     } catch (err) { return null; }
   }
 
-  C.modifier = function (fn) {
+  // `groupe` : des modifications de suite portant la même étiquette (saisie des communes) ne font qu'un pas d'historique.
+  C.modifier = function (fn, groupe) {
     var suivant = copie(etat);
     fn(suivant);
     if (JSON.stringify(suivant) === JSON.stringify(etat)) return;
-    passe.push(JSON.stringify(etat));
-    if (passe.length > MAX_HISTO) passe.shift();
+    if (!(groupe && fusion === groupe && passe.length)) {
+      passe.push(JSON.stringify(etat));
+      if (passe.length > MAX_HISTO) passe.shift();
+    }
+    fusion = groupe || null;
     futur = [];
     etat = suivant;
     sauver();
@@ -183,6 +208,7 @@
   };
   function deplacer(de, vers) {
     if (!de.length) return;
+    fusion = null;
     vers.push(JSON.stringify(etat));
     etat = JSON.parse(de.pop());
     sauver();
@@ -257,13 +283,14 @@
 
   function envoyerEdition() {
     var f = $('apercu').contentWindow;
-    if (f) f.postMessage({ type: 'edition', actif: edition }, '*');
+    if (f) f.postMessage({ type: 'edition', actif: edition, limites: C.LIMITES, page: pageCourante }, '*');
   }
   C.modeEdition = function (actif) { edition = !!actif; rendreApercu(); envoyerEdition(); };
 
   function aller(page) {
     var def = etat && modeles[etat.modele];
     pageCourante = page;
+    majPanneau();
     if (def && def.mode === 'continu') defiler(true);
     else rendreApercu();
   }
@@ -304,6 +331,244 @@
     });
   }
 
+  /* ---------- Modifier sur place : les messages de l'aperçu ---------- */
+
+  var CHAMPS = { prestations: ['nom', 'description', 'prix'], faq: ['question', 'reponse'], actus: ['titre', 'date', 'texte'], horaires: ['jours', 'heures'] };
+  var NOUVEAU = {
+    prestations: { nom: 'Nouvelle prestation', description: 'Décrivez-la en une phrase.', prix: 'Sur devis' },
+    faq: { question: 'Nouvelle question', reponse: 'Votre réponse.' },
+    actus: { titre: 'Nouvelle actu', date: 'Aujourd\'hui', texte: 'Racontez-la en quelques mots.' },
+    horaires: { jours: 'Jours', heures: '9h - 17h' }
+  };
+  var PAR_CHAMP = { nom: 'element', question: 'element', titre: 'element', jours: 'element', heures: 'element', description: 'description',
+    reponse: 'paragraphe', texte: 'paragraphe', prix: 'prix', date: 'prix' };
+
+  function limiteDe(cle, champ) {
+    var L = C.LIMITES;
+    if (champ) return L[PAR_CHAMP[champ] || 'element'];
+    return cle === 'nom' ? L.nom : cle === 'telephone' ? L.telephone : /\.accroche$/.test(cle) ? L.accroche : cle === 'accueil.intro' ? L.intro : L.paragraphe;
+  }
+  function saisie(v, max) { return String(v).replace(/\s*[\r\n]+\s*/g, ' ').trim().slice(0, max); }
+
+  C.surMessage.texte = function (m) {
+    if (typeof m.cle !== 'string' || typeof m.valeur !== 'string' || !/^[a-z]+(\.[a-z]+)?$/.test(m.cle)) return;
+    var v = saisie(m.valeur, limiteDe(m.cle));
+    C.modifier(function (e) {
+      e.textes[m.cle] = v;
+      if (m.cle === 'nom') e.nom = v;
+    });
+  };
+
+  C.surMessage.liste = function (m) {
+    if (!propre(CHAMPS, m.cle) || !etat) return;
+    var l = copie(etat.listes[m.cle] || C.METIERS[etat.metier].exemple[m.cle] || []);
+    var i = Math.floor(Number(m.index)), n = l.length;
+    var dedans = i >= 0 && i < n;
+    if (m.action === 'ajouter') {
+      if (n >= MAX_ELEMENTS) return;
+      l.splice(dedans ? i + 1 : n, 0, copie(NOUVEAU[m.cle]));
+    } else if (!dedans) {
+      return;
+    } else if (m.action === 'supprimer') {
+      l.splice(i, 1);
+    } else if (m.action === 'monter' || m.action === 'descendre') {
+      var j = m.action === 'monter' ? i - 1 : i + 1;
+      if (j < 0 || j >= n) return;
+      var t = l[i]; l[i] = l[j]; l[j] = t;
+    } else if (m.action === 'modifier') {
+      if (CHAMPS[m.cle].indexOf(m.champ) < 0 || typeof m.valeur !== 'string') return;
+      l[i] = objet(l[i]);
+      l[i][m.champ] = saisie(m.valeur, limiteDe(m.cle, m.champ));
+    } else return;
+    C.modifier(function (e) { e.listes[m.cle] = l; });
+  };
+
+  C.surMessage.photo = function (m) {
+    if (typeof m.emplacement === 'string' && /^[a-z]+\.[a-z0-9]+$/.test(m.emplacement)) ouvrirPhotos(m.emplacement);
+  };
+
+  var NOMS_SECTIONS = { hero: 'Titre et photo', presentation: 'Présentation', prestations: 'Prestations', galerie: 'Galerie', avis: 'Avis',
+    horaires: 'Horaires', plan: 'Plan', contact: 'Contact', faq: 'Questions', actus: 'Actus', devis: 'Formulaire de devis',
+    reservation: 'Réservation', zone: 'Page de la commune', apropos: 'À propos' };
+
+  C.surMessage.section = function (m) {
+    var page = typeof m.page === 'string' ? m.page : pageCourante;
+    if (!etat || C.pagesDuSite(etat).indexOf(page) < 0) return;
+    var l = sectionsDe(etat, page), i = -1;
+    l.forEach(function (s, k) { if (s.id === m.id) i = k; });
+    if (i < 0) return;
+    if (m.action === 'cacher' || m.action === 'montrer') l[i].visible = m.action === 'montrer';
+    else if (m.action === 'monter' || m.action === 'descendre') {
+      var pas = m.action === 'monter' ? -1 : 1, j = i + pas;
+      // Une section visible passe par-dessus les sections cachées : on voit toujours le changement.
+      while (j >= 0 && j < l.length && l[i].visible && !l[j].visible) j += pas;
+      if (j < 0 || j >= l.length) return;
+      var t = l[i]; l[i] = l[j]; l[j] = t;
+    } else return;
+    C.modifier(function (e) { e.sections[page] = l; });
+  };
+
+  /* ---------- Photos : choix dans la bibliothèque ou import ---------- */
+
+  function lireFichier(fichier) {
+    return new Promise(function (ok, ko) {
+      var r = new FileReader();
+      r.onload = function () { ok(r.result); };
+      r.onerror = function () { ko(new Error(TXT_FORMAT)); };
+      r.readAsDataURL(fichier);
+    });
+  }
+
+  // Réduit la photo à 1 600 px au plus (grand côté), en JPEG 0,82 ; elle reste en mémoire, jamais dans localStorage.
+  C.importerPhoto = function (fichier) {
+    var nom = String(fichier && fichier.name || ''), type = String(fichier && fichier.type || '').toLowerCase();
+    if (/^image\/(heic|heif)/.test(type) || /\.(heic|heif)$/i.test(nom)) return Promise.reject(new Error(TXT_FORMAT));
+    if (type.indexOf('image/') !== 0 && !/\.(jpe?g|png|webp|gif)$/i.test(nom)) return Promise.reject(new Error(TXT_PAS_PHOTO));
+    return lireFichier(fichier).then(function (url) {
+      return new Promise(function (ok, ko) {
+        var img = new Image();
+        img.onerror = function () { ko(new Error(TXT_FORMAT)); };
+        img.onload = function () {
+          try {
+            var k = Math.min(1, PHOTO_MAX / Math.max(img.naturalWidth, img.naturalHeight));
+            var cv = document.createElement('canvas');
+            cv.width = Math.max(1, Math.round(img.naturalWidth * k)); cv.height = Math.max(1, Math.round(img.naturalHeight * k));
+            var g = cv.getContext('2d');
+            g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
+            g.drawImage(img, 0, 0, cv.width, cv.height);
+            var sortie = cv.toDataURL('image/jpeg', 0.82);
+            if (sortie.indexOf('data:image/jpeg') !== 0) throw new Error('canvas');
+            var max = numeroImport;
+            Object.keys(C.importees).concat(Object.keys(etat ? etat.photos : {}).map(function (c) { return etat.photos[c]; })).forEach(function (c) {
+              var n = /^import:(\d+)$/.exec(c); if (n) max = Math.max(max, Number(n[1]));
+            });
+            numeroImport = max + 1;
+            C.importees['import:' + numeroImport] = sortie;
+            ok('import:' + numeroImport);
+          } catch (err) { ko(new Error(TXT_FORMAT)); }
+        };
+        img.src = url;
+      });
+    });
+  };
+
+  function ouvrirPhotos(emplacement) {
+    if (!etat) return;
+    emplacementPhoto = emplacement;
+    retourPhoto = document.activeElement;
+    var actuelle = etat.photos[emplacement];
+    $('photos-choix').innerHTML = C.photosDuMetier(etat.metier).map(function (id) {
+      var p = C.PHOTOS[id];
+      return '<button type="button" data-photo-id="' + id + '" aria-pressed="' + (id === actuelle) + '"><img src="../' + esc(p.fichier) +
+        '" alt="' + esc(p.alt) + '" loading="lazy" width="160" height="110"></button>';
+    }).join('');
+    $('message-photo').textContent = '';
+    $('photos').hidden = false;
+    $('photos-choix').scrollTop = 0;
+    $('photos-fermer').focus();
+  }
+  function fermerPhotos() {
+    $('photos').hidden = true;
+    emplacementPhoto = null;
+    if (retourPhoto && retourPhoto.focus && document.contains(retourPhoto)) retourPhoto.focus();
+  }
+  function choisirPhoto(valeur) {
+    var emplacement = emplacementPhoto;
+    if (!emplacement) return;
+    C.modifier(function (e) { e.photos[emplacement] = valeur; });
+    fermerPhotos();
+  }
+
+  /* ---------- Pages et sections dans le panneau ---------- */
+
+  // Combien de communes tiennent encore dans les 12 pages.
+  function zonesPermises(e) {
+    var sans = copie(e);
+    sans.zones = [];
+    return Math.max(0, Math.min(C.MAX_ZONES, C.MAX_PAGES - C.pagesDuSite(sans).length));
+  }
+
+  function majPanneau() {
+    if (!etat) return;
+    var plein = !C.peutAjouterPage(etat);
+    Array.prototype.forEach.call(document.querySelectorAll('#pages [data-besoin]'), function (c) {
+      var b = c.dataset.besoin, coche = etat.besoins.indexOf(b) > -1;
+      c.checked = coche;
+      c.disabled = !coche && plein && !!C.PAGE_DU_BESOIN[b];
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#pages [data-page-libre]'), function (c) {
+      var coche = etat.pagesLibres.indexOf(c.dataset.pageLibre) > -1;
+      c.checked = coche;
+      c.disabled = !coche && plein;
+    });
+    $('message-pages').hidden = !plein;
+    if (document.activeElement !== $('zones')) $('zones').value = etat.zones.join(', ');
+    var page = C.pagesDuSite(etat).indexOf(pageCourante) > -1 ? pageCourante : 'accueil';
+    var l = sectionsDe(etat, page), titre = page.indexOf('zone:') === 0 ? page.slice(5) : TITRES[page] || C.METIERS[etat.metier].libelleServices;
+    $('sections-titre').textContent = 'Les sections : ' + titre;
+    $('sections').innerHTML = l.map(function (s, i) {
+      var nom = esc(s.id === 'prestations' ? C.METIERS[etat.metier].libelleServices : NOMS_SECTIONS[s.id] || s.id);
+      return '<li data-section-id="' + s.id + '"' + (s.visible ? '' : ' class="cachee"') + '><span>' + nom + (s.visible ? '' : ' (cachée)') + '</span>' +
+        '<button type="button" data-action="monter" aria-label="Monter : ' + nom + '"' + (i ? '' : ' disabled') + '>Haut</button>' +
+        '<button type="button" data-action="descendre" aria-label="Descendre : ' + nom + '"' + (i < l.length - 1 ? '' : ' disabled') + '>Bas</button>' +
+        '<button type="button" data-action="' + (s.visible ? 'cacher' : 'montrer') + '" aria-label="' + (s.visible ? 'Cacher' : 'Afficher') + ' : ' + nom + '">' +
+        (s.visible ? 'Cacher' : 'Afficher') + '</button></li>';
+    }).join('');
+  }
+
+  function basculer(liste, valeur, coche) {
+    var i = liste.indexOf(valeur);
+    if (coche && i < 0) liste.push(valeur);
+    if (!coche && i > -1) liste.splice(i, 1);
+  }
+
+  function brancherPanneau() {
+    $('pages').addEventListener('change', function (ev) {
+      var c = ev.target;
+      if (c.dataset.besoin) {
+        C.modifier(function (e) {
+          basculer(e.besoins, c.dataset.besoin, c.checked);
+          if (c.dataset.besoin === 'zones') e.zones = e.zones.slice(0, zonesPermises(e));
+        });
+      } else if (c.dataset.pageLibre) {
+        if (c.checked && !C.peutAjouterPage(etat)) { majPanneau(); return; }
+        C.modifier(function (e) { basculer(e.pagesLibres, c.dataset.pageLibre, c.checked); });
+      }
+    });
+    $('zones').addEventListener('input', function () {
+      var v = this.value.split(/[,;\n]/);
+      C.modifier(function (e) { e.zones = C.nettoyerZones(v).slice(0, zonesPermises(e)); }, 'zones');
+    });
+    $('zones').addEventListener('change', function () { this.value = etat.zones.join(', '); });
+    $('sections').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-action]'), li = ev.target.closest('[data-section-id]');
+      if (!b || !li) return;
+      var page = C.pagesDuSite(etat).indexOf(pageCourante) > -1 ? pageCourante : 'accueil';
+      C.surMessage.section({ page: page, id: li.dataset.sectionId, action: b.dataset.action });
+    });
+    $('photos-choix').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-photo-id]');
+      if (b) choisirPhoto(b.dataset.photoId);
+    });
+    $('importer-bouton').addEventListener('click', function () { $('importer').click(); });
+    $('importer').addEventListener('change', function () {
+      var f = this.files && this.files[0];
+      this.value = '';
+      if (!f) return;
+      $('message-photo').textContent = 'Un instant…';
+      C.importerPhoto(f).then(choisirPhoto, function (err) { $('message-photo').textContent = err.message; });
+    });
+    $('photos-fermer').addEventListener('click', fermerPhotos);
+    $('photos').addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') { ev.preventDefault(); fermerPhotos(); return; }
+      if (ev.key !== 'Tab') return;
+      var f = Array.prototype.filter.call($('photos').querySelectorAll('button'), function (b) { return !b.disabled; });
+      var premier = f[0], dernier = f[f.length - 1];
+      if (ev.shiftKey && document.activeElement === premier) { ev.preventDefault(); dernier.focus(); }
+      else if (!ev.shiftKey && document.activeElement === dernier) { ev.preventDefault(); premier.focus(); }
+    });
+  }
+
   /* ---------- Interface ---------- */
 
   function maj() {
@@ -319,6 +584,7 @@
       b.setAttribute('aria-pressed', String(!!etat && b.dataset.modele === etat.modele));
     });
     rendreApercu();
+    majPanneau();
   }
 
   function montrerVue(v) {
@@ -370,6 +636,17 @@
     $('metiers').innerHTML = Object.keys(C.METIERS).map(function (id) {
       return '<button type="button" data-metier="' + id + '" aria-pressed="false">' + esc(C.METIERS[id].nom) + '</button>';
     }).join('');
+    var besoins = Object.keys(C.BESOINS).map(function (b) {
+      return '<label class="case"><input type="checkbox" data-besoin="' + b + '"><span>' + esc(C.BESOINS[b].nom) + '</span></label>';
+    }).join('');
+    var libres = C.PAGES_LIBRES.map(function (p) {
+      return '<label class="case"><input type="checkbox" data-page-libre="' + p + '"><span>Une page « ' + esc(TITRES[p]) + ' »</span></label>';
+    }).join('');
+    $('pages').innerHTML = '<fieldset><legend>Ce que votre site doit faire</legend>' + besoins + '</fieldset>' +
+      '<fieldset><legend>Des pages en plus</legend>' + libres + '</fieldset>' +
+      '<label for="zones" class="champ">Vos communes <small>(séparées par une virgule, 6 au plus ; cochez « Qu\'on me trouve dans plusieurs communes » pour en faire des pages)</small></label>' +
+      '<input id="zones" type="text" autocomplete="off">' +
+      '<p id="message-pages" role="status" hidden>' + TXT_12 + '</p>';
     $('modeles').innerHTML = C.MODELES.map(function (id) {
       return '<button type="button" data-modele="' + id + '" aria-pressed="false"><img src="vignettes/' + id + '.webp" alt="" width="320" height="200" loading="lazy">' +
         '<b>' + esc(INFOS[id].nom) + '</b><span>' + esc(INFOS[id].resume) + '</span></button>';
@@ -415,6 +692,7 @@
   function demarrer() {
     remplir();
     brancher();
+    brancherPanneau();
     etat = lire();
     $('nom-commerce').maxLength = C.LIMITES.nom;
     afficher(!!etat);
