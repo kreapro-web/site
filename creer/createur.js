@@ -288,7 +288,7 @@
       for (var i = 0; i < blocs.length; i++) {
         if (blocs[i].getAttribute('data-page') === pageCourante) {
           var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          blocs[i].scrollIntoView({ behavior: doux && !calme ? 'smooth' : 'auto', block: 'start' });
+          blocs[i].scrollIntoView({ behavior: doux && !calme ? 'smooth' : 'auto', block: 'start', inline: 'start' });
         }
       }
     } catch (err) { /* pas d'accès */ }
