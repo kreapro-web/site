@@ -10,6 +10,8 @@
   var TXT_12 = 'Plus de 12 pages ? On en parle au téléphone.';
   var TXT_PAS_PHOTO = 'Ce fichier n\'est pas une photo.';
   var TXT_FORMAT = 'Ce format n\'est pas pris en charge : enregistrez la photo en JPEG ou PNG.';
+  var TXT_LOURDE = 'Cette photo est trop lourde (plus de 20 Mo) : choisissez-en une plus légère.';
+  var PHOTO_OCTETS = 20 * 1024 * 1024;
   var PHOTO_MAX = 1600, MAX_ELEMENTS = 30;
 
   C.LIMITES = { nom: 60, accroche: 90, intro: 600, paragraphe: 600, element: 50, description: 160, prix: 20, telephone: 20 };
@@ -35,7 +37,7 @@
   var TITRES = { accueil: 'Accueil', galerie: 'Galerie', devis: 'Devis', reserver: 'Réserver', apropos: 'À propos',
     faq: 'Questions fréquentes', actus: 'Actus', contact: 'Contact' };
 
-  var fusion = null, retourPhoto = null, emplacementPhoto = null, numeroImport = 0;
+  var minuteurFocus = 0, cleRetour = '', focusApercu = '', fusion = null, retourPhoto = null, emplacementPhoto = null, numeroImport = 0;
   var etat = null, passe = [], futur = [], pageCourante = 'accueil', edition = true, vue = 'apercu';
   var modeles = {}, chargements = {}, choixMetier = null, retour = null, derniere = null;
   C.importees = {}; // photos importées ('import:<n>' → données), gardées en mémoire seulement
@@ -260,7 +262,9 @@
     try { if (derniere === cle) scroll = cadre.contentWindow.scrollY; } catch (err) { /* pas d'accès */ }
     var ancre = continu && derniere !== cle;
     derniere = cle;
+    cadre.dataset.charge = '';
     cadre.onload = function () {
+      cadre.dataset.charge = '1';
       if (ancre) defiler(false);
       else try { cadre.contentWindow.scrollTo(0, scroll); } catch (err) { /* pas d'accès */ }
       envoyerEdition();
@@ -283,7 +287,9 @@
 
   function envoyerEdition() {
     var f = $('apercu').contentWindow;
-    if (f) f.postMessage({ type: 'edition', actif: edition, limites: C.LIMITES, page: pageCourante }, '*');
+    if (focusApercu) $('apercu').focus(); // le redessin a repris le focus : on le rend à l'aperçu, puis à l'élément
+    if (f) f.postMessage({ type: 'edition', actif: edition, limites: C.LIMITES, page: pageCourante, focus: focusApercu }, '*');
+    focusApercu = '';
   }
   C.modeEdition = function (actif) { edition = !!actif; rendreApercu(); envoyerEdition(); };
 
@@ -298,6 +304,12 @@
   window.addEventListener('message', function (ev) {
     var m = ev.data;
     if (ev.source !== $('apercu').contentWindow || !m || typeof m !== 'object') return;
+    // Action au clavier dans l'aperçu : on garde la clé de l'élément focalisé pour la lui rendre après le redessin.
+    if (typeof m.focus === 'string' && /^[a-z]:[\w.:-]{0,80}$/.test(m.focus)) {
+      focusApercu = m.focus;
+      clearTimeout(minuteurFocus);
+      minuteurFocus = setTimeout(function () { focusApercu = ''; }, 2000);
+    }
     if (C.surMessage[m.type]) C.surMessage[m.type](m);
   });
 
@@ -422,8 +434,11 @@
   // Réduit la photo à 1 600 px au plus (grand côté), en JPEG 0,82 ; elle reste en mémoire, jamais dans localStorage.
   C.importerPhoto = function (fichier) {
     var nom = String(fichier && fichier.name || ''), type = String(fichier && fichier.type || '').toLowerCase();
-    if (/^image\/(heic|heif)/.test(type) || /\.(heic|heif)$/i.test(nom)) return Promise.reject(new Error(TXT_FORMAT));
-    if (type.indexOf('image/') !== 0 && !/\.(jpe?g|png|webp|gif)$/i.test(nom)) return Promise.reject(new Error(TXT_PAS_PHOTO));
+    var ext = /\.(jpe?g|png|webp|gif)$/i.test(nom), autre = /\.(svg|heic|heif|bmp|tiff?|avif|ico)$/i.test(nom);
+    // Seuls JPEG, PNG, WebP et GIF (par le type, ou par l'extension quand le type est vide).
+    if (type ? type.indexOf('image/') !== 0 : !ext && !autre) return Promise.reject(new Error(TXT_PAS_PHOTO));
+    if (type ? !/^image\/(jpeg|png|webp|gif)$/.test(type) : autre) return Promise.reject(new Error(TXT_FORMAT));
+    if (fichier.size > PHOTO_OCTETS) return Promise.reject(new Error(TXT_LOURDE));
     return lireFichier(fichier).then(function (url) {
       return new Promise(function (ok, ko) {
         var img = new Image();
@@ -456,6 +471,7 @@
     if (!etat) return;
     emplacementPhoto = emplacement;
     retourPhoto = document.activeElement;
+    cleRetour = focusApercu; focusApercu = '';
     var actuelle = etat.photos[emplacement];
     $('photos-choix').innerHTML = C.photosDuMetier(etat.metier).map(function (id) {
       var p = C.PHOTOS[id];
@@ -475,6 +491,7 @@
   function choisirPhoto(valeur) {
     var emplacement = emplacementPhoto;
     if (!emplacement) return;
+    focusApercu = cleRetour;
     C.modifier(function (e) { e.photos[emplacement] = valeur; });
     fermerPhotos();
   }
