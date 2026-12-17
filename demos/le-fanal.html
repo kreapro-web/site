@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Fanal — Bar-friterie de quartier à Saint-Louis</title>
+  <meta name="description" content="Frites, barquettes de rougail, rhums arrangés, matchs sur écran et soirées musique dans une petite case verte de Saint-Louis. Site démo — toutes les informations sur cette page sont fictives." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://kreapro.re/demos/le-fanal.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kreapro.re/demos/le-fanal.html" />
+  <meta property="og:title" content="Le Fanal — Bar-friterie de quartier à Saint-Louis" />
+  <meta property="og:description" content="Frites, barquettes de rougail, rhums arrangés, matchs sur écran et soirées musique dans une petite case verte de Saint-Louis. Site démo, informations fictives." />
+  <meta property="og:image" content="https://kreapro.re/assets/img/og/le-fanal.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+  <meta name="theme-color" content="#10261E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/demo-base.css" />
+  <style>
+    :root {
+      --c-fond: #10261E; --c-encre: #F4EAD5; --c-principal: #1E4A3A; --c-accent: #E9A23B; --c-bois: #6B4226;
+      --c-doux: #D9CDB4;
+      --f-titre: "Anton", Impact, "Arial Narrow", sans-serif; --f-texte: "Figtree", system-ui, sans-serif;
+    }
+    h1, h2, h3 { text-transform: uppercase; letter-spacing: .01em; line-height: 1; }
+    .in { max-width: 1180px; margin: 0 auto; padding: 0 max(16px, 4vw); }
+    .band { padding-block: clamp(56px, 8vw, 100px); }
+    h2 { font-size: clamp(34px, 5vw, 56px); }
+    h3 { font-size: 26px; }
+    .lead { font-size: 19px; max-width: 34em; }
+    .doux { color: var(--c-doux); }
+    .petit { font-size: 15px; }
+    .kicker { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--c-accent); }
+    .kicker svg, .orn svg { width: 14px; height: 14px; flex: none; fill: currentColor; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 24px; border-radius: 0; border: 2px solid var(--c-accent);
+      font-weight: 700; font-size: 16px; letter-spacing: .05em; text-transform: uppercase; text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+    .btn-ambre { background: var(--c-accent); color: #10261E; }
+    .btn-ligne { background: transparent; color: var(--c-accent); }
+    .btn:hover { filter: brightness(1.12); }
+    .btn-ligne:hover { background: rgb(233 162 59 / .14); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Filets doubles et halos */
+    .double { position: relative; border: 1px solid var(--c-accent); }
+    .double::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgb(233 162 59 / .5); pointer-events: none; }
+    .halo { position: relative; isolation: isolate; }
+    .halo::before { content: ""; position: absolute; z-index: -1; inset: -20% 0; pointer-events: none;
+      background: radial-gradient(ellipse 45% 55% at var(--hx, 50%) var(--hy, 40%), rgb(233 162 59 / .26), rgb(233 162 59 / .08) 50%, transparent 72%); }
+    .double.halo::before { inset: 5px; border: 1px solid rgb(233 162 59 / .5); background: none; z-index: 1; }
+    .double.halo::after { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 45% 55% at var(--hx, 50%) var(--hy, 40%), rgb(233 162 59 / .26), rgb(233 162 59 / .08) 50%, transparent 72%); }
+    .orn { display: flex; align-items: center; gap: 14px; color: var(--c-accent); }
+    .orn::before, .orn::after { content: ""; flex: 1; height: 5px; border-block: 1px solid rgb(233 162 59 / .55); }
+    .orn svg { width: 16px; height: 16px; }
+
+    /* En-tête */
+    .tete { position: sticky; top: var(--barre); z-index: 50; background: rgb(16 38 30 / .97); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--c-accent); box-shadow: 0 4px 0 -3px var(--c-fond), 0 5px 0 -3px rgb(233 162 59 / .5); }
+    .tete .in { height: 72px; display: flex; align-items: center; gap: 20px; }
+    .marque { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font: 29px/1 var(--f-titre); letter-spacing: .04em; text-transform: uppercase; text-decoration: none; color: var(--c-encre); margin-right: auto; }
+    .marque svg { width: 28px; height: 32px; color: var(--c-accent); }
+    #menu { display: flex; gap: 2px; position: relative; z-index: 2; }
+    #menu a { padding: 10px 14px; text-decoration: none; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 15px; display: inline-flex; align-items: center; min-height: 44px; }
+    #menu a:hover { color: var(--c-accent); }
+    #menu a[aria-current="page"] { color: var(--c-accent); box-shadow: inset 0 -3px 0 var(--c-accent); }
+    .burger { display: none; width: 44px; border: 1px solid var(--c-accent); border-radius: 0; background: transparent; color: var(--c-accent); cursor: pointer; }
+    .burger svg { width: 22px; height: 22px; }
+    .tel-court { display: none; }
+
+    /* Accueil */
+    .hero { position: relative; min-height: clamp(560px, 82vh, 760px); display: flex; align-items: center; background: var(--c-fond); }
+    .hero .ph { position: absolute; inset: 0; }
+    .hero .ph::after { left: auto; right: 14px; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: 2;
+      background: radial-gradient(ellipse 50% 70% at 22% 50%, rgb(233 162 59 / .2), transparent 70%),
+        linear-gradient(90deg, rgb(16 38 30 / .93) 0%, rgb(16 38 30 / .72) 42%, rgb(16 38 30 / 0) 76%); }
+    .hero .in { position: relative; z-index: 3; width: 100%; }
+    .hero-txt { max-width: 620px; display: grid; gap: 22px; padding-block: 72px 64px; }
+    .hero h1 { font-size: clamp(50px, 8.2vw, 104px); letter-spacing: .005em; }
+    .hero h1 em { font-style: normal; color: var(--c-accent); }
+    .hero .lead { color: #F4EAD5; }
+
+    .bande { background: var(--c-principal); border-block: 1px solid var(--c-accent); }
+    .bande ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 24px; padding-block: 26px; }
+    .bande li { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 16px; }
+    .bande li svg { width: 14px; height: 14px; flex: none; fill: var(--c-accent); }
+    .bande b { font: 30px/1 var(--f-titre); font-weight: 400; color: var(--c-accent); margin-right: 6px; }
+
+    .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+    .duo.inverse > :first-child { order: 2; }
+    .txt { display: grid; gap: 18px; align-content: start; }
+    .cadre { box-shadow: 0 0 0 5px var(--c-fond), 0 0 0 6px var(--c-accent); }
+    .fond-bloc { background: var(--c-principal); }
+    .fond-bloc .cadre { box-shadow: 0 0 0 5px var(--c-principal), 0 0 0 6px var(--c-accent); }
+
+    .ce-soir { padding: clamp(24px, 4vw, 44px); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px 40px; align-items: center; background: var(--c-principal); }
+    .ce-soir h2 { margin-top: 10px; }
+    .ce-soir .quoi { font: clamp(34px, 5vw, 54px)/1 var(--f-titre); text-transform: uppercase; color: var(--c-accent); margin-top: 14px; }
+    .ce-soir .heure { font: 28px/1.1 var(--f-titre); letter-spacing: .04em; margin-top: 10px; }
+
+    .duo-cartes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 40px; }
+    .plat { display: grid; align-content: start; gap: 14px; }
+    .plat .ph { aspect-ratio: 4 / 3; margin-bottom: 8px; }
+    .plat h3 { color: var(--c-accent); }
+    .plat .prix { font: 30px/1 var(--f-titre); color: var(--c-accent); }
+    .lien { font-weight: 700; color: var(--c-accent); text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; letter-spacing: .04em; text-transform: uppercase; font-size: 15px; }
+    .duo .ph { aspect-ratio: 4 / 3; }
+    .points { list-style: none; padding: 0; display: grid; gap: 10px; }
+    .points li { display: flex; gap: 12px; }
+    .points li::before { content: ""; flex: none; width: 9px; height: 9px; margin-top: 10px; background: var(--c-accent); transform: rotate(45deg); }
+
+    .galerie { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; margin-top: 36px; }
+    .galerie figure { display: grid; gap: 14px; }
+    .galerie .ph { aspect-ratio: 4 / 3; }
+    .galerie figcaption { font-weight: 600; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--c-doux); }
+
+    .appel-final { text-align: center; }
+    .appel-final .txt { justify-items: center; }
+    .appel-final .actions { justify-content: center; }
+    .appel-final p { max-width: 32em; }
+    .numero { font: clamp(40px, 8vw, 68px)/1 var(--f-titre); letter-spacing: .02em; color: var(--c-accent); text-decoration: none; }
+
+    /* Carte */
+    .titre-page { padding-block: clamp(48px, 7vw, 84px) 24px; }
+    .titre-page h1 { font-size: clamp(54px, 9vw, 112px); }
+    .titre-page .lead { margin-top: 18px; }
+    .rubrique { margin-top: clamp(40px, 6vw, 64px); }
+    .rubrique h2 { display: flex; align-items: center; gap: 16px; }
+    .rubrique h2::after { content: ""; flex: 1; height: 5px; border-block: 1px solid rgb(233 162 59 / .55); }
+    .sous { margin-top: 8px; }
+    .lignes { list-style: none; padding: 0; margin-top: 22px; display: grid; }
+    .ligne { display: flex; align-items: baseline; gap: 12px; padding-block: 16px; border-bottom: 1px solid rgb(244 234 213 / .16); }
+    .ligne .nom { font: 28px/1.1 var(--f-titre); text-transform: uppercase; letter-spacing: .02em; }
+    .ligne .nom small { display: block; margin-top: 6px; font: 400 16px/1.45 var(--f-texte); text-transform: none; letter-spacing: 0; color: var(--c-doux); }
+    .ligne .pts { flex: 1; min-width: 24px; border-bottom: 2px dotted rgb(233 162 59 / .55); transform: translateY(-6px); }
+    .ligne .prix { font: 28px/1 var(--f-titre); color: var(--c-accent); white-space: nowrap; }
+    .ligne .prix small { font: 600 15px/1 var(--f-texte); color: var(--c-doux); letter-spacing: 0; margin-left: 6px; }
+    .carte-duo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+    .carte-duo .ph { aspect-ratio: 4 / 3; margin-top: 22px; }
+    .saveurs { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 18px; }
+    .saveurs li { border: 1px solid var(--c-accent); padding: 6px 14px; font-weight: 600; font-size: 16px; }
+    .legal { font-size: 15px; color: var(--c-encre); }
+    .mention { margin-top: 44px; padding: 16px 20px; font-weight: 600; font-size: 15px; }
+
+    /* Soirées */
+    .filtres { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 0 14px; }
+    .filtres button { padding: 10px 22px; border: 2px solid var(--c-accent); border-radius: 0; background: transparent; color: var(--c-accent); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 15px; cursor: pointer; }
+    .filtres button[aria-pressed="true"] { background: var(--c-accent); color: #10261E; }
+    .tableau { background: var(--c-principal); padding: clamp(18px, 3vw, 32px); }
+    .tableau-tete { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--c-bois); padding: 12px 18px; margin-bottom: 6px; }
+    .tableau-tete b { font: 26px/1 var(--f-titre); letter-spacing: .06em; text-transform: uppercase; font-weight: 400; }
+    .tableau-tete span { font-weight: 600; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
+    .agenda { list-style: none; padding: 0; display: grid; }
+    .agenda li { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 8px 22px; align-items: center; padding: 16px 18px; border-bottom: 1px solid rgb(233 162 59 / .35); }
+    .agenda li[hidden] { display: none; }
+    .agenda .date { display: grid; justify-items: start; }
+    .agenda .jm { font-weight: 700; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--c-doux); }
+    .agenda .jour { font: 56px/1 var(--f-titre); color: var(--c-accent); }
+    .agenda .evt { font: 28px/1.1 var(--f-titre); text-transform: uppercase; letter-spacing: .02em; }
+    .agenda .evt small { display: block; margin-top: 6px; font: 400 16px/1.45 var(--f-texte); text-transform: none; letter-spacing: 0; color: var(--c-doux); }
+    .agenda .heure { font: 30px/1 var(--f-titre); letter-spacing: .04em; text-align: right; }
+    .agenda .tag { display: inline-block; margin-bottom: 8px; padding: 3px 10px; background: var(--c-accent); color: #10261E; font: 700 13px/1.3 var(--f-texte); letter-spacing: .1em; text-transform: uppercase; }
+    .agenda li.ferme .jour, .agenda li.ferme .evt { color: var(--c-doux); }
+    .agenda li.aujourdhui { background: rgb(233 162 59 / .12); }
+    .trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 36px; }
+
+    /* Infos */
+    .horaires { list-style: none; padding: 0; display: grid; margin-top: 8px; }
+    .horaires li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding-block: 14px; border-bottom: 1px solid rgb(244 234 213 / .16); }
+    .horaires b { font: 24px/1.1 var(--f-titre); text-transform: uppercase; letter-spacing: .03em; font-weight: 400; }
+    .horaires span { font-weight: 600; font-size: 18px; color: var(--c-accent); }
+    .horaires .ferme span { color: var(--c-doux); }
+    .plan { margin: 0; padding: 16px; background: var(--c-principal); }
+    .plan svg { display: block; width: 100%; height: auto; }
+    .plan figcaption { padding: 12px 6px 4px; font-size: 15px; color: var(--c-doux); }
+    form { padding: clamp(20px, 3vw, 34px); display: grid; gap: 16px; margin-top: 28px; }
+    .champs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    label.champ, .champ { display: grid; gap: 6px; font-weight: 600; font-size: 15px; letter-spacing: .03em; }
+    .plein { grid-column: 1 / -1; }
+    input[type=text], input[type=tel], input[type=date], input[type=number], select, textarea { width: 100%; padding: 10px 14px; border-radius: 0; border: 1.5px solid rgb(244 234 213 / .55); background: var(--c-principal); color: var(--c-encre); font-size: 16px; color-scheme: dark; }
+    textarea { min-height: 110px; resize: vertical; }
+    .coche { display: flex; align-items: center; gap: 12px; font-weight: 600; min-height: 44px; cursor: pointer; }
+    .coche input { width: 22px; height: 22px; min-height: 0; margin: 0; accent-color: var(--c-accent); }
+    .demo-note { background: var(--c-fond); color: var(--c-encre); border-radius: 0; }
+
+    footer { background: #0A1912; border-top: 1px solid var(--c-accent); color: var(--c-doux); font-size: 15px; }
+    footer .in { padding-block: 28px; display: grid; gap: 10px; }
+    footer .ligne-pied { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+    footer .legal { color: var(--c-encre); }
+
+    @media (max-width: 900px) {
+      .burger { display: inline-grid; place-items: center; }
+      #menu { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; padding: 8px max(16px, 4vw) 16px; background: var(--c-fond); border-bottom: 1px solid var(--c-accent); }
+      #menu[data-ouvert] { display: flex; }
+      #menu a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--c-accent); }
+      .duo, .ce-soir, .duo-cartes, .carte-duo, .trois { grid-template-columns: minmax(0, 1fr); }
+      .duo.inverse > :first-child { order: 0; }
+      .bande ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      .tel-long { display: none; }
+      .tel-court { display: inline; }
+      .tete .btn { padding: 10px 14px; }
+      .hero { display: block; min-height: 0; }
+      .hero::before { display: none; }
+      .hero .ph { position: relative; aspect-ratio: 605 / 756; max-height: 440px; }
+      .hero .ph::after { left: 14px; right: auto; }
+      .hero-txt { padding-block: 32px 48px; }
+      .marque { font-size: 25px; }
+      .tete .in { gap: 10px; }
+      .champs { grid-template-columns: minmax(0, 1fr); }
+      .ligne { flex-wrap: wrap; row-gap: 6px; }
+      .ligne .nom { flex: 1 1 100%; }
+      .ligne .pts { display: none; }
+      .agenda li { grid-template-columns: 84px minmax(0, 1fr); padding-inline: 6px; gap: 8px 16px; }
+      .agenda .jour { font-size: 44px; }
+      .agenda .heure { grid-column: 2; text-align: left; font-size: 26px; }
+      .agenda .evt { font-size: 24px; }
+      .bande ul { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 420px) { .marque svg { display: none; } .tete .btn svg { display: none; } .galerie { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" data-demo-bar>
+    <div>
+      <a href="../portfolio.html">&larr; Retour au portfolio</a>
+      <a href="../projets/le-fanal.html">Voir l&rsquo;étude de cas&nbsp;&rarr;</a>
+    </div>
+  </div>
+
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="i-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M5 8l-1 11M19 8l1 11M12 8v11"/><path d="M6 4h12"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-fanal" viewBox="0 0 28 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6a4 4 0 0 1 8 0"/><path d="M8 8h12M7 26h14"/><path d="M9 8 7 26M19 8l2 18"/><path d="M14 12c3 3 3 6 0 9-3-3-3-6 0-9z" fill="currentColor"/></symbol>
+    <symbol id="i-etoile" viewBox="0 0 16 16"><path d="M8 0c.7 4.6 2.7 7.3 8 8-5.3.7-7.3 3.4-8 8-.7-4.6-2.7-7.3-8-8 5.3-.7 7.3-3.4 8-8z"/></symbol>
+    <symbol id="i-losange" viewBox="0 0 16 16"><path d="M8 1l7 7-7 7-7-7z"/></symbol>
+  </svg>
+
+  <header class="tete">
+    <div class="in">
+      <a class="marque" href="le-fanal.html"><svg aria-hidden="true"><use href="#i-fanal" /></svg>Le Fanal</a>
+      <nav id="menu" aria-label="Navigation principale">
+        <a href="le-fanal.html" aria-current="page">Accueil</a>
+        <a href="le-fanal/carte.html">Carte</a>
+        <a href="le-fanal/soirees.html">Soirées</a>
+        <a href="le-fanal/infos.html">Infos</a>
+      </nav>
+      <a class="btn btn-ambre" href="le-fanal/infos.html#reserver" data-cta><svg aria-hidden="true"><use href="#i-table" /></svg><span class="tel-long">Réserver une table</span><span class="tel-court">Réserver</span></a>
+      <button class="burger" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><svg aria-hidden="true"><use href="#i-menu" /></svg></button>
+    </div>
+  </header>
+
+  <main id="haut">
+    <section class="hero">
+      <div class="ph" data-fichier="le-fanal-accueil.webp">
+        <picture>
+          <source media="(max-width: 700px)" srcset="../assets/img/demos/le-fanal-accueil-mobile.webp" />
+          <img src="../assets/img/demos/le-fanal-accueil.webp" alt="La façade du Fanal à la nuit tombée : une petite case peinte en vert bouteille, au coin d’une rue de Saint-Louis, avec ses lanternes allumées et sa terrasse de tables et de chaises sur le trottoir" width="1344" height="756" fetchpriority="high" />
+        </picture>
+      </div>
+      <div class="in">
+        <div class="hero-txt">
+          <span class="kicker"><svg aria-hidden="true"><use href="#i-etoile" /></svg>Saint-Louis · sud de La Réunion</span>
+          <h1>Frites, rougail et <em>rhums arrangés</em> au coin de la rue</h1>
+          <p class="lead">Patrice vous accueille dans sa petite case verte, la terrasse sur le trottoir. On y mange des frites et des barquettes, on y boit un ti punch, et le week-end il y a de la musique.</p>
+          <div class="actions">
+            <a class="btn btn-ambre" href="le-fanal/infos.html#reserver" data-cta><svg aria-hidden="true"><use href="#i-table" /></svg>Réserver une table</a>
+            <a class="btn btn-ligne" href="tel:+262262000006" data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg>Appeler le Fanal</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bande" aria-label="Le Fanal en bref">
+      <ul class="in">
+        <li><svg aria-hidden="true"><use href="#i-etoile" /></svg><span><b>dès 3&nbsp;€</b>le cornet de frites</span></li>
+        <li><svg aria-hidden="true"><use href="#i-etoile" /></svg><span><b>8&nbsp;€</b>la barquette</span></li>
+        <li><svg aria-hidden="true"><use href="#i-etoile" /></svg><span><b>4&nbsp;€</b>le rhum arrangé</span></li>
+        <li><svg aria-hidden="true"><use href="#i-etoile" /></svg><span><b>1&nbsp;h</b>le vendredi et le samedi</span></li>
+      </ul>
+    </section>
+
+    <section class="band">
+      <div class="in">
+        <div class="ce-soir double halo" data-ce-soir style="--hx: 85%; --hy: 20%">
+          <div>
+            <span class="kicker"><svg aria-hidden="true"><use href="#i-etoile" /></svg>À l&rsquo;agenda</span>
+            <h2 data-quand>Ce soir au Fanal</h2>
+            <p class="quoi" data-quoi>Maloya ou séga en acoustique</p>
+            <p class="heure" data-heure>Le vendredi · 19&nbsp;h&nbsp;30</p>
+          </div>
+          <div class="txt">
+            <p class="lead" data-detail>Deux musiciens du quartier, sans sono, les verres à la main.</p>
+            <div class="actions">
+              <a class="btn btn-ambre" href="le-fanal/infos.html#reserver">Réserver une table</a>
+              <a class="btn btn-ligne" href="le-fanal/soirees.html">Tout l&rsquo;agenda</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band fond-bloc" id="carte">
+      <div class="in">
+        <div class="txt">
+          <span class="kicker"><svg aria-hidden="true"><use href="#i-etoile" /></svg>La carte en bref</span>
+          <h2>Simple, chaud, et pas cher</h2>
+          <p class="lead">Des frites coupées sur place, des barquettes de rougail ou de cari, et les rhums arrangés de la maison. Le tout se mange sur la terrasse.</p>
+        </div>
+        <div class="duo-cartes">
+          <article class="plat">
+            <div class="ph cadre" data-fichier="le-fanal-frites.webp">
+              <img src="../assets/img/demos/le-fanal-frites.webp" alt="Un cornet de frites maison dans du papier kraft, posé sur une table en bois devant la façade éclairée du Fanal, avec deux petites sauces" width="1152" height="864" loading="lazy" />
+            </div>
+            <h3>Les frites maison</h3>
+            <p>Coupées chaque jour, croustillantes, avec la sauce de votre choix. En version cheddar-lardons pour les gros appétits.</p>
+            <p class="prix">3&nbsp;€ <span class="doux petit">le petit cornet</span></p>
+          </article>
+          <article class="plat">
+            <div class="ph cadre" data-fichier="le-fanal-rougail.webp">
+              <img src="../assets/img/demos/le-fanal-rougail.webp" alt="Une assiette de rougail saucisses avec du riz et des grains rouges, posée sur une table en bois devant le Fanal, un verre d’eau à côté" width="1152" height="864" loading="lazy" />
+            </div>
+            <h3>Les barquettes</h3>
+            <p>Rougail saucisses, cari poulet ou rougail boucané, servis avec du riz, des grains et du rougail tomate.</p>
+            <p class="prix">8&nbsp;€ <span class="doux petit">la barquette</span></p>
+          </article>
+        </div>
+        <p style="margin-top: 28px"><a class="lien" href="le-fanal/carte.html">Voir toute la carte&nbsp;&rarr;</a></p>
+      </div>
+    </section>
+
+    <section class="band" id="comptoir">
+      <div class="in duo">
+        <div class="ph cadre" data-fichier="le-fanal-comptoir.webp">
+          <img src="../assets/img/demos/le-fanal-comptoir.webp" alt="Le comptoir du Fanal : un zinc en bois et pierre, des étagères de verres et de bouteilles, une lanterne allumée et une petite ardoise, avec la rue visible par la fenêtre" width="1152" height="864" loading="lazy" />
+        </div>
+        <div class="txt">
+          <span class="kicker"><svg aria-hidden="true"><use href="#i-etoile" /></svg>Le comptoir</span>
+          <h2>Un comptoir, une lanterne, et Patrice derrière</h2>
+          <p class="lead">Le Fanal tient dans une petite case de coin de rue. Le comptoir est en bois, les murs sont verts, et une vieille lanterne éclaire les étagères.</p>
+          <ul class="points">
+            <li>Les rhums arrangés sont préparés sur place, au fil des fruits de saison</li>
+            <li>La terrasse donne sur le trottoir, à l&rsquo;ombre du manguier</li>
+            <li>Les soirs de match, l&rsquo;écran est installé sur la terrasse</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="band fond-bloc" id="galerie">
+      <div class="in">
+        <div class="txt">
+          <span class="kicker"><svg aria-hidden="true"><use href="#i-etoile" /></svg>La galerie</span>
+          <h2>Le Fanal en images</h2>
+          <p class="lead">Le comptoir, les rhums, la terrasse un soir de match et le cornet de frites : voilà à quoi vous attendre.</p>
+        </div>
+        <div class="galerie">
+          <figure>
+            <div class="ph cadre" data-fichier="le-fanal-comptoir.webp"><img src="../assets/img/demos/le-fanal-comptoir.webp" alt="Le comptoir en bois du Fanal, ses étagères de verres et la lanterne allumée" width="1152" height="864" loading="lazy" /></div>
+            <figcaption>Le comptoir</figcaption>
+          </figure>
+          <figure>
+            <div class="ph cadre" data-fichier="le-fanal-rhums.webp"><img src="../assets/img/demos/le-fanal-rhums.webp" alt="Quatre grands bocaux de rhum arrangé alignés sur le comptoir : vanille-cannelle, ananas, letchi et café" width="1152" height="864" loading="lazy" /></div>
+            <figcaption>Les rhums arrangés</figcaption>
+          </figure>
+          <figure>
+            <div class="ph cadre" data-fichier="le-fanal-soiree.webp"><img src="../assets/img/demos/le-fanal-soiree.webp" alt="La terrasse du Fanal de nuit, des guirlandes allumées au-dessus des tables et un match de foot sur l’écran fixé au mur" width="1152" height="864" loading="lazy" /></div>
+            <figcaption>Un soir de match</figcaption>
+          </figure>
+          <figure>
+            <div class="ph cadre" data-fichier="le-fanal-frites.webp"><img src="../assets/img/demos/le-fanal-frites.webp" alt="Un cornet de frites maison sur une table en bois, avec deux sauces, devant la case verte" width="1152" height="864" loading="lazy" /></div>
+            <figcaption>Les frites</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band appel-final halo" style="--hy: 55%">
+      <div class="in">
+        <div class="txt">
+          <span class="orn" style="width: min(100%, 320px)" aria-hidden="true"><svg><use href="#i-losange" /></svg><svg><use href="#i-etoile" /></svg><svg><use href="#i-losange" /></svg></span>
+          <h2>Une table pour ce soir&nbsp;?</h2>
+          <p class="lead">Appelez Patrice, ou réservez en ligne pour les soirs de match. La terrasse se remplit vite.</p>
+          <a class="numero" href="tel:+262262000006" data-demo-call>0262 00 00 06</a>
+          <div class="actions">
+            <a class="btn btn-ambre" href="le-fanal/infos.html#reserver"><svg aria-hidden="true"><use href="#i-table" /></svg>Réserver une table</a>
+            <a class="btn btn-ligne" href="tel:+262262000006" data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg>Appeler le Fanal</a>
+            <a class="btn btn-ligne" href="#" data-demo-whatsapp><svg aria-hidden="true"><use href="#i-wa" /></svg>Écrire sur WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="in">
+      <div class="ligne-pied">
+        <span>Le Fanal · Saint-Louis · 0262 00 00 06</span>
+        <span>© 2026 Le Fanal — Site démo, informations fictives</span>
+      </div>
+      <p class="legal">L&rsquo;abus d&rsquo;alcool est dangereux pour la santé. À consommer avec modération.</p>
+    </div>
+  </footer>
+  <script>
+    const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+    const JC = ['dim', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam'];
+    const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    const MC = ['jan', 'fév', 'mars', 'avr', 'mai', 'juin', 'juil', 'août', 'sept', 'oct', 'nov', 'déc'];
+    const NB = '\u00a0';
+    function evenements(n) {
+      const t = new Date();
+      const sortie = [];
+      for (let i = 0; i < n; i++) {
+        const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i);
+        const j = d.getDay();
+        const sem = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5 + 3) / 7);
+        let e = null;
+        if (j === 3) e = { type: 'match', titre: 'Soirée foot sur grand écran', detail: 'L\u2019écran est sur la terrasse. Frites, barquettes et rhums à la table.', heure: '20' + NB + 'h' + NB + '45' };
+        else if (j === 4 && sem % 2 === 0) e = { type: 'match', titre: 'Soirée rugby sur grand écran', detail: 'Le grand match sur l\u2019écran, avec la terrasse couverte.', heure: '21' + NB + 'h' };
+        else if (j === 5) e = { type: 'musique', titre: sem % 2 ? 'Maloya en acoustique' : 'Séga en acoustique', detail: 'Deux musiciens du quartier, sans sono, les verres à la main.', heure: '19' + NB + 'h' + NB + '30' };
+        else if (j === 6) e = { type: 'musique', titre: sem % 2 ? 'Soirée karaoké' : 'Soirée DJ', detail: (sem % 2 ? 'Le micro est à tout le monde.' : 'Musique du moment sur la terrasse.') + ' Ouvert jusqu\u2019à 1' + NB + 'h.', heure: '20' + NB + 'h' + NB + '30' };
+        else if (j === 0) e = { type: 'ferme', titre: 'Fermé le soir', detail: 'Ouvert de 10' + NB + 'h à 15' + NB + 'h.', heure: '' };
+        if (e) { e.date = d; e.i = i; e.j = j; sortie.push(e); }
+      }
+      return sortie;
+    }
+    (function () {
+      const bloc = document.querySelector('[data-ce-soir]');
+      if (!bloc) return;
+      const e = evenements(28).find(x => x.type !== 'ferme');
+      if (!e) return;
+      const jour = JOURS[e.j] + ' ' + e.date.getDate() + ' ' + MOIS[e.date.getMonth()];
+      bloc.querySelector('[data-quand]').textContent = e.i === 0 ? 'Ce soir au Fanal' : 'Au Fanal, ' + (e.i === 1 ? 'demain soir' : jour);
+      bloc.querySelector('[data-quoi]').textContent = e.titre;
+      bloc.querySelector('[data-detail]').textContent = e.detail;
+      bloc.querySelector('[data-heure]').textContent = (e.i === 0 ? 'Ce soir' : e.i === 1 ? 'Demain soir' : jour) + ' · ' + e.heure;
+    })();
+  </script>
+  <script src="../assets/js/demo-base.js" defer></script>
+</body>
+</html>
