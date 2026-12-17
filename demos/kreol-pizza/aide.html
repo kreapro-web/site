@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aide — Kréol Pizza, questions fréquentes</title>
+  <meta name="description" content="Allergènes et sans gluten, retard de livraison, paiement, piment, modifier une commande : les réponses de Kréol Pizza. Site démo, informations fictives." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://kreapro.re/demos/kreol-pizza/aide.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kreapro.re/demos/kreol-pizza/aide.html" />
+  <meta property="og:title" content="Aide — Kréol Pizza" />
+  <meta property="og:description" content="Allergènes et sans gluten, retard de livraison, paiement, piment, modifier une commande : les réponses de Kréol Pizza. Site démo, informations fictives." />
+  <meta property="og:image" content="https://kreapro.re/assets/img/og/kreol-pizza.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+  <meta name="theme-color" content="#E8336D" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Shrikhand&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/demo-base.css" />
+  <style>
+    :root {
+      --c-fond: #FFF8EE; --c-encre: #2B1B3D; --c-principal: #E8336D; --c-accent: #0096C7;
+      --c-curcuma: #F5B700; --c-rose: #E8336D; --c-lagon: #0096C7;
+      --pale-rose: #FFDCE7; --pale-jaune: #FFEDB0; --pale-bleu: #CFEDF8; --pale-aub: #E9E0F3;
+      --doux: #5A4670;
+      --f-titre: "Shrikhand", "Trebuchet MS", sans-serif; --f-texte: "DM Sans", system-ui, sans-serif;
+      --r: 24px;
+    }
+    .in { max-width: 1180px; margin: 0 auto; padding: 0 max(16px, 4vw); }
+    .band { padding-block: clamp(44px, 7vw, 84px); }
+    h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1.08; }
+    h2 { font-size: clamp(30px, 4.4vw, 46px); }
+    h3 { font-size: 26px; }
+    .lead { font-size: 19px; max-width: 34em; }
+    .doux { color: var(--doux); }
+    .petit { font-size: 15px; }
+    .txt { display: grid; gap: 18px; align-content: start; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .fond-pj { background: var(--pale-jaune); } .fond-pr { background: var(--pale-rose); }
+    .fond-pb { background: var(--pale-bleu); } .fond-pa { background: var(--pale-aub); }
+    .fond-cur { background: var(--c-curcuma); } .fond-rose { background: var(--c-rose); color: #fff; }
+    .isole { position: relative; isolation: isolate; }
+    main { overflow-x: clip; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 26px; min-height: 48px; border-radius: 999px; border: 0;
+      font: 700 17px/1.2 var(--f-texte); text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform .15s, filter .15s; }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+    .btn:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.06); }
+    .btn-jaune { background: var(--c-curcuma); color: var(--c-encre); }
+    .btn-aub { background: var(--c-encre); color: var(--c-fond); }
+    .btn-rose { background: var(--c-rose); color: #fff; font-size: 19px; }
+    .btn-fond { background: var(--c-fond); color: var(--c-encre); }
+    .btn-ligne { background: transparent; color: var(--c-encre); box-shadow: inset 0 0 0 2.5px var(--c-encre); }
+    .lien { font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--c-rose); display: inline-flex; align-items: center; min-height: 44px; }
+
+    /* Trait dessiné à la main sous un mot */
+    .trait { background: no-repeat left bottom / 100% .3em; padding-bottom: .2em; }
+    .trait-j { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C28 3 52 12 84 6S146 11 197 4' fill='none' stroke='%23F5B700' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+    .trait-r { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 8C30 12 60 3 96 8S158 3 197 9' fill='none' stroke='%23E8336D' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+    .trait-b { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 7C34 2 70 12 104 7S166 4 197 8' fill='none' stroke='%230096C7' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+
+    /* Blobs et vagues */
+    .blob { position: absolute; z-index: -1; pointer-events: none; fill: currentColor; }
+    .blob svg { display: block; width: 100%; height: 100%; }
+    .vague { line-height: 0; background: var(--de); }
+    .vague svg { display: block; width: 100%; height: clamp(26px, 5vw, 62px); }
+    .vague path { fill: var(--vers); }
+
+    /* En-tête */
+    .tete { position: sticky; top: var(--barre); z-index: 50; background: rgb(255 248 238 / .97); backdrop-filter: blur(8px); }
+    .tete::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 12'%3E%3Cpath d='M0 0H48V4C40 11 32 11 24 4C16-3 8-3 0 4Z' fill='%23F5B700'/%3E%3C/svg%3E") repeat-x left top / 48px 12px; }
+    .tete .in { height: 76px; display: flex; align-items: center; gap: 14px; }
+    .marque { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font: 27px/1 var(--f-titre); text-decoration: none; color: var(--c-encre); margin-right: auto; }
+    .marque em { font-style: normal; color: var(--c-rose); }
+    .marque svg { width: 38px; height: 38px; flex: none; }
+    #menu { display: flex; gap: 2px; position: relative; z-index: 2; }
+    #menu a { padding: 10px 13px; text-decoration: none; font-weight: 700; border-radius: 999px; display: inline-flex; align-items: center; min-height: 44px; }
+    #menu a:hover { background: var(--pale-jaune); }
+    #menu a[aria-current="page"] { background: var(--c-encre); color: var(--c-fond); }
+    .panier { position: relative; display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--pale-bleu); color: var(--c-encre); text-decoration: none; flex: none; }
+    .panier svg { width: 24px; height: 24px; }
+    .panier-n { position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 999px; background: var(--c-encre); color: var(--c-fond); font: 700 13px/22px var(--f-texte); text-align: center; }
+    .panier-n[hidden] { display: none; }
+    .burger { display: none; width: 44px; border: 0; border-radius: 50%; background: var(--pale-jaune); cursor: pointer; }
+    .burger svg { width: 22px; height: 22px; }
+
+    /* Accueil */
+    .hero { position: relative; overflow: hidden; padding-block: clamp(36px, 6vw, 72px) clamp(40px, 6vw, 80px); }
+    .hero .duo { align-items: center; }
+    .hero h1 .trait { white-space: nowrap; }
+    .hero-txt { position: relative; isolation: isolate; display: grid; gap: 22px; padding-block: 12px; }
+    .puces { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
+    .puces li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: var(--pale-jaune); font-weight: 700; font-size: 15px; }
+    .puces svg { width: 18px; height: 18px; flex: none; }
+    .photo-blob { position: relative; isolation: isolate; }
+    .photo-blob .ph { aspect-ratio: 4 / 3; border-radius: 46% 54% 48% 52% / 40% 42% 58% 60%; }
+    .photo-blob .ph img { object-position: 80% 50%; }
+    .photo-blob .b1 { width: 62%; right: -9%; top: -14%; color: var(--c-curcuma); }
+    .photo-blob .b2 { width: 46%; left: -8%; bottom: -12%; color: var(--c-lagon); }
+
+    .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+    .duo.inverse > :first-child { order: 2; }
+    .points { list-style: none; padding: 0; display: grid; gap: 10px; }
+    .points li { display: flex; gap: 12px; }
+    .points li::before { content: ""; flex: none; width: 12px; height: 12px; margin-top: 8px; border-radius: 58% 42% 55% 45%; background: var(--c-rose); }
+    .atouts { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 28px; padding-block: 22px; }
+    .atouts li { display: flex; align-items: center; justify-content: center; gap: 12px; font-weight: 700; font-size: 18px; text-align: left; }
+    .atouts svg { width: 34px; height: 34px; flex: none; }
+
+    /* Cartes pizza */
+    .pizzas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 36px; }
+    .pizzas.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pizza { --fort: var(--c-rose); --pale: var(--pale-rose); background: var(--pale); border-radius: var(--r); overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+    .pizza.jaune { --fort: var(--c-curcuma); --pale: var(--pale-jaune); }
+    .pizza.bleu { --fort: var(--c-lagon); --pale: var(--pale-bleu); }
+    .pizza .vis { position: relative; isolation: isolate; overflow: hidden; background: var(--fort); padding: 22px 22px 14px; }
+    .pizza .vis .blob { width: 78%; right: -22%; top: -26%; color: rgb(255 255 255 / .28); }
+    .pizza .vis .ph { aspect-ratio: 1; border-radius: 40% 60% 44% 56% / 52% 42% 58% 48%; }
+    .pizza .prix-b { position: absolute; right: 16px; bottom: 6px; z-index: 2; display: grid; place-items: center; min-width: 74px; height: 62px; padding: 0 12px; border-radius: 58% 42% 55% 45% / 50% 55% 45% 50%;
+      background: var(--c-encre); color: var(--pale); font: 25px/1 var(--f-titre); }
+    .pizza .corps { padding: 18px 22px 24px; display: grid; gap: 10px; align-content: start; }
+    .pizza h3 { font-size: 27px; }
+    .pizza p { font-size: 16px; }
+    .etiq { display: inline-flex; align-items: center; gap: 6px; justify-self: start; padding: 4px 12px; border-radius: 999px; background: var(--c-encre); color: var(--c-fond); font: 700 13px/1.5 var(--f-texte); }
+    .btn-ajout { justify-self: start; margin-top: 4px; background: var(--c-encre); color: var(--c-fond); padding: 10px 22px; min-height: 46px; font-size: 16px; }
+    .btn-ajout.k-rose, .btn-ajout.k-bleu { }
+
+    /* Lignes de carte */
+    .liste { background: var(--c-fond); border-radius: var(--r); padding: clamp(8px, 2vw, 14px) clamp(18px, 3vw, 30px); }
+    .plat { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 22px; align-items: center; padding-block: 18px; border-top: 2px dotted rgb(43 27 61 / .25); }
+    .plat:first-child { border-top: 0; }
+    .plat h3 { font: 700 20px/1.25 var(--f-texte); }
+    .plat p { font-size: 16px; color: var(--doux); }
+    .plat .droite { display: flex; align-items: center; gap: 14px; }
+    .plat .p { font: 700 21px/1 var(--f-texte); white-space: nowrap; }
+    .plat .btn-ajout { margin: 0; }
+    .deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 30px; align-items: start; }
+    .deux h3 { margin-bottom: 8px; font-size: 30px; }
+    .rappel { display: flex; align-items: center; gap: 14px; margin-top: 30px; padding: 16px 22px; border-radius: var(--r); background: var(--c-curcuma); font-weight: 700; }
+    .rappel svg { width: 34px; height: 34px; flex: none; }
+
+    /* Livraison */
+    .puces-zone { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 30px; list-style: none; padding: 0; }
+    .puces-zone li { background: var(--c-fond); border-radius: 20px; padding: 18px; display: grid; gap: 4px; }
+    .puces-zone b { font: 28px/1.1 var(--f-titre); font-weight: 400; }
+    .puces-zone span { font-size: 15px; }
+    .zones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 30px; }
+    .zone { --fort: var(--c-rose); --pale: var(--pale-rose); background: var(--pale); border-radius: var(--r); padding: 26px; display: grid; gap: 14px; align-content: start; position: relative; overflow: hidden; isolation: isolate; }
+    .zone.jaune { --fort: var(--c-curcuma); --pale: var(--pale-jaune); }
+    .zone.bleu { --fort: var(--c-lagon); --pale: var(--pale-bleu); }
+    .zone.aub { --fort: var(--c-encre); --pale: var(--pale-aub); }
+    .zone .blob { width: 140px; right: -34px; top: -40px; color: var(--fort); }
+    .zone h3 { font: 700 22px/1.25 var(--f-texte); padding-right: 70px; }
+    .zone dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .zone dt { font-size: 14px; font-weight: 500; }
+    .zone dd { font: 700 22px/1.2 var(--f-texte); }
+    .zone .quartiers { font-size: 16px; }
+    .plan { background: var(--c-fond); border-radius: var(--r); padding: clamp(12px, 2vw, 22px); }
+    .plan svg { display: block; width: 100%; height: auto; }
+    .plan text { font: 700 16px var(--f-texte); fill: var(--c-encre); paint-order: stroke; stroke: var(--c-fond); stroke-width: 6px; stroke-linejoin: round; text-anchor: middle; }
+    .plan figcaption { font-size: 15px; color: var(--doux); margin-top: 8px; }
+    .etapes { list-style: none; padding: 0; display: grid; gap: 14px; counter-reset: e; }
+    .etapes li { counter-increment: e; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: start; }
+    .etapes li::before { content: counter(e); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 58% 42% 55% 45%; background: var(--c-curcuma); font: 24px/1 var(--f-titre); }
+    .photo-r .ph { aspect-ratio: 4 / 3; border-radius: 44% 56% 50% 50% / 46% 44% 56% 54%; }
+
+    /* Actus */
+    .actus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 34px; }
+    .actus.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .actu { --fort: var(--c-rose); --pale: var(--pale-rose); background: var(--pale); border-radius: var(--r); padding: 28px; display: grid; gap: 14px; align-content: start; position: relative; overflow: hidden; isolation: isolate; }
+    .actu.jaune { --fort: var(--c-curcuma); --pale: var(--pale-jaune); }
+    .actu.bleu { --fort: var(--c-lagon); --pale: var(--pale-bleu); }
+    .actu .blob { width: 170px; right: -50px; top: -56px; color: var(--fort); }
+    .actu .date { justify-self: start; padding: 4px 14px; border-radius: 999px; background: var(--c-encre); color: var(--c-fond); font: 700 14px/1.6 var(--f-texte); }
+    .actu h2, .actu h3 { font-size: 28px; padding-right: 36px; }
+    .actu p { font-size: 17px; }
+    .actu ul { padding-left: 20px; display: grid; gap: 4px; }
+
+    /* Commande */
+    .etape { background: var(--c-fond); border-radius: var(--r); padding: clamp(20px, 3vw, 32px); display: grid; gap: 16px; box-shadow: 0 0 0 3px var(--pale-jaune); }
+    .etape + .etape { margin-top: 22px; }
+    .etape h2 { font-size: 28px; display: flex; align-items: center; gap: 14px; }
+    .etape h2 span { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 58% 42% 55% 45%; background: var(--c-curcuma); font: 26px/1 var(--f-titre); }
+    .exemple { padding: 12px 18px; border-radius: 16px; background: var(--pale-bleu); font-size: 16px; }
+    .exemple b { display: inline-block; margin-right: 8px; padding: 1px 12px; border-radius: 999px; background: var(--c-encre); color: var(--c-fond); font-size: 14px; }
+    .exemple button, .lien-bouton { min-height: 44px; border: 0; background: none; padding: 0; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; color: inherit; }
+    .lignes { list-style: none; padding: 0; display: grid; gap: 0; }
+    .ligne { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 6px 16px; align-items: center; padding-block: 14px; border-top: 2px dotted rgb(43 27 61 / .25); }
+    .ligne:first-child { border-top: 0; }
+    .ligne .l-nom b { display: block; font-size: 18px; }
+    .ligne .l-nom span { font-size: 15px; color: var(--doux); }
+    .qte { display: inline-flex; align-items: center; gap: 6px; }
+    .qte button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--pale-jaune); cursor: pointer; display: grid; place-items: center; }
+    .qte button svg { width: 20px; height: 20px; }
+    .qte output { min-width: 28px; text-align: center; font-weight: 700; font-size: 18px; }
+    .l-total { font-weight: 700; font-size: 18px; min-width: 64px; text-align: right; }
+    .l-suppr { justify-self: end; min-height: 44px; border: 0; background: none; padding: 0; font-weight: 700; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--doux); }
+    .sugg { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .sugg .btn-ajout { margin: 0; background: var(--pale-jaune); color: var(--c-encre); }
+    .vide { padding: 18px; border-radius: 16px; background: var(--pale-rose); }
+    .totaux { display: grid; gap: 6px; padding: 16px 18px; border-radius: 18px; background: var(--pale-jaune); }
+    .totaux div { display: flex; justify-content: space-between; gap: 16px; }
+    .totaux .tot { font: 700 22px/1.3 var(--f-texte); padding-top: 8px; border-top: 2px dotted rgb(43 27 61 / .3); margin-top: 4px; }
+    .msg { padding: 12px 18px; border-radius: 16px; font-weight: 700; background: var(--pale-bleu); }
+    .msg:empty { display: none; }
+    .msg.alerte { background: var(--c-curcuma); }
+    .msg:focus { outline-offset: 4px; }
+    .choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; border: 0; padding: 0; min-width: 0; }
+    .choix legend { font-weight: 700; padding: 0; margin-bottom: 8px; }
+    .choix label { display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 999px; border: 2.5px solid rgb(43 27 61 / .35); background: #fff; cursor: pointer; font-weight: 700; font-size: 17px; min-height: 52px; }
+    .choix label:has(input:checked) { border-color: var(--c-encre); background: var(--c-curcuma); }
+    .choix label:has(input:focus-visible) { outline: 3px solid var(--c-accent); outline-offset: 3px; }
+    .choix input { width: 20px; height: 20px; min-height: 0; margin: 0; accent-color: var(--c-encre); flex: none; }
+    .champs { display: grid; gap: 14px; }
+    .deux-champs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    label.champ { display: grid; gap: 6px; font-weight: 700; font-size: 16px; }
+    input[type=text], input[type=tel], input[type=email], input[type=date], input[type=number], select, textarea { width: 100%; padding: 10px 16px; border-radius: 16px; border: 2px solid rgb(43 27 61 / .45); background: #fff; font-size: 16px; }
+    textarea { min-height: 110px; resize: vertical; }
+    .info-zone { padding: 12px 18px; border-radius: 16px; background: var(--pale-rose); font-weight: 500; }
+    .info-zone:empty { display: none; }
+    .envoi { display: grid; gap: 14px; margin-top: 22px; justify-items: start; }
+    .envoi .total-g { font: 28px/1.2 var(--f-titre); }
+    .annonce { position: fixed; left: 50%; bottom: 20px; z-index: 1002; transform: translateX(-50%); max-width: 92vw; padding: 12px 22px; border-radius: 999px; background: var(--c-encre); color: var(--c-fond); font-weight: 700; font-size: 16px; box-shadow: 0 10px 30px rgb(43 27 61 / .3); }
+    .annonce[hidden] { display: none; }
+
+    /* Infos, aide, mentions */
+    .horaires { width: 100%; border-collapse: collapse; }
+    .horaires th, .horaires td { text-align: left; padding: 12px 0; border-top: 2px dotted rgb(43 27 61 / .25); font-size: 18px; }
+    .horaires tr:first-child th, .horaires tr:first-child td { border-top: 0; }
+    .horaires th { font-weight: 700; padding-right: 16px; }
+    .horaires .ferme td { color: var(--doux); font-weight: 700; }
+    .carte-bloc { background: var(--c-fond); border-radius: var(--r); padding: clamp(22px, 3vw, 32px); display: grid; gap: 14px; align-content: start; }
+    .carte-bloc h2, .carte-bloc h3 { font-size: 30px; }
+    .coordonnees { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .carte-bloc.fond-pr { background: var(--pale-rose); } .carte-bloc.fond-pb { background: var(--pale-bleu); }
+    form.groupe { background: var(--c-fond); border-radius: var(--r); padding: clamp(22px, 3vw, 32px); display: grid; gap: 14px; }
+    .faq { display: grid; gap: 14px; max-width: 860px; }
+    .faq details { background: var(--c-fond); border-radius: 20px; box-shadow: 0 0 0 3px var(--pale-jaune); }
+    .faq details[open] { box-shadow: 0 0 0 3px var(--c-curcuma); }
+    .faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 16px 22px; font: 700 19px/1.3 var(--f-texte); }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c-curcuma); font: 700 24px/1 var(--f-texte); }
+    .faq details[open] summary::after { content: "\2212"; }
+    .faq .rep { padding: 0 22px 20px; display: grid; gap: 10px; }
+    .prose { max-width: 46em; display: grid; gap: 16px; }
+    .prose h2 { font: 700 24px/1.3 var(--f-texte); margin-top: 16px; }
+    .prose ul { padding-left: 22px; display: grid; gap: 6px; }
+
+    .cta-final { position: relative; overflow: hidden; isolation: isolate; text-align: center; background: var(--c-rose); color: #fff; }
+    .cta-final .txt { justify-items: center; }
+    .cta-final .actions { justify-content: center; }
+    .cta-final h2 { color: #fff; }
+    .cta-final .lead { font-weight: 700; font-size: 20px; color: #fff; }
+    .cta-final .blob { color: rgb(255 255 255 / .16); }
+
+    footer { background: var(--c-encre); color: var(--c-fond); font-size: 16px; }
+    footer .in { padding-block: 40px 28px; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 28px; }
+    footer .marque { color: var(--c-fond); margin: 0 0 10px; }
+    footer h2 { font: 700 17px/1.3 var(--f-texte); margin-bottom: 10px; color: var(--c-curcuma); }
+    footer ul { list-style: none; padding: 0; display: grid; gap: 2px; }
+    footer a { display: inline-flex; align-items: center; min-height: 36px; text-underline-offset: 3px; }
+    footer .bas { grid-column: 1 / -1; padding-top: 18px; border-top: 1px solid rgb(255 248 238 / .25); font-size: 15px; }
+
+    @media (max-width: 960px) {
+      .burger { display: inline-grid; place-items: center; }
+      #menu { display: none; position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; padding: 8px max(16px, 4vw) 18px; background: var(--c-fond); border-bottom: 3px solid var(--c-curcuma); }
+      #menu[data-ouvert] { display: flex; }
+      #menu a { border-radius: 14px; }
+      .duo, .deux, .zones, .coordonnees { grid-template-columns: minmax(0, 1fr); }
+      .duo.inverse > :first-child { order: 0; }
+      .pizzas, .pizzas.trois { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .puces-zone { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .actus.trois { grid-template-columns: minmax(0, 1fr); }
+      footer .in { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .tete .in { height: 68px; gap: 6px; padding: 0 12px; }
+      #menu { top: 68px; }
+      .marque { font-size: 19px; }
+      .marque svg { display: none; }
+      .tete .btn { padding: 8px 14px; min-height: 44px; font-size: 15px; }
+      .panier { width: 44px; height: 44px; }
+      .photo-blob .ph { aspect-ratio: 605 / 700; border-radius: 40% 60% 46% 54% / 28% 30% 70% 72%; }
+      .photo-blob .ph img { object-position: 50% 50%; }
+      .photo-blob .b1 { width: 70%; right: -14%; top: -10%; }
+      .actus { grid-template-columns: minmax(0, 1fr); }
+      .atouts { grid-template-columns: minmax(0, 1fr); justify-items: start; padding-inline: 8px; }
+      .atouts li { justify-content: flex-start; }
+      .plat { grid-template-columns: minmax(0, 1fr); }
+      .zone dl { grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 22px; }
+      .deux-champs { grid-template-columns: minmax(0, 1fr); }
+      .choix { grid-template-columns: minmax(0, 1fr); }
+      .ligne { grid-template-columns: minmax(0, 1fr) auto; }
+      .ligne .l-total { grid-column: 1; text-align: left; grid-row: 2; }
+      .ligne .qte { grid-column: 2; grid-row: 1 / span 2; }
+      .l-suppr { grid-row: 3; grid-column: 1 / -1; justify-self: start; }
+    }
+    @media (max-width: 560px) {
+      .pizzas, .pizzas.trois { grid-template-columns: minmax(0, 1fr); }
+      .puces-zone { grid-template-columns: minmax(0, 1fr); }
+      .tete .btn { padding: 8px 12px; }
+    }
+    @media (max-width: 400px) { .marque { font-size: 18px; } .tete .in { gap: 4px; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" data-demo-bar>
+    <div>
+      <a href="../../portfolio.html">&larr; Retour au portfolio</a>
+      <a href="../../projets/kreol-pizza.html">Voir l&rsquo;étude de cas&nbsp;&rarr;</a>
+    </div>
+  </div>
+
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="b1" viewBox="-100 -100 200 200"><path d="M0,-72C30,-78 62,-52 70,-20C78,12 60,48 30,64C2,78 -36,70 -58,44C-78,20 -74,-20 -52,-46C-36,-64 -18,-70 0,-72Z"/></symbol>
+    <symbol id="b2" viewBox="-100 -100 200 200"><path d="M-10,-70C24,-80 66,-60 74,-24C82,10 50,34 40,58C28,84 -20,80 -48,60C-76,40 -80,0 -66,-30C-56,-52 -36,-64 -10,-70Z"/></symbol>
+    <symbol id="b3" viewBox="-100 -100 200 200"><path d="M60,-40C76,-10 72,30 46,54C20,78 -26,74 -52,48C-78,22 -72,-24 -46,-50C-20,-76 44,-70 60,-40Z"/></symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></symbol>
+    <symbol id="i-panier" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-moins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+    <symbol id="i-scooter" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="23" r="4"/><circle cx="25" cy="23" r="4"/><path d="M12 23h9l-3-11h-4"/><path d="M18 12h5M6 14h6"/></symbol>
+    <symbol id="i-horloge" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></symbol>
+    <symbol id="i-assiette" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6"/></symbol>
+    <symbol id="i-piment" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11c7-4 16 0 17 9 .5 4-2.2 7-5.8 6.3C12 24.6 11 16 8 11z"/><path d="M8 11c0-3 1.5-4.500 4.500-4.500"/></symbol>
+  </svg>
+
+  <header class="tete">
+    <div class="in">
+      <a class="marque" href="../kreol-pizza.html" aria-label="Kréol Pizza, accueil"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3C31 2 38 10 37 21 36 32 28 38 18 37 8 36 2 28 3 18 4 9 11 4 20 3Z" fill="#E8336D"/><path d="M9 13Q20 5 31 13L20 32Z" fill="#F5B700" stroke="#FFF8EE" stroke-width="2" stroke-linejoin="round"/><circle cx="17" cy="16" r="2" fill="#E8336D"/><circle cx="23.500" cy="17" r="1.700" fill="#E8336D"/><circle cx="20" cy="23" r="1.600" fill="#E8336D"/></svg><span>Kréol <em>Pizza</em></span></a>
+      <nav id="menu" aria-label="Navigation principale"><a href="../kreol-pizza.html">Accueil</a><a href="carte.html">La carte</a><a href="livraison.html">Livraison</a><a href="actus.html">Actus</a><a href="infos.html">Infos</a><a href="aide.html" aria-current="page">Aide</a></nav>
+      <a class="panier" href="commander.html" data-panier-lien aria-label="Panier, vide"><svg aria-hidden="true"><use href="#i-panier" /></svg><span class="panier-n" data-panier-n hidden>0</span></a>
+      <a class="btn btn-jaune" href="commander.html" data-cta>Commander</a>
+      <button class="burger" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><svg aria-hidden="true"><use href="#i-menu" /></svg></button>
+    </div>
+  </header>
+
+  <main id="haut">
+    <section class="band isole fond-pb" style="padding-bottom: clamp(28px, 4vw, 48px)">
+      <span class="blob " aria-hidden="true" style="width: min(30vw, 300px); right: 3%; bottom: -14%; color: #F5B700"><svg viewBox="0 0 200 200"><use href="#b3"/></svg></span>
+      <div class="in"><div class="txt"><h1>Une <span class="trait trait-b">question</span>&#8239;?</h1><p class="lead">Les réponses aux questions qu&rsquo;on nous pose le plus souvent. Si la vôtre n&rsquo;y est pas, un coup de fil suffit.</p></div></div>
+    </section>
+    <div class="vague" style="--de:#CFEDF8;--vers:#FFF8EE" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40C180,90 360,0 540,40C720,80 900,0 1080,40C1260,80 1380,20 1440,40L1440,80L0,80Z"/></svg></div>
+
+    <section class="band" style="padding-top: 28px">
+      <div class="in">
+        <div class="faq"><details open><summary>Allergènes et sans gluten</summary><div class="rep"><p>Nos pâtes sont faites avec de la farine de blé, et nos pizzas contiennent du lait. Certaines recettes ont aussi du poisson (la Combava, la Napolitaine) ou des fruits à coque en dessert.</p><p>Nous n&rsquo;avons pas de pâte sans gluten, et la farine vole dans toute la cuisine : nous ne pouvons pas garantir l&rsquo;absence de traces. Appelez-nous avant de commander, Mélissa vous dit exactement ce que contient chaque pizza.</p></div></details><details><summary>Ma livraison est en retard</summary><div class="rep"><p>Les délais indiqués sont des estimations, plus longues le vendredi et le samedi soir. Si votre commande a plus de 15&nbsp;minutes de retard, appelez-nous.</p><p>Au-delà de 30&nbsp;minutes de retard, nous vous offrons une boisson.</p></div></details><details><summary>Comment puis-je payer&nbsp;?</summary><div class="rep"><p>On paie à la livraison ou sur place, jamais en ligne. Le livreur a un terminal pour la carte bancaire et de la monnaie jusqu&rsquo;à 50&nbsp;€ en espèces.</p></div></details><details><summary>Et le piment&nbsp;?</summary><div class="rep"><p>Seule la Rougail est relevée. Les autres pizzas ne sont pas pimentées. Sur toutes les commandes, le piment est à part, sur demande : on vous le met dans un petit pot, à ajouter selon votre goût.</p></div></details><details><summary>Puis-je modifier ou annuler ma commande&nbsp;?</summary><div class="rep"><p>Dans les 5&nbsp;minutes qui suivent votre commande, appelez-nous : on change ou on annule sans problème. Une fois la pizza au four, ce n&rsquo;est plus possible.</p></div></details></div>
+        <div class="actions" style="margin-top: 36px"><a class="btn btn-aub" href="tel:+262262000009" data-demo-call><svg aria-hidden="true"><use href="#i-tel" /></svg>Appeler</a><a class="btn btn-ligne" href="#" data-demo-whatsapp><svg aria-hidden="true"><use href="#i-wa" /></svg>WhatsApp</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="in">
+      <div>
+        <a class="marque" href="../kreol-pizza.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3C31 2 38 10 37 21 36 32 28 38 18 37 8 36 2 28 3 18 4 9 11 4 20 3Z" fill="#E8336D"/><path d="M9 13Q20 5 31 13L20 32Z" fill="#F5B700" stroke="#FFF8EE" stroke-width="2" stroke-linejoin="round"/><circle cx="17" cy="16" r="2" fill="#E8336D"/><circle cx="23.500" cy="17" r="1.700" fill="#E8336D"/><circle cx="20" cy="23" r="1.600" fill="#E8336D"/></svg><span>Kréol <em>Pizza</em></span></a>
+        <p>Pizzas créoles à Saint-Denis, près du centre. Sur place, à emporter ou livrées en scooter.</p>
+        <p style="margin-top:8px"><a href="tel:+262262000009" data-demo-call>0262&nbsp;00&nbsp;00&nbsp;09</a></p>
+      </div>
+      <div>
+        <h2>Horaires</h2>
+        <ul><li>Mardi au dimanche</li><li>11&nbsp;h&nbsp;30 – 14&nbsp;h</li><li>18&nbsp;h – 22&nbsp;h</li><li>Fermé le lundi</li></ul>
+      </div>
+      <div>
+        <h2>Le site</h2>
+        <ul><li><a href="carte.html">La carte</a></li><li><a href="commander.html">Commander</a></li><li><a href="livraison.html">Zones de livraison</a></li><li><a href="aide.html">Aide</a></li><li><a href="mentions.html">Mentions légales</a></li></ul>
+      </div>
+      <p class="bas">© 2026 Kréol Pizza — Site démo, informations fictives</p>
+    </div>
+  </footer>
+  <p id="annonce" class="annonce" role="status" hidden></p>
+  <script src="../../assets/js/demo-base.js" defer></script>
+  <script>
+  (() => {
+    'use strict';
+    const CLE = 'kreol-pizza-panier';
+    const CAT = {
+      kari: { nom: 'La Kari', prix: 14 }, boucanee: { nom: 'La Boucanée', prix: 15 }, combava: { nom: 'La Combava', prix: 14 },
+      achards: { nom: 'L\u2019Achards', prix: 13 }, rougail: { nom: 'La Rougail', prix: 15 },
+      margherita: { nom: 'La Margherita', prix: 10 }, napolitaine: { nom: 'La Napolitaine', prix: 11 }, reine: { nom: 'La Reine', prix: 12 }, fromages: { nom: 'Les Quatre fromages', prix: 12 },
+      tiramisu: { nom: 'Tiramisu', prix: 5 }, flan: { nom: 'Flan coco', prix: 4 }, pizzabanane: { nom: 'Pizza banane et chocolat', prix: 7 },
+      eau: { nom: 'Eau 50 cl', prix: 1.5 }, jus: { nom: 'Jus de fruits pays', prix: 3 }, limonade: { nom: 'Limonade au gingembre', prix: 3.5 }, biere: { nom: 'Bière locale 33 cl', prix: 4 }
+    };
+    const ZONES = {
+      centre: { nom: 'Centre-ville et Le Barachois', frais: 2, min: 15, delai: '20 à 30 min' },
+      bellepierre: { nom: 'Bellepierre, La Source et Le Butor', frais: 3, min: 20, delai: '25 à 35 min' },
+      clotilde: { nom: 'Sainte-Clotilde, Le Chaudron et Moufia', frais: 3, min: 20, delai: '30 à 40 min' },
+      hauts: { nom: 'Le Brûlé, La Montagne et Bois-de-Nèfles', frais: 5, min: 30, delai: '40 à 55 min' }
+    };
+    const EXEMPLE = { kari: 1, combava: 1 };
+    const NBSP = '\u00a0';
+    const eur = n => n.toLocaleString('fr-FR', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }) + NBSP + '\u20ac';
+    const total = p => Object.keys(p).reduce((s, id) => s + p[id], 0);
+    const pluriel = n => n + ' article' + (n > 1 ? 's' : '');
+
+    // Panier partagé entre les pages : localStorage, avec une copie en mémoire si le stockage est bloqué.
+    let memoire = {};
+    const lire = () => {
+      try {
+        const brut = JSON.parse(localStorage.getItem(CLE) || '{}');
+        const p = {};
+        for (const id of Object.keys(brut)) {
+          const q = Number(brut[id]);
+          if (CAT[id] && Number.isInteger(q) && q > 0) p[id] = Math.min(q, 20);
+        }
+        memoire = p;
+        return p;
+      } catch (e) { return memoire; }
+    };
+    const ecrire = p => {
+      memoire = p;
+      try { localStorage.setItem(CLE, JSON.stringify(p)); } catch (e) { /* stockage bloqué : le panier reste en mémoire */ }
+    };
+
+    const majEntete = () => {
+      const n = total(lire());
+      for (const e of document.querySelectorAll('[data-panier-n]')) { e.textContent = n; e.hidden = n === 0; }
+      for (const a of document.querySelectorAll('[data-panier-lien]')) a.setAttribute('aria-label', n ? 'Panier, ' + pluriel(n) : 'Panier, vide');
+    };
+
+    let minuteur;
+    const annonce = texte => {
+      const n = document.getElementById('annonce');
+      if (!n) return;
+      n.textContent = texte;
+      n.hidden = false;
+      clearTimeout(minuteur);
+      minuteur = setTimeout(() => { n.hidden = true; }, 2600);
+    };
+
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-ajout]');
+      if (!b || !CAT[b.dataset.ajout]) return;
+      if (window.kpAvant) window.kpAvant();
+      const id = b.dataset.ajout;
+      const p = lire();
+      p[id] = Math.min((p[id] || 0) + 1, 20);
+      ecrire(p);
+      majEntete();
+      annonce('Ajouté au panier : ' + CAT[id].nom + ' (' + pluriel(total(p)) + ')');
+      if (window.kpRendre) window.kpRendre();
+    });
+    window.addEventListener('storage', () => { majEntete(); if (window.kpRendre) window.kpRendre(); });
+    majEntete();
+
+    // Page de commande
+    const form = document.getElementById('form-commande');
+    if (!form) return;
+    const $ = id => document.getElementById(id);
+    let exemple = total(lire()) === 0;
+    const courant = () => exemple ? Object.assign({}, EXEMPLE) : lire();
+    window.kpAvant = () => { if (exemple) { exemple = false; ecrire(Object.assign({}, EXEMPLE)); } };
+    const mode = () => form.elements.mode.value;
+    let dernierFocus = null;
+
+    const changer = (id, delta) => {
+      window.kpAvant();
+      const p = lire();
+      const q = (p[id] || 0) + delta;
+      if (q <= 0) delete p[id]; else p[id] = Math.min(q, 20);
+      ecrire(p);
+      rendre();
+    };
+
+    const rendre = () => {
+      const p = courant();
+      const ids = Object.keys(CAT).filter(id => p[id]);
+      $('lignes').innerHTML = ids.map(id => {
+        const c = CAT[id];
+        return '<li class="ligne"><div class="l-nom"><b>' + c.nom + '</b><span>' + eur(c.prix) + ' l\u2019unité</span></div>'
+          + '<div class="qte" role="group" aria-label="Quantité : ' + c.nom + '"><button type="button" data-moins="' + id + '" aria-label="Retirer un : ' + c.nom + '"><svg aria-hidden="true"><use href="#i-moins"/></svg></button>'
+          + '<output aria-live="polite">' + p[id] + '</output><button type="button" data-plus="' + id + '" aria-label="Ajouter un : ' + c.nom + '"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div>'
+          + '<span class="l-total">' + eur(c.prix * p[id]) + '</span>'
+          + '<button type="button" class="l-suppr" data-retirer="' + id + '" aria-label="Retirer du panier : ' + c.nom + '">Retirer du panier</button></li>';
+      }).join('');
+      $('vide').hidden = ids.length > 0;
+      $('bandeau-exemple').hidden = !exemple;
+      const st = ids.reduce((s, id) => s + CAT[id].prix * p[id], 0);
+      const livraison = mode() === 'livraison';
+      const zone = ZONES[$('quartier').value];
+      const frais = livraison && zone ? zone.frais : 0;
+      $('t-sous').textContent = eur(st);
+      $('t-frais').textContent = !livraison ? 'À emporter : aucun frais' : zone ? eur(frais) : 'Choisissez un quartier';
+      $('t-total').textContent = eur(st + frais);
+      $('total-g').textContent = 'Total : ' + eur(st + frais);
+      const info = $('info-zone');
+      const msg = $('msg-min');
+      if (livraison && zone) {
+        info.textContent = 'Livraison dans la zone « ' + zone.nom + ' » : ' + eur(zone.frais) + ' de frais, minimum de commande ' + eur(zone.min) + ', environ ' + zone.delai + '.';
+        const reste = zone.min - st;
+        if (st === 0) { msg.textContent = ''; msg.className = 'msg'; }
+        else if (reste > 0) { msg.textContent = 'Il manque ' + eur(reste) + ' pour atteindre le minimum de ' + eur(zone.min) + ' dans ce quartier (frais de livraison non compris). Ajoutez un dessert, une boisson ou une pizza, ou choisissez « À emporter ».'; msg.className = 'msg alerte'; }
+        else { msg.textContent = 'Le minimum de ' + eur(zone.min) + ' est atteint : la livraison est possible dans ce quartier.'; msg.className = 'msg'; }
+      } else {
+        info.textContent = '';
+        msg.textContent = livraison ? 'Choisissez votre quartier plus bas pour connaître les frais et le minimum de commande.' : '';
+        msg.className = 'msg';
+      }
+      majEntete();
+      if (dernierFocus) { const f = form.querySelector(dernierFocus); if (f) f.focus(); dernierFocus = null; }
+    };
+    window.kpRendre = rendre;
+
+    const regler = () => {
+      const livraison = mode() === 'livraison';
+      for (const e of form.querySelectorAll('[data-livraison]')) e.hidden = !livraison;
+      $('quartier').required = livraison;
+      $('adresse').required = livraison;
+      $('legende-paiement').textContent = livraison ? 'Vous payez à la livraison, au livreur.' : 'Vous payez sur place, au retrait.';
+      rendre();
+    };
+
+    form.addEventListener('click', e => {
+      const t = e.target.closest('button');
+      if (!t) return;
+      if (t.dataset.plus) { dernierFocus = '[data-plus="' + t.dataset.plus + '"]'; changer(t.dataset.plus, 1); }
+      else if (t.dataset.moins) { dernierFocus = '[data-moins="' + t.dataset.moins + '"]'; changer(t.dataset.moins, -1); }
+      else if (t.dataset.retirer) { const p = courant(); changer(t.dataset.retirer, -p[t.dataset.retirer]); $('panier-titre').focus(); }
+      else if (t.hasAttribute('data-vider-exemple')) { exemple = false; ecrire({}); rendre(); $('panier-titre').focus(); }
+    });
+    form.addEventListener('change', regler);
+
+    form.addEventListener('submit', e => {
+      const p = courant();
+      const st = Object.keys(p).reduce((s, id) => s + CAT[id].prix * p[id], 0);
+      const zone = ZONES[$('quartier').value];
+      let erreur = '';
+      if (!total(p)) erreur = 'Votre panier est vide : ajoutez au moins une pizza avant de commander.';
+      else if (mode() === 'livraison' && zone && st < zone.min) erreur = 'Il manque ' + eur(zone.min - st) + ' pour atteindre le minimum de ' + eur(zone.min) + ' dans ce quartier. Ajoutez un article ou choisissez « À emporter ».';
+      if (erreur) {
+        e.preventDefault();
+        e.stopPropagation();
+        const msg = $('msg-min');
+        msg.textContent = erreur;
+        msg.className = 'msg alerte';
+        msg.focus();
+        msg.scrollIntoView({ block: 'center' });
+      }
+    });
+    regler();
+  })();
+  </script>
+</body>
+</html>

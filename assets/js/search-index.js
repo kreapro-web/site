@@ -110,6 +110,26 @@ window.KREAPRO_SEARCH_INDEX = [
     description: "Un exemple de site de 3 pages pour une pizzeria au feu de bois du Tampon, La Réunion : la carte, les horaires et un bouton pour appeler et commander.",
   },
   {
+    title: "Exemple de site — Le Fanal",
+    url: "projets/le-fanal.html",
+    description: "Un exemple de site de 4 pages pour un bar-friterie de Saint-Louis, La Réunion : la carte, l'agenda des soirées et des matchs, les horaires et la réservation d'une table.",
+  },
+  {
+    title: "Exemple de site — Ti Faim",
+    url: "projets/ti-faim.html",
+    description: "Un exemple de site complet pour un snack de Saint-Pierre, La Réunion : la commande en ligne, le choix de l'heure de retrait et une carte de fidélité.",
+  },
+  {
+    title: "Exemple de site — Pizza Kamion",
+    url: "projets/pizza-kamion.html",
+    description: "Un exemple de site de 4 pages pour un camion à pizzas dans l'Ouest de La Réunion : la tournée de la semaine, la carte et la précommande pour un jour de passage.",
+  },
+  {
+    title: "Exemple de site — Kréol Pizza",
+    url: "projets/kreol-pizza.html",
+    description: "Un exemple de site complet pour une pizzeria de Saint-Denis, La Réunion : les pizzas créoles, la commande en ligne et les zones de livraison par quartier.",
+  },
+  {
     title: "Guides pratiques",
     url: "guides/index.html",
     description: "Prix, aides, référencement local : les guides pratiques de KréaPro pour comprendre et réussir la présence en ligne de votre activité à La Réunion.",
