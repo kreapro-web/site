@@ -74,10 +74,16 @@
 
   function numero(s) { return /^(0|\+?262)\d{9}$/.test(s.replace(/[\s.\-]/g, '')); }
   function etat(html, souci) {
+    $('etat-envoi').setAttribute('role', souci ? 'alert' : 'status');
     $('etat-envoi').innerHTML = html;
     $('etat-envoi').classList.toggle('souci', !!souci);
   }
   function succes() { etat(esc(TXT_OK) + '<br>' + LIENS); }
+
+  // L'éditeur derrière le dialogue ne reçoit ni focus ni clic.
+  function derriere(inerte) {
+    Array.prototype.forEach.call(document.querySelectorAll('header.haut,main,#onglets,#avis-stockage'), function (x) { x.inert = inerte; });
+  }
 
   function ouvrir() {
     var e = C.etat();
@@ -93,15 +99,18 @@
     if (deja) succes(); else etat('');
     $('telephone').removeAttribute('aria-invalid');
     $('recap').hidden = false;
+    derriere(true);
     $('prenom').focus();
   }
   function fermer() {
     if (enCours) return;
     $('recap').hidden = true;
+    derriere(false);
     if (retour && retour.focus && document.contains(retour)) retour.focus(); else $('je-veux').focus();
   }
 
   function piege(ev) {
+    if ($('recap').hidden) return;
     if (ev.key === 'Escape') { ev.preventDefault(); return fermer(); }
     if (ev.key !== 'Tab') return;
     var f = Array.prototype.filter.call($('recap').querySelectorAll('input,textarea,button,a[href]'), function (x) {
@@ -164,7 +173,10 @@
   function reprise() {
     $('charger-zone').hidden = false;
     $('charger-ok').addEventListener('click', function () {
-      var m = /--- CONFIGURATION ---([\s\S]*?)--- FIN ---/.exec($('charger-bloc').value), brut = null;
+      // Collé depuis un mail : espaces insécables, tirets typographiques dans les repères, BOM et CRLF sont tolérés.
+      var texte = $('charger-bloc').value.replace(/^\uFEFF|\uFEFF/g, '').replace(/[\u00A0\u202F]/g, ' ').replace(/\r\n?/g, '\n')
+        .replace(/^.*(?:CONFIGURATION|FIN).*$/gm, function (l) { return l.replace(/[\u2012\u2013\u2014]/g, '-'); });
+      var m = /-+\s*CONFIGURATION\s*-+([\s\S]*?)-+\s*FIN\s*-+/.exec(texte), brut = null;
       try { brut = JSON.parse(m && m[1]); } catch (err) { /* bloc illisible */ }
       var msg = $('charger-message');
       msg.textContent = '';
@@ -177,7 +189,7 @@
 
   $('je-veux').addEventListener('click', ouvrir);
   $('recap-fermer').addEventListener('click', fermer);
-  $('recap').addEventListener('keydown', piege);
+  document.addEventListener('keydown', piege);
   $('recap-form').addEventListener('submit', envoyer);
   if (/^\?(.*&)?charger(=|&|$)/.test(location.search)) reprise();
 })();
